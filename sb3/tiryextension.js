@@ -7,7 +7,7 @@ class TrVExtension {
         return {
             id: 'trvTime',
             name: 'TrV 时间',
-            color1: '#F9A825', // 紫色主题（呼应 TrVR）
+            color1: '#F9A825', // 黄色主题
             color2: '#815611',
             blocks: [
                 {
