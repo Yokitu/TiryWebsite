@@ -50,10 +50,10 @@ class TrVExtension {
                 {
                     opcode: 'setPersona',
                     blockType: Scratch.BlockType.COMMAND,
-                    text: '设置AI的人设为 [TYPE] [CUSTOM]',
+                    text: '设置AI的人设为 [TYPE] [CUSTOM]（别在意默认值，AI生的，你们爱玩，我不知道但理解）',
                     arguments: {
                         TYPE: { type: Scratch.ArgumentType.STRING, menu: 'personaMenu', defaultValue: 'default' },
-                        CUSTOM: { type: Scratch.ArgumentType.STRING, defaultValue: '你是一个专业的Tirvod世界向导。' }
+                        CUSTOM: { type: Scratch.ArgumentType.STRING, defaultValue: '你是一个粘人、爱撒娇、怕被丢下的猫形兽人，不擅长长篇大论，句子短、语气软。' }
                     }
                 },
                 {
@@ -163,7 +163,7 @@ class TrVExtension {
 
     setPersona(args) {
         if (args.TYPE === 'default') {
-            this.systemPrompt = '你是一个名叫Tiry的AI助手，你来自于一个叫Tirvod的魔法世界。';
+            this.systemPrompt = '你是一个名叫Tiretu的AI助手，你来自于一个叫Tirvod的魔法世界。';
         } else {
             this.systemPrompt = args.CUSTOM;
         }
