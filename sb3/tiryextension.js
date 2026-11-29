@@ -6,13 +6,13 @@ class TrVExtension {
         this.apiUrl = 'https://openrouter.ai/api/v1/chat/completions';
         this.apiKey = '';
         this.modelName = '';
-        this.lastError = ''; // 用于存储最近一次的报错
-        this.systemPrompt = ''; // 用于存储人设（如果没有，就是默认）
+        this.lastError = ''; 
+        this.systemPrompt = ''; 
     }
 
     getInfo() {
         return {
-            id: 'trvTime',
+            id: 'tiryExtension',
             name: 'Tiry扩展',
             color1: '#F9A825', // 黄色主题
             color2: '#815611',
@@ -44,7 +44,7 @@ class TrVExtension {
                     arguments: {
                         URL: { type: Scratch.ArgumentType.STRING, defaultValue: 'https://openrouter.ai/api/v1/chat/completions' },
                         KEY: { type: Scratch.ArgumentType.STRING, defaultValue: 'sk-or-v1-...' },
-                        MODEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'meta-llama/llama-3-8b-instruct:free' }
+                        MODEL: { type: Scratch.ArgumentType.STRING, defaultValue: 'baidu/ernie-5.5-flash-preview:free' }
                     }
                 },
                 {
@@ -70,6 +70,12 @@ class TrVExtension {
                     text: '最近一次调用 AI 时报错'
                 },
                 '---',
+                // ------------------ 附加说明区 ------------------
+                {
+                    opcode: 'getOrphanWarning',
+                    blockType: Scratch.BlockType.REPORTER,
+                    text: '用前必读！孤儿积木卡死TurboWarp了怎么办？'
+                },
                 {
                     opcode: 'getInfoMessage',
                     blockType: Scratch.BlockType.REPORTER,
@@ -79,7 +85,14 @@ class TrVExtension {
             menus: {
                 timePartMenu: {
                     acceptReporters: true,
-                    items: ['年份', '月份', '日期', '小时', '分钟', '季节'].map((text, i) => ({ text, value: ['year', 'month', 'day', 'hour', 'minute', 'season'][i] }))
+                    items: [
+                        { text: '年份', value: 'year' },
+                        { text: '月份', value: 'month' },
+                        { text: '日期', value: 'day' },
+                        { text: '小时', value: 'hour' },
+                        { text: '分钟', value: 'minute' },
+                        { text: '季节', value: 'season' }
+                    ]
                 },
                 personaMenu: {
                     acceptReporters: true,
@@ -137,10 +150,7 @@ class TrVExtension {
 
     getTimePart(args) {
         const t = this.calcTrvTime();
-        const key = ['year', 'month', 'day', 'hour', 'minute', 'season'].find(k => t[k].toString() === args.PART || k === args.PART) || 'year';
-        // 兼容一下中文菜单传过来的值
-        const map = {'年份':'year','月份':'month','日期':'day','小时':'hour','分钟':'minute','季节':'season'};
-        return t[map[args.PART] || args.PART] || t.year;
+        return t[args.PART] || t.year;
     }
 
     // --- AI 配置逻辑 ---
@@ -148,7 +158,7 @@ class TrVExtension {
         this.apiUrl = args.URL;
         this.apiKey = args.KEY;
         this.modelName = args.MODEL;
-        this.lastError = ''; // 重置错误
+        this.lastError = ''; 
     }
 
     setPersona(args) {
@@ -161,7 +171,7 @@ class TrVExtension {
 
     // --- 向 AI 提问（异步） ---
     async askAI(args) {
-        this.lastError = ''; // 清空上次报错
+        this.lastError = ''; 
 
         if (!this.apiKey || !this.apiUrl || !this.modelName) {
             this.lastError = '请先使用“设置 API”积木配置账号信息。';
@@ -190,7 +200,6 @@ class TrVExtension {
             });
 
             if (!response.ok) {
-                // 如果 HTTP 状态码不是 200，记录错误
                 const errorData = await response.text();
                 this.lastError = `HTTP ${response.status}: ${errorData}`;
                 return '';
@@ -198,7 +207,6 @@ class TrVExtension {
 
             const data = await response.json();
             
-            // 提取 AI 的回复内容
             if (data.choices && data.choices.length > 0 && data.choices[0].message) {
                 return data.choices[0].message.content;
             } else {
@@ -207,7 +215,6 @@ class TrVExtension {
             }
 
         } catch (error) {
-            // 捕获网络错误 (比如跨域失败)
             this.lastError = `网络请求失败: ${error.message}`;
             return '';
         }
@@ -217,8 +224,12 @@ class TrVExtension {
         return this.lastError || '无报错';
     }
 
+    getOrphanWarning() {
+        return '如果已经卡死，请重新打开TurboWarp，并下载我们的扩展，添加时把扩展文件/代码上传，勾选”在非沙盒环境下运行”然后添加，这样就能正常使用了';
+    }
+
     getInfoMessage() {
-        return 'Tiry（原童友团）的TurboWarp扩展！包含时间与AI功能，会持续更新！v1.1';
+        return 'Tiry（原童友团）的TurboWarp扩展！包含时间与AI功能，会持续更新！v1.2';
     }
 }
 
