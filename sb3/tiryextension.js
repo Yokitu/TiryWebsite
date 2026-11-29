@@ -408,7 +408,7 @@ class TrVExtension {
     }
 
     getEasterEgg() {
-        return '（现实，今天）Yokitu不想做手术呀！痛痛……';
+        return '现实，今天\n（Yk）“Yokitu不想做手术呀！痛痛……”';
     }
 
     getInfoMessage() {
