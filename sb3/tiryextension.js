@@ -7,8 +7,8 @@ class TrVExtension {
         return {
             id: 'trvTime',
             name: 'TrV 时间',
-            color1: '#6750A4', // 紫色主题（呼应 TrVR）
-            color2: '#4C3889',
+            color1: '#F9A825', // 紫色主题（呼应 TrVR）
+            color2: '#815611',
             blocks: [
                 {
                     opcode: 'getFullTimeString',
