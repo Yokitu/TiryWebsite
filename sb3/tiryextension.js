@@ -132,6 +132,11 @@ class TrVExtension {
                     text: '用前必读！孤儿积木卡死TurboWarp了怎么办？'
                 },
                 {
+                    opcode: 'getEasterEgg',
+                    blockType: Scratch.BlockType.REPORTER,
+                    text: '彩蛋（2026.11.29）'
+                },
+                {
                     opcode: 'getInfoMessage',
                     blockType: Scratch.BlockType.REPORTER,
                     text: '关于此扩展'
@@ -402,8 +407,12 @@ class TrVExtension {
         return '如果已经卡死，请重新打开TurboWarp，并下载我们的扩展，添加时把扩展文件/代码上传，勾选”在非沙盒环境下运行”然后添加，这样就能正常使用了';
     }
 
+    getEasterEgg() {
+        return '（现实，今天）Yokitu不想做手术呀！痛痛……';
+    }
+
     getInfoMessage() {
-        return 'Tiry（原童友团）的TurboWarp扩展！包含时间与AI功能，会持续更新！v1.3';
+        return 'Tiry（原童友团）的TurboWarp扩展！包含时间与AI功能，会持续更新！v1.2';
     }
 }
 
