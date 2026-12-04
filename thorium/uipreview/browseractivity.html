@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Thorium · 浏览器</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0,0" rel="stylesheet">
+  <!-- 统一引用 m3e.css -->
+  <link rel="stylesheet" href="https://tiry.itlaozai.top/thorium/uipreview/m3e.css">
+  <style>
+    /* 浏览器页面专用样式 (基于 m3e 变量) */
+    body {
+      background: var(--m3e-surface);
+      color: var(--m3e-on-surface);
+      font-family: var(--m3e-font-family);
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+    }
+
+    /* ----- 地址栏区域 ----- */
+    .browser-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--m3e-surface);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    /* 安全/危险图标 + 输入框 合并成一个胶囊形输入区 */
+    .url-bar {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 48px;
+      padding: 0 12px;
+      background: var(--m3e-surface-container-high);
+      border-radius: var(--m3e-shape-full);
+      transition: background-color 0.2s ease, outline 0.1s ease;
+    }
+    .url-bar:focus-within {
+      background: var(--m3e-surface-container-highest);
+      outline: 2px solid var(--m3e-primary);
+      outline-offset: -2px;
+    }
+
+    /* 安全/危险图标 */
+    .security-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--m3e-tertiary); /* 安全用绿色调？用 tertiary (绿) */
+      flex-shrink: 0;
+      cursor: default;
+    }
+    /* 危险变体 — 如果需要切换，加一个 .danger 类即可 */
+    .security-icon.danger {
+      color: var(--m3e-error);
+    }
+    .security-icon .material-symbols-outlined {
+      font-size: 20px;
+    }
+
+    /* 网址输入框 */
+    .url-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font: var(--m3e-font-body-lg);
+      color: var(--m3e-on-surface);
+      outline: none;
+      min-width: 0;
+    }
+    .url-input::placeholder {
+      color: var(--m3e-on-surface-variant);
+      opacity: 0.7;
+    }
+
+    /* 最近打开的页面按钮 (图标按钮) */
+    .recent-pages-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--m3e-shape-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      color: var(--m3e-on-surface-variant);
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      flex-shrink: 0;
+      border: none;
+    }
+    .recent-pages-btn:hover {
+      background: rgba(0, 0, 0, 0.06);
+    }
+    .recent-pages-btn .material-symbols-outlined {
+      font-size: 24px;
+    }
+
+    /* 三点菜单按钮 */
+    .menu-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--m3e-shape-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      color: var(--m3e-on-surface-variant);
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      flex-shrink: 0;
+      border: none;
+    }
+    .menu-btn:hover {
+      background: rgba(0, 0, 0, 0.06);
+    }
+    .menu-btn .material-symbols-outlined {
+      font-size: 24px;
+    }
+    .menu-btn[aria-expanded="true"] {
+      background: var(--m3e-secondary-container);
+      color: var(--m3e-on-secondary-container);
+    }
+
+    /* ----- 菜单面板 (展示用，直接静态展开) ----- */
+    .menu-panel {
+      position: absolute;
+      top: 64px;
+      right: 12px;
+      width: 280px;
+      background: var(--m3e-surface-container);
+      border-radius: var(--m3e-shape-lg);
+      box-shadow: var(--m3e-elevation-3);
+      padding: 8px 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      /* 为预览默认可见，实际交互时由 js 控制显示隐藏 */
+    }
+
+    /* 顶部操作行 — 后退 前进 收藏 刷新/停止 历史 */
+    .menu-top-row {
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 8px 12px;
+      border-bottom: 1px solid var(--m3e-outline-variant);
+      margin-bottom: 8px;
+    }
+    .menu-top-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 8px;
+      border-radius: var(--m3e-shape-sm);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+      color: var(--m3e-on-surface);
+      background: transparent;
+      border: none;
+      min-width: 52px;
+    }
+    .menu-top-item:hover {
+      background: rgba(0, 0, 0, 0.04);
+    }
+    .menu-top-item .material-symbols-outlined {
+      font-size: 22px;
+      color: var(--m3e-on-surface-variant);
+    }
+    .menu-top-item span {
+      font: var(--m3e-font-label-sm);
+      color: var(--m3e-on-surface-variant);
+    }
+
+    /* 菜单项 — 一行一个 */
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .menu-list-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      font: var(--m3e-font-body-md);
+      color: var(--m3e-on-surface);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+      border: none;
+      background: transparent;
+      text-align: left;
+      width: 100%;
+    }
+    .menu-list-item:hover {
+      background: rgba(0, 0, 0, 0.04);
+    }
+    .menu-list-item .material-symbols-outlined {
+      font-size: 20px;
+      color: var(--m3e-on-surface-variant);
+      flex-shrink: 0;
+    }
+    .menu-list-item-label {
+      flex: 1;
+    }
+    .menu-list-item-trailing {
+      display: flex;
+      align-items: center;
+    }
+    /* 开关 */
+    .menu-switch {
+      position: relative;
+      width: 40px;
+      height: 24px;
+      border-radius: 100px;
+      background: var(--m3e-surface-container-highest);
+      border: 2px solid var(--m3e-outline);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .menu-switch::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 4px;
+      transform: translateY(-50%);
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--m3e-outline);
+      transition: left 0.2s ease, width 0.2s ease, height 0.2s ease, background-color 0.2s ease;
+    }
+    .menu-switch.on {
+      background: var(--m3e-primary);
+      border-color: var(--m3e-primary);
+    }
+    .menu-switch.on::after {
+      left: 20px;
+      width: 16px;
+      height: 16px;
+      background: var(--m3e-on-primary);
+    }
+
+    /* 内容占位 */
+    .page-content {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--m3e-on-surface-variant);
+      font: var(--m3e-font-body-lg);
+      padding: 32px;
+      text-align: center;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+  <!-- 地址栏区域 -->
+  <div class="browser-toolbar">
+    <div class="url-bar">
+      <!-- 安全/危险图标 (当前显示安全) -->
+      <div class="security-icon" aria-label="安全连接">
+        <span class="material-symbols-outlined">lock</span>
+      </div>
+      <!-- 网址/目录输入框 -->
+      <input class="url-input" type="text" value="https://tiry.itlaozai.top" placeholder="输入网址或搜索…" aria-label="网址或搜索">
+    </div>
+
+    <!-- 最近打开的页面按钮 -->
+    <button class="recent-pages-btn" aria-label="最近打开的页面">
+      <span class="material-symbols-outlined">history</span>
+    </button>
+
+    <!-- 三点菜单按钮 (展开状态) -->
+    <button class="menu-btn" aria-label="菜单" aria-expanded="true">
+      <span class="material-symbols-outlined">more_vert</span>
+    </button>
+  </div>
+
+  <!-- 展开的菜单面板 (预览可见) -->
+  <div class="menu-panel" role="menu">
+    <!-- 顶部一行：后退 前进 收藏 刷新/停止 历史 -->
+    <div class="menu-top-row">
+      <button class="menu-top-item" aria-label="后退">
+        <span class="material-symbols-outlined">arrow_back</span>
+        <span>后退</span>
+      </button>
+      <button class="menu-top-item" aria-label="前进">
+        <span class="material-symbols-outlined">arrow_forward</span>
+        <span>前进</span>
+      </button>
+      <button class="menu-top-item" aria-label="收藏">
+        <span class="material-symbols-outlined">star</span>
+        <span>收藏</span>
+      </button>
+      <button class="menu-top-item" aria-label="刷新/停止">
+        <span class="material-symbols-outlined">refresh</span>
+        <span>刷新</span>
+      </button>
+      <button class="menu-top-item" aria-label="历史">
+        <span class="material-symbols-outlined">history</span>
+        <span>历史</span>
+      </button>
+    </div>
+
+    <!-- 下方菜单项 (一行一个) -->
+    <div class="menu-list">
+      <button class="menu-list-item" role="menuitem">
+        <span class="material-symbols-outlined">share</span>
+        <span class="menu-list-item-label">分享</span>
+      </button>
+      <button class="menu-list-item" role="menuitem">
+        <span class="material-symbols-outlined">delete_sweep</span>
+        <span class="menu-list-item-label">清除浏览器缓存</span>
+      </button>
+      <button class="menu-list-item" role="menuitem">
+        <span class="material-symbols-outlined">cookie</span>
+        <span class="menu-list-item-label">清理此站的Cookies</span>
+      </button>
+      <button class="menu-list-item" role="menuitem">
+        <span class="material-symbols-outlined">search</span>
+        <span class="menu-list-item-label">搜索此站的文字</span>
+      </button>
+      <button class="menu-list-item" role="menuitem">
+        <span class="material-symbols-outlined">desktop_windows</span>
+        <span class="menu-list-item-label">桌面端网站</span>
+        <span class="menu-list-item-trailing">
+          <div class="menu-switch" aria-checked="false" role="switch"></div>
+        </span>
+      </button>
+      <button class="menu-list-item" role="menuitem">
+        <span class="material-symbols-outlined">download</span>
+        <span class="menu-list-item-label">下载此网页</span>
+      </button>
+      <button class="menu-list-item" role="menuitem">
+        <span class="material-symbols-outlined">manage_accounts</span>
+        <span class="menu-list-item-label">打开账号管理</span>
+      </button>
+      <button class="menu-list-item" role="menuitem">
+        <span class="material-symbols-outlined">folder_open</span>
+        <span class="menu-list-item-label">转到网页/文件浏览器</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 页面内容占位 -->
+  <main class="page-content">
+    <p>Thorium 浏览器预览<br>（网页内容区域）</p>
+  </main>
+</body>
+</html>
