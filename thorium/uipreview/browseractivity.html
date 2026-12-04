@@ -10,7 +10,10 @@
   <!-- 统一引用 m3e.css -->
   <link rel="stylesheet" href="https://tiry.itlaozai.top/thorium/uipreview/m3e.css">
   <style>
-    /* 浏览器页面专用样式 (基于 m3e 变量) */
+    /* 浏览器页面专用样式 */
+    * {
+      box-sizing: border-box;
+    }
     body {
       background: var(--m3e-surface);
       color: var(--m3e-on-surface);
@@ -18,23 +21,28 @@
       display: flex;
       flex-direction: column;
       min-height: 100dvh;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden; /* 防止横向滚动 */
     }
 
     /* ----- 地址栏区域 ----- */
     .browser-toolbar {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       padding: 8px 12px;
       background: var(--m3e-surface);
       position: sticky;
       top: 0;
       z-index: 20;
+      width: 100%;
     }
 
-    /* 安全/危险图标 + 输入框 合并成一个胶囊形输入区 */
+    /* 安全/危险图标 + 输入框 合并 */
     .url-bar {
       flex: 1;
+      min-width: 0; /* 关键：允许收缩 */
       display: flex;
       align-items: center;
       gap: 8px;
@@ -50,16 +58,13 @@
       outline-offset: -2px;
     }
 
-    /* 安全/危险图标 */
     .security-icon {
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--m3e-tertiary); /* 安全用绿色调？用 tertiary (绿) */
+      color: var(--m3e-tertiary);
       flex-shrink: 0;
-      cursor: default;
     }
-    /* 危险变体 — 如果需要切换，加一个 .danger 类即可 */
     .security-icon.danger {
       color: var(--m3e-error);
     }
@@ -67,7 +72,6 @@
       font-size: 20px;
     }
 
-    /* 网址输入框 */
     .url-input {
       flex: 1;
       border: none;
@@ -75,17 +79,17 @@
       font: var(--m3e-font-body-lg);
       color: var(--m3e-on-surface);
       outline: none;
-      min-width: 0;
+      min-width: 0; /* 允许收缩 */
     }
     .url-input::placeholder {
       color: var(--m3e-on-surface-variant);
       opacity: 0.7;
     }
 
-    /* 最近打开的页面按钮 (图标按钮) */
-    .recent-pages-btn {
-      width: 48px;
-      height: 48px;
+    /* 按钮通用 */
+    .toolbar-btn {
+      width: 44px;
+      height: 44px;
       border-radius: var(--m3e-shape-full);
       display: flex;
       align-items: center;
@@ -97,45 +101,53 @@
       flex-shrink: 0;
       border: none;
     }
-    .recent-pages-btn:hover {
+    .toolbar-btn:hover {
       background: rgba(0, 0, 0, 0.06);
     }
-    .recent-pages-btn .material-symbols-outlined {
+    .toolbar-btn .material-symbols-outlined {
       font-size: 24px;
     }
 
-    /* 三点菜单按钮 */
-    .menu-btn {
-      width: 48px;
-      height: 48px;
-      border-radius: var(--m3e-shape-full);
+    /* 最近打开的页面：方框内带数字的图标 */
+    .recent-pages-btn {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: transparent;
-      color: var(--m3e-on-surface-variant);
-      cursor: pointer;
-      transition: background-color 0.2s ease;
-      flex-shrink: 0;
-      border: none;
     }
-    .menu-btn:hover {
-      background: rgba(0, 0, 0, 0.06);
+    .recent-pages-btn .material-symbols-outlined {
+      font-size: 26px; /* 稍微大一点 */
+      font-variation-settings: 'FILL' 0;
     }
-    .menu-btn .material-symbols-outlined {
-      font-size: 24px;
+    .recent-pages-count {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--m3e-primary);
+      letter-spacing: -0.2px;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    /* 菜单按钮 */
+    .menu-btn {
+      /* 继承 toolbar-btn */
     }
     .menu-btn[aria-expanded="true"] {
       background: var(--m3e-secondary-container);
       color: var(--m3e-on-secondary-container);
     }
 
-    /* ----- 菜单面板 (展示用，直接静态展开) ----- */
+    /* ----- 菜单面板 (绝对定位，动态显示隐藏) ----- */
     .menu-panel {
       position: absolute;
       top: 64px;
       right: 12px;
-      width: 280px;
+      width: 300px;
+      max-width: calc(100vw - 24px); /* 防止超出屏幕 */
       background: var(--m3e-surface-container);
       border-radius: var(--m3e-shape-lg);
       box-shadow: var(--m3e-elevation-3);
@@ -143,16 +155,27 @@
       z-index: 100;
       display: flex;
       flex-direction: column;
-      /* 为预览默认可见，实际交互时由 js 控制显示隐藏 */
+      /* 默认隐藏，由 js 切换 .visible */
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    }
+    .menu-panel.visible {
+      visibility: visible;
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    /* 顶部操作行 — 后退 前进 收藏 刷新/停止 历史 */
+    /* 顶部操作行 */
     .menu-top-row {
       display: flex;
       justify-content: space-around;
       padding: 8px 8px 12px;
       border-bottom: 1px solid var(--m3e-outline-variant);
       margin-bottom: 8px;
+      flex-wrap: wrap; /* 小屏换行 */
+      gap: 4px;
     }
     .menu-top-item {
       display: flex;
@@ -167,6 +190,7 @@
       background: transparent;
       border: none;
       min-width: 52px;
+      flex: 1 0 auto;
     }
     .menu-top-item:hover {
       background: rgba(0, 0, 0, 0.04);
@@ -178,9 +202,10 @@
     .menu-top-item span {
       font: var(--m3e-font-label-sm);
       color: var(--m3e-on-surface-variant);
+      white-space: nowrap;
     }
 
-    /* 菜单项 — 一行一个 */
+    /* 菜单项列表 */
     .menu-list {
       display: flex;
       flex-direction: column;
@@ -214,6 +239,7 @@
       display: flex;
       align-items: center;
     }
+
     /* 开关 */
     .menu-switch {
       position: relative;
@@ -261,34 +287,62 @@
       text-align: center;
       opacity: 0.6;
     }
+
+    /* 响应式微调 */
+    @media (max-width: 380px) {
+      .browser-toolbar {
+        gap: 4px;
+        padding: 8px 8px;
+      }
+      .url-bar {
+        padding: 0 8px;
+        gap: 6px;
+        height: 44px;
+      }
+      .url-input {
+        font-size: 14px;
+      }
+      .toolbar-btn {
+        width: 40px;
+        height: 40px;
+      }
+      .toolbar-btn .material-symbols-outlined {
+        font-size: 22px;
+      }
+      .menu-panel {
+        right: 8px;
+        top: 56px;
+        width: calc(100vw - 16px);
+        max-width: 320px;
+      }
+    }
   </style>
 </head>
 <body>
   <!-- 地址栏区域 -->
   <div class="browser-toolbar">
     <div class="url-bar">
-      <!-- 安全/危险图标 (当前显示安全) -->
       <div class="security-icon" aria-label="安全连接">
         <span class="material-symbols-outlined">lock</span>
       </div>
-      <!-- 网址/目录输入框 -->
       <input class="url-input" type="text" value="https://tiry.itlaozai.top" placeholder="输入网址或搜索…" aria-label="网址或搜索">
     </div>
 
-    <!-- 最近打开的页面按钮 -->
-    <button class="recent-pages-btn" aria-label="最近打开的页面">
-      <span class="material-symbols-outlined">history</span>
+    <!-- 最近打开的页面按钮：方框内数字 -->
+    <button class="toolbar-btn recent-pages-btn" aria-label="最近打开的页面">
+      <span class="material-symbols-outlined">tab</span>
+      <span class="recent-pages-count">3</span>
     </button>
 
-    <!-- 三点菜单按钮 (展开状态) -->
-    <button class="menu-btn" aria-label="菜单" aria-expanded="true">
+    <!-- 三点菜单按钮 -->
+    <button class="toolbar-btn menu-btn" id="menuToggleBtn" aria-label="菜单" aria-expanded="false">
       <span class="material-symbols-outlined">more_vert</span>
     </button>
   </div>
 
-  <!-- 展开的菜单面板 (预览可见) -->
-  <div class="menu-panel" role="menu">
-    <!-- 顶部一行：后退 前进 收藏 刷新/停止 历史 -->
+  <!-- 展开的菜单面板 -->
+  <div class="menu-panel" id="menuPanel" role="menu">
+    <!-- 顶部操作行 -->
     <div class="menu-top-row">
       <button class="menu-top-item" aria-label="后退">
         <span class="material-symbols-outlined">arrow_back</span>
@@ -312,7 +366,7 @@
       </button>
     </div>
 
-    <!-- 下方菜单项 (一行一个) -->
+    <!-- 下方菜单项 -->
     <div class="menu-list">
       <button class="menu-list-item" role="menuitem">
         <span class="material-symbols-outlined">share</span>
@@ -334,7 +388,7 @@
         <span class="material-symbols-outlined">desktop_windows</span>
         <span class="menu-list-item-label">桌面端网站</span>
         <span class="menu-list-item-trailing">
-          <div class="menu-switch" aria-checked="false" role="switch"></div>
+          <div class="menu-switch" id="desktopSwitch" aria-checked="false" role="switch"></div>
         </span>
       </button>
       <button class="menu-list-item" role="menuitem">
@@ -356,5 +410,47 @@
   <main class="page-content">
     <p>Thorium 浏览器预览<br>（网页内容区域）</p>
   </main>
+
+  <script>
+    (function() {
+      const menuToggleBtn = document.getElementById('menuToggleBtn');
+      const menuPanel = document.getElementById('menuPanel');
+      const desktopSwitch = document.getElementById('desktopSwitch');
+
+      // 菜单展开/收起
+      menuToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isVisible = menuPanel.classList.contains('visible');
+        if (isVisible) {
+          menuPanel.classList.remove('visible');
+          menuToggleBtn.setAttribute('aria-expanded', 'false');
+        } else {
+          menuPanel.classList.add('visible');
+          menuToggleBtn.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      // 点击页面其他区域关闭菜单
+      document.addEventListener('click', (e) => {
+        if (!menuPanel.contains(e.target) && e.target !== menuToggleBtn && !menuToggleBtn.contains(e.target)) {
+          menuPanel.classList.remove('visible');
+          menuToggleBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // 桌面端网站开关切换
+      desktopSwitch.addEventListener('click', (e) => {
+        e.stopPropagation();
+        desktopSwitch.classList.toggle('on');
+        const isOn = desktopSwitch.classList.contains('on');
+        desktopSwitch.setAttribute('aria-checked', isOn ? 'true' : 'false');
+      });
+
+      // 阻止菜单内部点击关闭（避免点击菜单项时误关）
+      menuPanel.addEventListener('click', (e) => {
+        e.stopPropagation();
+      });
+    })();
+  </script>
 </body>
 </html>
