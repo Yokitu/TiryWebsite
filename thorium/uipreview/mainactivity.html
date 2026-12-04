@@ -10,25 +10,21 @@
   <style>
     /* ---------- Material Design 3 · Amber 动态色彩 (light) ---------- */
     :root {
-      /* Primary — Amber */
       --md-sys-color-primary: #7A5900;
       --md-sys-color-on-primary: #FFFFFF;
       --md-sys-color-primary-container: #FFDF9E;
       --md-sys-color-on-primary-container: #261A00;
 
-      /* Secondary */
       --md-sys-color-secondary: #6A5E3F;
       --md-sys-color-on-secondary: #FFFFFF;
       --md-sys-color-secondary-container: #F2E1BC;
       --md-sys-color-on-secondary-container: #231B04;
 
-      /* Tertiary */
       --md-sys-color-tertiary: #4B6548;
       --md-sys-color-on-tertiary: #FFFFFF;
       --md-sys-color-tertiary-container: #CDEBC7;
       --md-sys-color-on-tertiary-container: #08200A;
 
-      /* Surface & neutrals */
       --md-sys-color-surface: #FFF8F2;
       --md-sys-color-on-surface: #1F1B13;
       --md-sys-color-surface-variant: #EDE1CF;
@@ -42,17 +38,10 @@
       --md-sys-color-surface-container-high: #EFE7DC;
       --md-sys-color-surface-container-highest: #E9E2D6;
 
-      --md-sys-color-inverse-surface: #353027;
-      --md-sys-color-inverse-on-surface: #F8EFE4;
-
-      /* Elevation */
       --md-elevation-1: 0px 1px 3px 1px rgba(0,0,0,0.08), 0px 1px 2px 0px rgba(0,0,0,0.10);
       --md-elevation-2: 0px 2px 6px 2px rgba(0,0,0,0.08), 0px 1px 2px 0px rgba(0,0,0,0.10);
 
-      /* Shape */
-      --md-shape-corner-extra-large: 28px;
       --md-shape-corner-large: 20px;
-      --md-shape-corner-medium: 16px;
       --md-shape-corner-full: 100px;
     }
 
@@ -63,28 +52,20 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html, body {
+      height: 100%;
+    }
+
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background-color: var(--md-sys-color-surface);
       color: var(--md-sys-color-on-surface);
       display: flex;
-      justify-content: center;
-      min-height: 100vh;
-    }
-
-    /* 手机预览容器 */
-    .phone-frame {
-      width: 100%;
-      max-width: 412px;           /* 典型 Android 宽度 */
-      background-color: var(--md-sys-color-surface);
-      min-height: 100vh;
-      display: flex;
       flex-direction: column;
-      position: relative;
-      box-shadow: 0 0 24px rgba(0,0,0,0.06);
+      min-height: 100dvh;
     }
 
-    /* ---------- 顶栏 Top App Bar (MD3 small) ---------- */
+    /* ---------- 顶栏 Top App Bar ---------- */
     .top-app-bar {
       padding: 16px 16px 8px 16px;
       display: flex;
@@ -118,7 +99,6 @@
       font-variation-settings: 'FILL' 1;
     }
 
-    /* 搜索框 */
     .search-container {
       display: flex;
       align-items: center;
@@ -158,14 +138,13 @@
       font-weight: 400;
     }
 
-    /* ---------- 内容区 ---------- */
+    /* ---------- 主内容 ---------- */
     .main-content {
       flex: 1;
       padding: 8px 16px 32px 16px;
       overflow-y: auto;
     }
 
-    /* 3列网格 */
     .grid-3col {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -173,7 +152,6 @@
       row-gap: 20px;
     }
 
-    /* 每个功能入口 */
     .app-item {
       display: flex;
       flex-direction: column;
@@ -189,7 +167,6 @@
       transform: scale(0.95);
     }
 
-    /* 图标圆角方块 (MD3 风格: 使用 surface container 色底 + primary/tertiary 着色变化) */
     .icon-box {
       width: 64px;
       height: 64px;
@@ -210,7 +187,6 @@
       font-variation-settings: 'FILL' 0;
     }
 
-    /* 为不同功能分配色彩容器, 营造丰富的 Amber 衍生色 */
     .icon-box--primary {
       background-color: var(--md-sys-color-primary-container);
       color: var(--md-sys-color-on-primary-container);
@@ -223,12 +199,7 @@
       background-color: var(--md-sys-color-tertiary-container);
       color: var(--md-sys-color-on-tertiary-container);
     }
-    .icon-box--surface-high {
-      background-color: var(--md-sys-color-surface-container-highest);
-      color: var(--md-sys-color-on-surface-variant);
-    }
 
-    /* 标签文字 */
     .app-label {
       font-size: 12px;
       font-weight: 500;
@@ -241,17 +212,10 @@
       padding: 0 2px;
     }
 
-    /* 让较长的名称稍微缩小字号（如 M3ECatelog） */
     .app-label.small-label {
       font-size: 11px;
     }
 
-    /* 底部安全区 */
-    .bottom-spacer {
-      height: 16px;
-    }
-
-    /* 滚动条隐藏 (保持干净) */
     .main-content::-webkit-scrollbar {
       display: none;
     }
@@ -259,151 +223,130 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-
-    /* 状态栏时间模拟 (仅为预览增色, 可选) */
-    .status-bar-mock {
-      display: flex;
-      justify-content: space-between;
-      padding: 4px 20px 0 20px;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--md-sys-color-on-surface-variant);
-      letter-spacing: 0.3px;
-      opacity: 0.8;
-    }
   </style>
 </head>
 <body>
-  <div class="phone-frame">
-    <!-- 模拟状态栏 (仅为视觉预览) -->
-    <div class="status-bar-mock">
-      <span>9:41</span>
-      <span>📶 🔋</span>
+  <!-- 顶栏 -->
+  <header class="top-app-bar">
+    <div class="top-bar-title-row">
+      <div class="app-title">
+        <span class="material-symbols-outlined">science</span>
+        Thorium
+      </div>
     </div>
+    <div class="search-container">
+      <span class="material-symbols-outlined">search</span>
+      <input class="search-input" type="text" placeholder="搜索功能…" aria-label="搜索功能">
+    </div>
+  </header>
 
-    <!-- 顶栏: 标题 + 搜索框 -->
-    <header class="top-app-bar">
-      <div class="top-bar-title-row">
-        <div class="app-title">
-          <span class="material-symbols-outlined">science</span>
-          Thorium
+  <!-- 3列功能网格 -->
+  <main class="main-content">
+    <div class="grid-3col">
+      <!-- 1. 浏览器 -->
+      <div class="app-item">
+        <div class="icon-box icon-box--primary">
+          <span class="material-symbols-outlined">public</span>
         </div>
+        <span class="app-label">浏览器</span>
       </div>
-      <div class="search-container">
-        <span class="material-symbols-outlined">search</span>
-        <input class="search-input" type="text" placeholder="搜索功能…" aria-label="搜索功能">
+
+      <!-- 2. 账号管理 -->
+      <div class="app-item">
+        <div class="icon-box icon-box--secondary">
+          <span class="material-symbols-outlined">manage_accounts</span>
+        </div>
+        <span class="app-label">账号管理</span>
       </div>
-    </header>
 
-    <!-- 主内容: 3列功能网格 -->
-    <main class="main-content">
-      <div class="grid-3col">
-        <!-- 1. 浏览器 -->
-        <div class="app-item">
-          <div class="icon-box icon-box--primary">
-            <span class="material-symbols-outlined">public</span>
-          </div>
-          <span class="app-label">浏览器</span>
+      <!-- 3. 音乐 -->
+      <div class="app-item">
+        <div class="icon-box icon-box--tertiary">
+          <span class="material-symbols-outlined">music_note</span>
         </div>
-
-        <!-- 2. 账号管理 -->
-        <div class="app-item">
-          <div class="icon-box icon-box--secondary">
-            <span class="material-symbols-outlined">manage_accounts</span>
-          </div>
-          <span class="app-label">账号管理</span>
-        </div>
-
-        <!-- 3. 音乐 -->
-        <div class="app-item">
-          <div class="icon-box icon-box--tertiary">
-            <span class="material-symbols-outlined">music_note</span>
-          </div>
-          <span class="app-label">音乐</span>
-        </div>
-
-        <!-- 4. 调色板 -->
-        <div class="app-item">
-          <div class="icon-box icon-box--primary">
-            <span class="material-symbols-outlined">palette</span>
-          </div>
-          <span class="app-label">调色板</span>
-        </div>
-
-        <!-- 5. 软件更新追踪 -->
-        <div class="app-item">
-          <div class="icon-box icon-box--secondary">
-            <span class="material-symbols-outlined">system_update</span>
-          </div>
-          <span class="app-label">软件更新追踪</span>
-        </div>
-
-        <!-- 6. AI -->
-        <div class="app-item">
-          <div class="icon-box icon-box--tertiary">
-            <span class="material-symbols-outlined">smart_toy</span>
-          </div>
-          <span class="app-label">AI</span>
-        </div>
-
-        <!-- 7. 按键DIY -->
-        <div class="app-item">
-          <div class="icon-box icon-box--primary">
-            <span class="material-symbols-outlined">keyboard</span>
-          </div>
-          <span class="app-label">按键DIY</span>
-        </div>
-
-        <!-- 8. ADB脚本 -->
-        <div class="app-item">
-          <div class="icon-box icon-box--secondary">
-            <span class="material-symbols-outlined">terminal</span>
-          </div>
-          <span class="app-label">ADB脚本</span>
-        </div>
-
-        <!-- 9. M3ECatelog -->
-        <div class="app-item">
-          <div class="icon-box icon-box--tertiary">
-            <span class="material-symbols-outlined">category</span>
-          </div>
-          <span class="app-label small-label">M3ECatelog</span>
-        </div>
-
-        <!-- 10. 2048 -->
-        <div class="app-item">
-          <div class="icon-box icon-box--primary">
-            <span class="material-symbols-outlined">grid_on</span>
-          </div>
-          <span class="app-label">2048</span>
-        </div>
-
-        <!-- 11. TiryToolbox -->
-        <div class="app-item">
-          <div class="icon-box icon-box--secondary">
-            <span class="material-symbols-outlined">handyman</span>
-          </div>
-          <span class="app-label small-label">TiryToolbox</span>
-        </div>
-
-        <!-- 12. 四子棋 -->
-        <div class="app-item">
-          <div class="icon-box icon-box--tertiary">
-            <span class="material-symbols-outlined">casino</span>
-          </div>
-          <span class="app-label">四子棋</span>
-        </div>
-
-        <!-- 13. TrVR -->
-        <div class="app-item">
-          <div class="icon-box icon-box--primary">
-            <span class="material-symbols-outlined">view_in_ar</span>
-          </div>
-          <span class="app-label">TrVR</span>
-        </div>
+        <span class="app-label">音乐</span>
       </div>
-      <div class="bottom-spacer"></div>
-    </main>
-  </div>
+
+      <!-- 4. 调色板 -->
+      <div class="app-item">
+        <div class="icon-box icon-box--primary">
+          <span class="material-symbols-outlined">palette</span>
+        </div>
+        <span class="app-label">调色板</span>
+      </div>
+
+      <!-- 5. 软件更新追踪 -->
+      <div class="app-item">
+        <div class="icon-box icon-box--secondary">
+          <span class="material-symbols-outlined">system_update</span>
+        </div>
+        <span class="app-label">软件更新追踪</span>
+      </div>
+
+      <!-- 6. AI -->
+      <div class="app-item">
+        <div class="icon-box icon-box--tertiary">
+          <span class="material-symbols-outlined">smart_toy</span>
+        </div>
+        <span class="app-label">AI</span>
+      </div>
+
+      <!-- 7. 按键DIY -->
+      <div class="app-item">
+        <div class="icon-box icon-box--primary">
+          <span class="material-symbols-outlined">keyboard</span>
+        </div>
+        <span class="app-label">按键DIY</span>
+      </div>
+
+      <!-- 8. ADB脚本 -->
+      <div class="app-item">
+        <div class="icon-box icon-box--secondary">
+          <span class="material-symbols-outlined">terminal</span>
+        </div>
+        <span class="app-label">ADB脚本</span>
+      </div>
+
+      <!-- 9. M3ECatelog -->
+      <div class="app-item">
+        <div class="icon-box icon-box--tertiary">
+          <span class="material-symbols-outlined">category</span>
+        </div>
+        <span class="app-label small-label">M3ECatelog</span>
+      </div>
+
+      <!-- 10. 2048 -->
+      <div class="app-item">
+        <div class="icon-box icon-box--primary">
+          <span class="material-symbols-outlined">grid_on</span>
+        </div>
+        <span class="app-label">2048</span>
+      </div>
+
+      <!-- 11. TiryToybox (修正拼写) -->
+      <div class="app-item">
+        <div class="icon-box icon-box--secondary">
+          <span class="material-symbols-outlined">handyman</span>
+        </div>
+        <span class="app-label small-label">TiryToybox</span>
+      </div>
+
+      <!-- 12. 四子棋 -->
+      <div class="app-item">
+        <div class="icon-box icon-box--tertiary">
+          <span class="material-symbols-outlined">casino</span>
+        </div>
+        <span class="app-label">四子棋</span>
+      </div>
+
+      <!-- 13. TrVR (官网小说) -->
+      <div class="app-item">
+        <div class="icon-box icon-box--primary">
+          <span class="material-symbols-outlined">auto_stories</span>
+        </div>
+        <span class="app-label">TrVR</span>
+      </div>
+    </div>
+  </main>
 </body>
 </html>
