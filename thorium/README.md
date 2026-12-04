@@ -1,10 +1,10 @@
-# Thoriun (原 TiryHi) Android App
+# Thorium (原 TiryHi) Android App
 
 > 🚧 **状态：** 还在开发与更新中……
 
 ## 这是什么？
 
-**Thoriun** 是我们（Tiry 团队）正在全力打造的 Android App（也是原 TiryHi 的升级版）。这将是一个为你而生的实用工具箱。
+**Thorium** 是我们（Tiry 团队）正在全力打造的 Android App（也是原 TiryHi 的升级版）。这将是一个为你而生的实用工具箱。
 
 ## 里面有什么？
 
