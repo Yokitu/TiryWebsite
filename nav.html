@@ -14,7 +14,7 @@
         }
         a.m3e-list-item { text-decoration: none; color: var(--md-on-surface); }
         
-        /* 更多面板样式 */
+        /* 更多面板容器 */
         .more-panel {
             background: var(--md-surface-container-low);
             border-radius: 20px;
@@ -49,45 +49,50 @@
         .hint-text.warning { color: #F57C00; display: block; } 
         .hint-text.success { color: #388E3C; display: block; } 
         
-        .btn-row { display: flex; gap: 12px; }
+        .btn-row { display: flex; gap: 12px; margin-bottom: 16px; }
         .btn-row .m3e-btn { flex: 1; height: 48px; font-size: 14px; }
 
-        /* ====== 新增：目录浏览器样式 ====== */
-        .dir-panel {
+        /* ====== 嵌入的目录浏览器 ====== */
+        .dir-browser-container {
             background: var(--md-surface-container);
-            border-radius: 20px;
-            padding: 16px;
-            margin-top: 16px;
-            display: none;
+            border-radius: 16px;
             border: 1px solid var(--md-outline-variant);
-            animation: slideDown 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            flex-direction: column;
+            height: 300px; /* 固定高度 */
+            overflow: hidden;
         }
-        .dir-panel.open { display: block; }
         
         .dir-header {
             font-family: monospace;
             font-size: 12px;
             color: var(--md-on-surface-variant);
+            padding: 12px;
             border-bottom: 1px dashed var(--md-outline-variant);
-            padding-bottom: 8px;
-            margin-bottom: 12px;
             display: flex;
             flex-direction: column;
             gap: 4px;
+            background: var(--md-surface-container-high);
+            flex-shrink: 0;
         }
         .dir-path {
-            font-size: 14px;
+            font-size: 13px;
             font-weight: bold;
             color: var(--md-primary);
             word-break: break-all;
         }
+        
         .dir-list {
             display: flex;
             flex-direction: column;
-            gap: 4px;
-            max-height: 300px;
+            gap: 2px;
+            padding: 8px;
             overflow-y: auto;
+            flex: 1;
         }
+        .dir-list::-webkit-scrollbar { width: 4px; }
+        .dir-list::-webkit-scrollbar-thumb { background: var(--md-outline-variant); border-radius: 2px; }
+
         .dir-item {
             display: flex;
             align-items: center;
@@ -100,9 +105,10 @@
             transition: background 0.2s;
             word-break: break-all;
         }
-        .dir-item:hover { background: var(--md-surface-container-high); }
+        .dir-item:hover { background: var(--md-surface-container-highest); }
         .dir-item .material-symbols-rounded { font-size: 20px; color: var(--md-secondary); }
         .dir-item.file .material-symbols-rounded { color: var(--md-outline); }
+        
         .dir-loading {
             text-align: center; padding: 20px; font-size: 14px; color: var(--md-on-surface-variant);
         }
@@ -184,12 +190,51 @@
             </a>
         </div>
 
-        <!-- 更多选项 (手动输入) -->
+        <!-- 特定作者导航 -->
+        <div class="section-title">按作者查看</div>
+        <div class="m3e-list">
+            <a href="./Yokitu/nav.html" class="m3e-list-item">
+                <div class="lead" style="background-color: var(--md-primary); color: var(--md-on-primary);">
+                    <span class="material-symbols-rounded">person</span>
+                </div>
+                <div class="content">
+                    <div class="title">Yokitu的发布</div>
+                    <div class="subtitle">查看由 Yokitu 创建和整理的页面</div>
+                </div>
+                <div class="trailing"><span class="material-symbols-rounded">chevron_right</span></div>
+            </a>
+        </div>
+
+        <!-- 扩展页面 -->
+        <div class="section-title">扩展页面</div>
+        <div class="m3e-list">
+            <a href="./BifViz.html" class="m3e-list-item">
+                <div class="lead"><span class="material-symbols-rounded">description</span></div>
+                <div class="content">
+                    <div class="title">BifViz 随笔</div>
+                    <div class="subtitle">关于青春与网络的文章 (彩蛋)</div>
+                </div>
+                <div class="trailing"><span class="material-symbols-rounded">chevron_right</span></div>
+            </a>
+            <a href="./newyearcelebration.html" class="m3e-list-item">
+                <div class="lead"><span class="material-symbols-rounded">celebration</span></div>
+                <div class="content">
+                    <div class="title">跨年页面</div>
+                    <div class="subtitle">New Year Celebration</div>
+                </div>
+                <div class="trailing"><span class="material-symbols-rounded">chevron_right</span></div>
+            </a>
+        </div>
+
+        <!-- 更多选项 (包含输入和更轻松的输入) -->
         <div class="section-title" onclick="toggleMore()">
             <span>更多</span>
             <span class="material-symbols-rounded" id="more-icon" style="transition: transform 0.3s;">expand_more</span>
         </div>
+        
         <div class="more-panel" id="more-panel">
+            
+            <!-- 输入框与按钮 -->
             <div class="custom-input-group">
                 <label for="path-input">输入欲查看文件在仓库的位置</label>
                 <input type="text" id="path-input" placeholder="例如: /index.html" autocomplete="off" oninput="validatePath()">
@@ -201,34 +246,42 @@
                     GitHub仓库
                 </a>
             </div>
-        </div>
 
-        <!-- 更轻松的输入：目录可视化 (默认收起) -->
-        <div class="section-title" onclick="toggleDirBrowser()">
-            <span>更轻松的输入</span>
-            <span class="material-symbols-rounded" id="dir-icon" style="transition: transform 0.3s;">expand_more</span>
-        </div>
-        <div class="dir-panel" id="dir-panel">
-            <div class="dir-header">
-                <div>Yokitu/TiryWebsite • main分支</div>
-                <div class="dir-path" id="current-dir-path">/</div>
+            <!-- 更轻松的输入 (嵌入目录浏览器) -->
+            <div class="section-title" style="font-size: 16px; margin: 8px 4px; cursor: default;">
+                更轻松的输入
             </div>
-            <div class="dir-list" id="dir-list">
-                <div class="dir-loading">正在加载目录...</div>
+            <div class="dir-browser-container">
+                <div class="dir-header">
+                    <div>Yokitu/TiryWebsite • main分支</div>
+                    <div class="dir-path" id="current-dir-path">/</div>
+                </div>
+                <div class="dir-list" id="dir-list">
+                    <div class="dir-loading">正在加载目录...</div>
+                </div>
             </div>
+
         </div>
 
     </div>
 
     <script>
-        // --- 手动输入控制 ---
+        // --- 展开/收起更多 ---
+        let dirLoaded = false;
         function toggleMore() {
             const panel = document.getElementById('more-panel');
             const icon = document.getElementById('more-icon');
             panel.classList.toggle('open');
             icon.style.transform = panel.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0deg)';
+
+            // 首次展开时加载目录
+            if (panel.classList.contains('open') && !dirLoaded) {
+                fetchDirectory('');
+                dirLoaded = true;
+            }
         }
 
+        // --- 手动输入验证与跳转 ---
         let debounceTimer;
         function validatePath() {
             const input = document.getElementById('path-input');
@@ -295,24 +348,10 @@
             window.location.href = "https://tiry.itlaozai.top" + val;
         }
 
-        // --- 目录浏览器控制 ---
+        // --- 目录浏览器逻辑 ---
         const REPO_OWNER = 'Yokitu';
         const REPO_NAME = 'TiryWebsite';
         const BRANCH = 'main';
-        let currentPath = ''; // 当前所在目录
-        let dirLoaded = false;
-
-        function toggleDirBrowser() {
-            const panel = document.getElementById('dir-panel');
-            const icon = document.getElementById('dir-icon');
-            panel.classList.toggle('open');
-            icon.style.transform = panel.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0deg)';
-
-            if (panel.classList.contains('open') && !dirLoaded) {
-                fetchDirectory('');
-                dirLoaded = true;
-            }
-        }
 
         async function fetchDirectory(path) {
             const listEl = document.getElementById('dir-list');
@@ -328,7 +367,7 @@
                 if (!response.ok) throw new Error('无法获取目录');
                 
                 let data = await response.json();
-                if (!Array.isArray(data)) data = [data]; // 如果返回的是单个文件对象，转为数组
+                if (!Array.isArray(data)) data = [data];
 
                 // 排序：文件夹在前，文件在后
                 data.sort((a, b) => {
@@ -338,7 +377,7 @@
 
                 listEl.innerHTML = '';
 
-                // 如果有上一级，显示返回按钮
+                // 返回上一级
                 if (path !== '') {
                     const backItem = document.createElement('div');
                     backItem.className = 'dir-item dir';
@@ -367,11 +406,13 @@
 
                     el.onclick = () => {
                         if (isDir) {
-                            // 如果是文件夹，进入下一级
+                            // 文件夹：进入下一级
                             fetchDirectory(item.path);
                         } else {
-                            // 如果是文件，跳转
-                            window.location.href = "https://tiry.itlaozai.top/" + item.path;
+                            // 文件：填入输入框
+                            const input = document.getElementById('path-input');
+                            input.value = '/' + item.path;
+                            validatePath(); // 触发检查
                         }
                     };
                     listEl.appendChild(el);
