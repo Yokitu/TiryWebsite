@@ -237,14 +237,14 @@
 
             // 1. 检查是否以 / 开头
             if (!val.startsWith('/')) {
-                hint.textContent = '路径需以「/」（英文 点+斜杠）开头，自动指向该文件在仓库主分支的位置';
+                hint.textContent = '路径需以「/」（英文斜杠）开头，自动指向该文件在仓库主分支的位置';
                 hint.classList.add('warning');
                 return; // 如果没按规范，直接返回，不查 API
             }
 
             // 2. 检查是否有非法字符 (如空格、中文字符等，这里简单校验)
             if (/[\s\u4e00-\u9fa5]/.test(val)) {
-                hint.textContent = '包含非法字符（空格或中文），请检查路径格式';
+                hint.textContent = '输入中包含非法字符';
                 hint.classList.add('error');
                 return;
             }
