@@ -93,43 +93,22 @@
         .dir-list::-webkit-scrollbar { width: 4px; }
         .dir-list::-webkit-scrollbar-thumb { background: var(--md-outline-variant); border-radius: 2px; }
 
-        /* 目录项 */
-        .dir-item-wrap {
-            display: flex;
-            align-items: center;
-            border-radius: 8px;
-            transition: background 0.2s;
-        }
-        .dir-item-wrap:hover { background: var(--md-surface-container-highest); }
-        
-        /* 名称区域点击 -> 填入路径 */
-        .dir-item-name {
-            flex: 1;
+        /* 目录项 (去掉了右侧按钮，变成一整行点击) */
+        .dir-item {
             display: flex;
             align-items: center;
             gap: 12px;
             padding: 10px 12px;
+            border-radius: 8px;
             cursor: pointer;
             font-size: 14px;
             color: var(--md-on-surface);
+            transition: background 0.2s;
             word-break: break-all;
-            min-width: 0;
         }
-        .dir-item-name .material-symbols-rounded { font-size: 20px; color: var(--md-secondary); flex-shrink: 0; }
-        .dir-item-name.file .material-symbols-rounded { color: var(--md-outline); }
-        
-        /* 进入按钮 -> 仅文件夹显示 */
-        .dir-enter-btn {
-            padding: 10px;
-            color: var(--md-primary);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            border-radius: 50%;
-        }
-        .dir-enter-btn:hover { background: var(--md-surface-container); }
+        .dir-item:hover { background: var(--md-surface-container-highest); }
+        .dir-item .material-symbols-rounded { font-size: 20px; color: var(--md-secondary); flex-shrink: 0; }
+        .dir-item.file .material-symbols-rounded { color: var(--md-outline); }
 
         .dir-loading {
             text-align: center; padding: 20px; font-size: 14px; color: var(--md-on-surface-variant);
@@ -248,7 +227,7 @@
             </a>
         </div>
 
-        <!-- 更多选项 (包含输入和更轻松的输入) -->
+        <!-- 更多选项 -->
         <div class="section-title" onclick="toggleMore()">
             <span>更多</span>
             <span class="material-symbols-rounded" id="more-icon" style="transition: transform 0.3s;">expand_more</span>
@@ -256,7 +235,6 @@
         
         <div class="more-panel" id="more-panel">
             
-            <!-- 输入框与按钮 -->
             <div class="custom-input-group">
                 <label for="path-input">输入欲查看文件在仓库的位置</label>
                 <input type="text" id="path-input" placeholder="例如: /index.html" autocomplete="off" oninput="validatePath()">
@@ -269,7 +247,7 @@
                 </a>
             </div>
 
-            <!-- 更轻松的输入 (嵌入目录浏览器) -->
+            <!-- 更轻松的输入 -->
             <div class="section-title" style="font-size: 16px; margin: 8px 4px; cursor: default;">
                 更轻松的输入
             </div>
@@ -288,7 +266,6 @@
     </div>
 
     <script>
-        // --- 展开/收起更多 ---
         let dirLoaded = false;
         function toggleMore() {
             const panel = document.getElementById('more-panel');
@@ -296,14 +273,12 @@
             panel.classList.toggle('open');
             icon.style.transform = panel.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0deg)';
 
-            // 首次展开时加载目录
             if (panel.classList.contains('open') && !dirLoaded) {
                 fetchDirectory('');
                 dirLoaded = true;
             }
         }
 
-        // --- 手动输入验证与跳转 ---
         let debounceTimer;
         function validatePath() {
             const input = document.getElementById('path-input');
@@ -362,7 +337,6 @@
             if (!val) { alert('请输入文件路径！'); return; }
             if (!val.startsWith('/')) val = '/' + val;
             
-            // 智能补全 .html
             const lastSegment = val.split('/').pop();
             if (lastSegment && !lastSegment.includes('.') && val.split('/').length > 1) {
                 val += '.html';
@@ -370,7 +344,7 @@
             window.location.href = "https://tiry.itlaozai.top" + val;
         }
 
-        // --- 目录浏览器逻辑 ---
+        // --- 目录浏览器核心 ---
         const REPO_OWNER = 'Yokitu';
         const REPO_NAME = 'TiryWebsite';
         const BRANCH = 'main';
@@ -391,7 +365,6 @@
                 let data = await response.json();
                 if (!Array.isArray(data)) data = [data];
 
-                // 排序：文件夹在前，文件在后
                 data.sort((a, b) => {
                     if (a.type === b.type) return a.name.localeCompare(b.name);
                     return a.type === 'dir' ? -1 : 1;
@@ -399,22 +372,17 @@
 
                 listEl.innerHTML = '';
 
-                // 返回上一级
                 if (path !== '') {
-                    const backWrap = document.createElement('div');
-                    backWrap.className = 'dir-item-wrap';
-                    backWrap.innerHTML = `
-                        <div class="dir-item-name">
-                            <span class="material-symbols-rounded">arrow_upward</span> 返回上一级
-                        </div>
-                    `;
-                    backWrap.querySelector('.dir-item-name').onclick = () => {
+                    const backItem = document.createElement('div');
+                    backItem.className = 'dir-item';
+                    backItem.innerHTML = `<span class="material-symbols-rounded">arrow_upward</span> 返回上一级`;
+                    backItem.onclick = () => {
                         const parts = path.split('/');
                         parts.pop();
                         const parentPath = parts.join('/');
                         fetchDirectory(parentPath);
                     };
-                    listEl.appendChild(backWrap);
+                    listEl.appendChild(backItem);
                 }
 
                 if (data.length === 0) {
@@ -423,38 +391,25 @@
                 }
 
                 data.forEach(item => {
-                    const wrap = document.createElement('div');
-                    wrap.className = 'dir-item-wrap';
-
+                    const el = document.createElement('div');
                     const isDir = item.type === 'dir';
+                    el.className = `dir-item ${isDir ? 'dir' : 'file'}`;
+                    
                     const iconName = isDir ? 'folder' : 'draft';
-                    const absolutePath = '/' + item.path;
+                    el.innerHTML = `<span class="material-symbols-rounded">${iconName}</span> ${item.name}`;
 
-                    // 左侧：点击填入路径
-                    const nameEl = document.createElement('div');
-                    nameEl.className = `dir-item-name ${isDir ? 'dir' : 'file'}`;
-                    nameEl.innerHTML = `<span class="material-symbols-rounded">${iconName}</span> ${item.name}`;
-                    nameEl.onclick = () => {
+                    // 点击事件：填入路径 + 如果是文件夹则进入
+                    el.onclick = () => {
                         const input = document.getElementById('path-input');
-                        input.value = absolutePath;
+                        input.value = '/' + item.path;
                         validatePath(); // 触发检查
-                    };
-                    wrap.appendChild(nameEl);
 
-                    // 右侧：如果是文件夹，显示“进入”按钮
-                    if (isDir) {
-                        const enterBtn = document.createElement('div');
-                        enterBtn.className = 'dir-enter-btn';
-                        enterBtn.innerHTML = `<span class="material-symbols-rounded" style="font-size: 18px;">arrow_forward_ios</span>`;
-                        enterBtn.title = '进入该文件夹';
-                        enterBtn.onclick = (e) => {
-                            e.stopPropagation(); // 防止触发外侧事件
+                        if (isDir) {
+                            // 如果是文件夹，同时进入文件夹
                             fetchDirectory(item.path);
-                        };
-                        wrap.appendChild(enterBtn);
-                    }
-
-                    listEl.appendChild(wrap);
+                        }
+                    };
+                    listEl.appendChild(el);
                 });
 
             } catch (error) {
