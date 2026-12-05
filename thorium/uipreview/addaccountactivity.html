@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Thorium · 添加账号</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0,0" rel="stylesheet">
+  <link rel="stylesheet" href="https://tiry.itlaozai.top/thorium/uipreview/m3e.css">
+  <style>
+    * { box-sizing: border-box; }
+    
+    body {
+      background: var(--m3e-surface);
+      color: var(--m3e-on-surface);
+      font-family: var(--m3e-font-family);
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* 顶部标题栏 */
+    .top-app-bar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 16px 8px;
+      background: var(--m3e-surface);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .back-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--m3e-shape-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      color: var(--m3e-on-surface);
+      border: none;
+      cursor: pointer;
+      margin-left: -8px;
+    }
+    .back-btn:hover { background: rgba(0,0,0,0.06); }
+    .top-title {
+      font: var(--m3e-font-title-lg);
+      font-weight: 500;
+    }
+
+    /* 内容区 */
+    .content {
+      flex: 1;
+      padding: 8px 16px 96px;
+      overflow-y: auto;
+    }
+
+    /* 表单布局 */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    /* 自定义输入框（贴合截图和 M3 风格） */
+    .input-box {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--m3e-outline);
+      border-radius: var(--m3e-shape-md);
+      padding: 0 16px;
+      height: 56px;
+      background: transparent;
+      transition: border-color 0.2s ease;
+      position: relative;
+    }
+    .input-box:focus-within {
+      border-color: var(--m3e-primary);
+      border-width: 2px;
+      padding: 0 15px; /* 补偿边框增宽 */
+    }
+    .input-box .leading-icon {
+      color: var(--m3e-on-surface-variant);
+      font-size: 24px;
+      margin-right: 12px;
+      user-select: none;
+    }
+    .input-box input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--m3e-on-surface);
+      font: var(--m3e-font-body-lg);
+      outline: none;
+      min-width: 0;
+    }
+    .input-box input::placeholder {
+      color: var(--m3e-on-surface-variant);
+      opacity: 0.7;
+    }
+
+    /* 下拉菜单触发器（类似输入框） */
+    .dropdown-trigger {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--m3e-outline);
+      border-radius: var(--m3e-shape-md);
+      padding: 0 16px;
+      height: 56px;
+      background: transparent;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.2s ease;
+      position: relative;
+    }
+    .dropdown-trigger:hover { background: rgba(0,0,0,0.02); }
+    .dropdown-trigger.active {
+      border-color: var(--m3e-primary);
+      border-width: 2px;
+      padding: 0 15px;
+    }
+    .dropdown-trigger .leading-icon {
+      color: var(--m3e-on-surface-variant);
+      font-size: 24px;
+      margin-right: 12px;
+    }
+    .dropdown-trigger .value {
+      flex: 1;
+      font: var(--m3e-font-body-lg);
+      color: var(--m3e-on-surface);
+    }
+    .dropdown-trigger .trailing-icon {
+      color: var(--m3e-on-surface-variant);
+      font-size: 24px;
+    }
+
+    /* 浮动标签（截图中的带边框文字） */
+    .floating-label {
+      position: absolute;
+      top: -8px;
+      left: 12px;
+      background: var(--m3e-surface);
+      padding: 0 4px;
+      font: var(--m3e-font-body-sm);
+      color: var(--m3e-on-surface-variant);
+      pointer-events: none;
+      transition: color 0.2s ease;
+    }
+    .dropdown-trigger.active .floating-label {
+      color: var(--m3e-primary);
+    }
+
+    /* 高级选项展开按钮 */
+    .advanced-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: none;
+      color: var(--m3e-on-surface);
+      font: var(--m3e-font-title-sm);
+      font-weight: 500;
+      cursor: pointer;
+      padding: 8px 4px;
+      margin-bottom: 8px;
+    }
+    .advanced-toggle .material-symbols-outlined {
+      transition: transform 0.2s ease;
+      color: var(--m3e-on-surface-variant);
+    }
+    .advanced-toggle.open .material-symbols-outlined {
+      transform: rotate(180deg);
+    }
+
+    /* 高级选项内容区 */
+    .advanced-content {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transition: max-height 0.3s ease, opacity 0.3s ease, margin 0.3s ease;
+    }
+    .advanced-content.show {
+      max-height: 400px;
+      opacity: 1;
+    }
+
+    /* 双列布局 (算法/位数) */
+    .row-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* 下拉面板 (绝对定位) */
+    .dropdown-menu {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 4px);
+      background: var(--m3e-surface-container-high);
+      border-radius: var(--m3e-shape-xs);
+      box-shadow: var(--m3e-elevation-2);
+      padding: 8px 0;
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+    }
+    .dropdown-menu.show { display: flex; }
+    .dropdown-item {
+      padding: 12px 16px;
+      font: var(--m3e-font-body-md);
+      color: var(--m3e-on-surface);
+      cursor: pointer;
+      text-align: left;
+      border: none;
+      background: transparent;
+    }
+    .dropdown-item:hover { background: rgba(0,0,0,0.04); }
+    .dropdown-item.selected {
+      color: var(--m3e-primary);
+      font-weight: 500;
+    }
+
+    /* FAB */
+    .fab {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 56px;
+      height: 56px;
+      border-radius: var(--m3e-shape-lg);
+      background: var(--m3e-primary-container);
+      color: var(--m3e-on-primary-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--m3e-elevation-3);
+      border: none;
+      cursor: pointer;
+      z-index: 100;
+      transition: box-shadow 0.2s ease, transform 0.15s ease;
+    }
+    .fab:hover { box-shadow: var(--m3e-elevation-4); }
+    .fab:active { transform: scale(0.94); }
+    .fab .material-symbols-outlined { font-size: 24px; }
+
+    /* 移动端适配 */
+    @media (max-width: 380px) {
+      .row-2col { gap: 8px; }
+      .dropdown-trigger .value, .input-box input { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 顶栏 -->
+  <header class="top-app-bar">
+    <button class="back-btn" aria-label="返回">
+      <span class="material-symbols-outlined">arrow_back</span>
+    </button>
+    <div class="top-title">配置新账户</div>
+  </header>
+
+  <!-- 内容区 -->
+  <main class="content">
+    <div class="form-group">
+      
+      <!-- 平台 (下拉选择 账密/2FA) -->
+      <div class="dropdown-trigger" id="platformTrigger">
+        <span class="material-symbols-outlined leading-icon">domain</span>
+        <span class="value" id="platformValue">2FA</span>
+        <span class="material-symbols-outlined trailing-icon">arrow_drop_down</span>
+        <!-- 下拉菜单 -->
+        <div class="dropdown-menu" id="platformMenu">
+          <button class="dropdown-item" data-value="账密">账密</button>
+          <button class="dropdown-item selected" data-value="2FA">2FA</button>
+        </div>
+      </div>
+
+      <!-- 用户名 -->
+      <div class="input-box">
+        <span class="material-symbols-outlined leading-icon">person</span>
+        <input type="text" placeholder="用户名">
+      </div>
+
+      <!-- 密码/密钥 -->
+      <div class="input-box">
+        <span class="material-symbols-outlined leading-icon">password</span>
+        <input type="password" placeholder="密码 / 密钥">
+      </div>
+    </div>
+
+    <!-- 高级选项 Toggle -->
+    <button class="advanced-toggle" id="advancedToggle">
+      <span class="material-symbols-outlined">expand_more</span>
+      高级选项
+    </button>
+
+    <!-- 高级选项内容区 -->
+    <div class="advanced-content" id="advancedContent">
+      
+      <!-- 类型 -->
+      <div class="dropdown-trigger" id="typeTrigger">
+        <div class="floating-label">类型</div>
+        <span class="material-symbols-outlined leading-icon">functions</span>
+        <span class="value" id="typeValue">TOTP</span>
+        <span class="material-symbols-outlined trailing-icon">arrow_drop_down</span>
+        <div class="dropdown-menu" id="typeMenu">
+          <button class="dropdown-item selected" data-value="TOTP">TOTP</button>
+          <button class="dropdown-item" data-value="HOTP">HOTP</button>
+          <button class="dropdown-item" data-value="STEAM">STEAM</button>
+        </div>
+      </div>
+
+      <!-- 时间间隔 -->
+      <div class="dropdown-trigger" id="intervalTrigger">
+        <div class="floating-label">时间间隔</div>
+        <span class="material-symbols-outlined leading-icon">timer</span>
+        <span class="value" id="intervalValue">30 秒</span>
+        <span class="material-symbols-outlined trailing-icon">arrow_drop_down</span>
+        <div class="dropdown-menu" id="intervalMenu">
+          <button class="dropdown-item" data-value="15 秒">15 秒</button>
+          <button class="dropdown-item selected" data-value="30 秒">30 秒</button>
+          <button class="dropdown-item" data-value="60 秒">60 秒</button>
+        </div>
+      </div>
+
+      <!-- 双列：算法 / 位数 -->
+      <div class="row-2col">
+        <!-- 算法 -->
+        <div class="dropdown-trigger" id="algoTrigger">
+          <div class="floating-label">算法</div>
+          <span class="material-symbols-outlined leading-icon">tag</span>
+          <span class="value" id="algoValue">SHA1</span>
+          <span class="material-symbols-outlined trailing-icon">arrow_drop_down</span>
+          <div class="dropdown-menu" id="algoMenu">
+            <button class="dropdown-item selected" data-value="SHA1">SHA1</button>
+            <button class="dropdown-item" data-value="SHA256">SHA256</button>
+            <button class="dropdown-item" data-value="SHA512">SHA512</button>
+          </div>
+        </div>
+
+        <!-- 位数 -->
+        <div class="dropdown-trigger" id="digitsTrigger">
+          <div class="floating-label">位数</div>
+          <span class="material-symbols-outlined leading-icon">pin</span>
+          <span class="value" id="digitsValue">6</span>
+          <span class="material-symbols-outlined trailing-icon">arrow_drop_down</span>
+          <div class="dropdown-menu" id="digitsMenu">
+            <button class="dropdown-item selected" data-value="6">6</button>
+            <button class="dropdown-item" data-value="7">7</button>
+            <button class="dropdown-item" data-value="8">8</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FAB 完成 -->
+  <button class="fab" aria-label="完成">
+    <span class="material-symbols-outlined">check</span>
+  </button>
+
+  <script>
+    (function() {
+      // 通用下拉菜单控制逻辑
+      function setupDropdown(triggerId, menuId, valueId) {
+        const trigger = document.getElementById(triggerId);
+        const menu = document.getElementById(menuId);
+        const valueDisplay = document.getElementById(valueId);
+        const items = menu.querySelectorAll('.dropdown-item');
+
+        // 点击触发器切换菜单
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          // 关闭其他所有菜单
+          document.querySelectorAll('.dropdown-menu').forEach(m => {
+            if (m !== menu) m.classList.remove('show');
+          });
+          document.querySelectorAll('.dropdown-trigger').forEach(t => {
+            if (t !== trigger) t.classList.remove('active');
+          });
+
+          menu.classList.toggle('show');
+          trigger.classList.toggle('active');
+        });
+
+        // 点击选项
+        items.forEach(item => {
+          item.addEventListener('click', (e) => {
+            e.stopPropagation();
+            // 移除同组其他选中状态
+            items.forEach(i => i.classList.remove('selected'));
+            item.classList.add('selected');
+            
+            // 更新显示值
+            valueDisplay.textContent = item.dataset.value;
+            
+            // 关闭菜单
+            menu.classList.remove('show');
+            trigger.classList.remove('active');
+          });
+        });
+      }
+
+      // 初始化所有下拉菜单
+      setupDropdown('platformTrigger', 'platformMenu', 'platformValue');
+      setupDropdown('typeTrigger', 'typeMenu', 'typeValue');
+      setupDropdown('intervalTrigger', 'intervalMenu', 'intervalValue');
+      setupDropdown('algoTrigger', 'algoMenu', 'algoValue');
+      setupDropdown('digitsTrigger', 'digitsMenu', 'digitsValue');
+
+      // 点击页面其他位置关闭所有下拉菜单
+      document.addEventListener('click', () => {
+        document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('show'));
+        document.querySelectorAll('.dropdown-trigger').forEach(t => t.classList.remove('active'));
+      });
+
+      // 高级选项展开/收起
+      const advancedToggle = document.getElementById('advancedToggle');
+      const advancedContent = document.getElementById('advancedContent');
+
+      advancedToggle.addEventListener('click', () => {
+        advancedToggle.classList.toggle('open');
+        advancedContent.classList.toggle('show');
+      });
+    })();
+  </script>
+</body>
+</html>
