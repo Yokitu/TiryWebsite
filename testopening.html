@@ -21,9 +21,10 @@
             overflow: hidden;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
+            transition: opacity 0.4s ease; /* 页面淡出防闪光 */
         }
 
-        /* 动画容器 */
+        /* 动画容器 - 默认直接带 play 类，一加载就播 */
         .splash-container {
             display: flex;
             flex-direction: column;
@@ -31,13 +32,8 @@
             justify-content: center;
             opacity: 0;
             transform: scale(0.8);
-        }
-
-        /* 触发动画的类 */
-        .splash-container.play {
-            /* 1.5秒 M3E 弹簧动效 */
             animation: splashAnimation 1.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-            animation-iteration-count: 1; /* 不循环 */
+            animation-iteration-count: 1;
         }
 
         /* 商标容器 */
@@ -47,7 +43,7 @@
             border-radius: 32px;
             overflow: hidden;
             margin-bottom: 24px;
-            box-shadow: 0 8px 32px rgba(125, 255, 255, 0.2); /* 微微的天蓝色光晕 */
+            box-shadow: 0 8px 32px rgba(125, 255, 255, 0.2);
         }
 
         .logo-container svg {
@@ -61,20 +57,18 @@
             font-size: 42px;
             font-weight: 800;
             letter-spacing: 1px;
-            color: #FFFFFF; /* 纯白色 */
+            color: #FFFFFF;
         }
 
-        /* 副标题 */
+        /* 副标题（宣传语） */
         .subtitle {
             font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
             color: #7dffff;
-            font-size: 13px;
+            font-size: 14px;
             margin-top: 12px;
-            letter-spacing: 4px;
+            letter-spacing: 2px; /* 稍微改小点适应长文案 */
             opacity: 0;
-        }
-
-        .splash-container.play .subtitle {
+            /* 延迟 0.8 秒淡入 */
             animation: fadeIn 1s ease-in 0.8s forwards;
         }
 
@@ -91,10 +85,10 @@
         }
     </style>
 </head>
-<body>
+<body id="splash-body">
 
     <!-- 动画主体 -->
-    <div class="splash-container" id="splash">
+    <div class="splash-container">
         <!-- 加入 SVG 商标 -->
         <div class="logo-container">
             <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300.2454 300.2454">
@@ -108,30 +102,28 @@
             </svg>
         </div>
         
-        <!-- 标题 -->
+        <!-- 标题与宣传语 -->
         <div class="tiry-title">Tiry</div>
         <div class="subtitle">童友，共成长，同进步</div>
     </div>
 
     <script>
-        // 1. 设定前 3 秒纯黑屏等待
-        const BLACK_SCREEN_DELAY = 3000;
+        // 动画持续 1.5s + 停留 1s = 2s 后开始跳转
+        const ANIMATION_PLUS_STAY = 2000;
+        const FADE_OUT_DURATION = 400; // 页面淡出 0.4s
 
-        // 获取容器
-        const splashElement = document.getElementById('splash');
+        const bodyElement = document.getElementById('splash-body');
 
-        // 3 秒后触发动画
         setTimeout(() => {
-            splashElement.classList.add('play');
+            // 页面平滑淡出，避免跳转白底页面时闪光
+            bodyElement.style.opacity = '0';
             
-            // 如果需要在动画结束后（大约 1.5 秒后）自动跳转主站，可以打开下面的注释
-            /*
+            // 淡出后跳转主站
             setTimeout(() => {
                 window.location.href = "https://tiry.itlaozai.top/";
-            }, 1500);
-            */
-            
-        }, BLACK_SCREEN_DELAY);
+            }, FADE_OUT_DURATION);
+
+        }, ANIMATION_PLUS_STAY);
     </script>
 
 </body>
