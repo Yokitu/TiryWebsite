@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Tiry Web Loading...</title>
+    <title>TiryWebsite</title>
     <style>
-        /* 重置并设定全屏黑底 */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
+        
         body {
             background-color: #000000;
             width: 100vw;
@@ -18,81 +18,76 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            overflow: hidden; /* 防止出现滚动条 */
-            /* 禁用长按选中和点击高亮 */
+            overflow: hidden;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* 动画容器：默认隐藏，等 5 秒后由 JS 触发 */
+        /* 动画容器 */
         .splash-container {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            opacity: 0; /* 初始透明 */
-            transform: scale(0.8); /* 初始稍微缩小 */
+            opacity: 0;
+            transform: scale(0.8);
         }
 
-        /* 激活状态：当 JavaScript 加上这个类时，触发动画 */
+        /* 触发动画的类 */
         .splash-container.play {
-            /* 动画名称、时长、缓动（M3E 弹簧感）、延迟、填充模式（保持最终状态）、播放次数（1次） */
+            /* 1.5秒 M3E 弹簧动效 */
             animation: splashAnimation 1.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-            animation-iteration-count: 1;
+            animation-iteration-count: 1; /* 不循环 */
         }
 
-        /* 字体样式模拟 Tiry 风格 */
+        /* 商标容器 */
+        .logo-container {
+            width: 140px;
+            height: 140px;
+            border-radius: 32px;
+            overflow: hidden;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 32px rgba(125, 255, 255, 0.2); /* 微微的天蓝色光晕 */
+        }
+
+        .logo-container svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* 标题样式 */
         .tiry-title {
             font-family: 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-            font-size: 72px;
-            font-weight: 900;
-            letter-spacing: 2px;
-            /* 这里使用了类似你们商标里线条的黄色，以及底座的颜色 */
-            background: linear-gradient(135deg, #FBC02D 0%, #FBC02D 40%, #2c6d2f 60%, #7dffff 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            /* 添加一点发光效果 */
-            filter: drop-shadow(0 0 15px rgba(251, 192, 45, 0.4));
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #FFFFFF; /* 纯白色 */
         }
 
-        /* 顶部小标 */
+        /* 副标题 */
         .subtitle {
             font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
             color: #7dffff;
-            font-size: 14px;
+            font-size: 13px;
             margin-top: 12px;
             letter-spacing: 4px;
             opacity: 0;
         }
 
-        /* 子标题延迟浮现 */
         .splash-container.play .subtitle {
             animation: fadeIn 1s ease-in 0.8s forwards;
         }
 
-        /* 核心动画：从缩小、透明，带一点回弹地放大到正常大小 */
+        /* 核心动画：缩小透明到放大显现 */
         @keyframes splashAnimation {
-            0% {
-                opacity: 0;
-                transform: scale(0.8);
-            }
-            100% {
-                opacity: 1;
-                transform: scale(1);
-            }
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
         }
 
-        /* 子标题淡入动画 */
+        /* 副标题淡入 */
         @keyframes fadeIn {
-            0% {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
@@ -100,31 +95,40 @@
 
     <!-- 动画主体 -->
     <div class="splash-container" id="splash">
+        <!-- 加入 SVG 商标 -->
+        <div class="logo-container">
+            <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300.2454 300.2454">
+                <rect x="0" y="0" width="300.2454" height="300.2454" fill="#2c6d2f" />
+                <path d="M75.06135,95.65825c0,-82.91048 67.21222,-150.1227 150.1227,-150.1227c82.91047,0 150.1227,67.21222 150.1227,150.1227c0,82.91048 -67.21222,150.1227 -150.1227,150.1227c-82.91048,0 -150.1227,-67.21222 -150.1227,-150.1227z" fill="#7dffff" />
+                <path d="M-75.06135,245.78095c0,-82.91048 67.21222,-150.1227 150.1227,-150.1227c82.91048,0 150.1227,67.21222 150.1227,150.1227c0,82.91048 -67.21222,150.1227 -150.1227,150.1227c-82.91048,0 -150.1227,-67.21222 -150.1227,-150.1227z" fill="#ff7c7c" />
+                <path d="M23.11366,22.34663c70.43324,0 127.53068,28.54871 127.53068,63.76534" fill="none" stroke="#ffe600" stroke-width="10"/>
+                <path d="M150.64433,213.64264c0,35.21662 -57.09743,63.76534 -127.53068,63.76534c-0.35453,0 -0.70227,-0.00251 -1.04327,-0.00749" fill="none" stroke="#ffe600" stroke-width="10"/>
+                <path d="M150.64433,213.64264v-127.53068z" fill="none" stroke="#ffe600" stroke-width="10"/>
+                <path d="M150.64433,86.11196c0,-35.21662 57.09743,-63.76534 127.53067,-63.76534" fill="none" stroke="#ffe600" stroke-width="10"/>
+            </svg>
+        </div>
+        
+        <!-- 标题 -->
         <div class="tiry-title">Tiry</div>
-        <div class="subtitle">为你而生</div>
+        <div class="subtitle">童友，</div>
     </div>
 
     <script>
-        // 1. 设定黑屏等待时间（5000 毫秒 = 5 秒）
-        const BLACK_SCREEN_DELAY = 5000;
+        // 1. 设定前 3 秒纯黑屏等待
+        const BLACK_SCREEN_DELAY = 3000;
 
-        // 2. 设定动画播放时长（与 CSS 中的 1.5s 对应）
-        const ANIMATION_DURATION = 1500;
-
-        // 获取元素
+        // 获取容器
         const splashElement = document.getElementById('splash');
 
-        // 等待 5 秒黑屏
+        // 3 秒后触发动画
         setTimeout(() => {
-            // 给容器添加 'play' 类，触发 CSS 动画
             splashElement.classList.add('play');
-
-            // 动画播放完毕后执行跳转（可选）
-            // 如果你希望动画播完后自动跳转到网页，可以取消下面这段代码的注释：
+            
+            // 如果需要在动画结束后（大约 1.5 秒后）自动跳转主站，可以打开下面的注释
             /*
             setTimeout(() => {
                 window.location.href = "https://tiry.itlaozai.top/";
-            }, ANIMATION_DURATION);
+            }, 1500);
             */
             
         }, BLACK_SCREEN_DELAY);
