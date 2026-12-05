@@ -56,7 +56,7 @@
     .content {
       flex: 1;
       padding: 8px 16px 96px;
-      overflow-y: auto;
+      position: relative; 
     }
 
     /* 表单布局 */
@@ -67,7 +67,7 @@
       margin-bottom: 24px;
     }
 
-    /* 自定义输入框（贴合截图和 M3 风格） */
+    /* 自定义输入框 */
     .input-box {
       display: flex;
       align-items: center;
@@ -82,7 +82,7 @@
     .input-box:focus-within {
       border-color: var(--m3e-primary);
       border-width: 2px;
-      padding: 0 15px; /* 补偿边框增宽 */
+      padding: 0 15px;
     }
     .input-box .leading-icon {
       color: var(--m3e-on-surface-variant);
@@ -104,7 +104,7 @@
       opacity: 0.7;
     }
 
-    /* 下拉菜单触发器（类似输入框） */
+    /* 下拉菜单触发器 */
     .dropdown-trigger {
       display: flex;
       align-items: center;
@@ -139,7 +139,7 @@
       font-size: 24px;
     }
 
-    /* 浮动标签（截图中的带边框文字） */
+    /* 浮动标签 */
     .floating-label {
       position: absolute;
       top: -8px;
@@ -155,7 +155,7 @@
       color: var(--m3e-primary);
     }
 
-    /* 高级选项展开按钮 */
+    /* 高级选项 Toggle */
     .advanced-toggle {
       display: flex;
       align-items: center;
@@ -182,24 +182,24 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
-      overflow: hidden;
+      overflow: visible;
       max-height: 0;
       opacity: 0;
       transition: max-height 0.3s ease, opacity 0.3s ease, margin 0.3s ease;
     }
     .advanced-content.show {
-      max-height: 400px;
+      max-height: 600px;
       opacity: 1;
     }
 
-    /* 双列布局 (算法/位数) */
+    /* 双列布局 */
     .row-2col {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
     }
 
-    /* 下拉面板 (绝对定位) */
+    /* 下拉面板 */
     .dropdown-menu {
       position: absolute;
       left: 0;
@@ -207,12 +207,22 @@
       top: calc(100% + 4px);
       background: var(--m3e-surface-container-high);
       border-radius: var(--m3e-shape-xs);
-      box-shadow: var(--m3e-elevation-2);
+      box-shadow: var(--m3e-elevation-3);
       padding: 8px 0;
-      z-index: 100;
+      z-index: 999;
       display: none;
       flex-direction: column;
     }
+    
+    /* 针对右侧“位数”下拉菜单靠右对齐 */
+    .row-2col .dropdown-trigger:last-child .dropdown-menu {
+      left: auto;
+      right: 0;
+      min-width: 100%;
+      width: max-content;
+      min-width: 120px;
+    }
+
     .dropdown-menu.show { display: flex; }
     .dropdown-item {
       padding: 12px 16px;
@@ -222,6 +232,7 @@
       text-align: left;
       border: none;
       background: transparent;
+      white-space: nowrap;
     }
     .dropdown-item:hover { background: rgba(0,0,0,0.04); }
     .dropdown-item.selected {
@@ -252,6 +263,22 @@
     .fab:active { transform: scale(0.94); }
     .fab .material-symbols-outlined { font-size: 24px; }
 
+    /* 动态表单项显隐 */
+    .field-2fa, .field-credential {
+      display: none;
+    }
+    .field-2fa.active, .field-credential.active {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     /* 移动端适配 */
     @media (max-width: 380px) {
       .row-2col { gap: 8px; }
@@ -260,7 +287,6 @@
   </style>
 </head>
 <body>
-  <!-- 顶栏 -->
   <header class="top-app-bar">
     <button class="back-btn" aria-label="返回">
       <span class="material-symbols-outlined">arrow_back</span>
@@ -268,44 +294,62 @@
     <div class="top-title">配置新账户</div>
   </header>
 
-  <!-- 内容区 -->
   <main class="content">
     <div class="form-group">
-      
-      <!-- 平台 (下拉选择 账密/2FA) -->
-      <div class="dropdown-trigger" id="platformTrigger">
-        <span class="material-symbols-outlined leading-icon">domain</span>
-        <span class="value" id="platformValue">2FA</span>
+      <!-- 1. 平台 (自由输入或下拉) -->
+      <div class="input-box">
+        <span class="material-symbols-outlined leading-icon">language</span>
+        <input type="text" placeholder="平台名称 (如 GitHub, Google)">
+      </div>
+
+      <!-- 2. 账号类型 (下拉选择 2FA / 账密) -->
+      <div class="dropdown-trigger" id="typePlatformTrigger">
+        <span class="material-symbols-outlined leading-icon">category</span>
+        <span class="value" id="typePlatformValue">2FA (验证码)</span>
         <span class="material-symbols-outlined trailing-icon">arrow_drop_down</span>
-        <!-- 下拉菜单 -->
-        <div class="dropdown-menu" id="platformMenu">
-          <button class="dropdown-item" data-value="账密">账密</button>
-          <button class="dropdown-item selected" data-value="2FA">2FA</button>
+        <div class="dropdown-menu" id="typePlatformMenu">
+          <button class="dropdown-item selected" data-value="2FA (验证码)">2FA (验证码)</button>
+          <button class="dropdown-item" data-value="账密 (密码)">账密 (密码)</button>
         </div>
       </div>
 
-      <!-- 用户名 -->
-      <div class="input-box">
-        <span class="material-symbols-outlined leading-icon">person</span>
-        <input type="text" placeholder="用户名">
+      <!-- 3. 动态字段：2FA 模式 -->
+      <div class="field-2fa active" id="field2FA">
+        <!-- 用户名 (选填) -->
+        <div class="input-box">
+          <span class="material-symbols-outlined leading-icon">person</span>
+          <input type="text" placeholder="用户名 (选填)">
+        </div>
+        <!-- 密钥 -->
+        <div class="input-box">
+          <span class="material-symbols-outlined leading-icon">password</span>
+          <input type="text" placeholder="密钥 (Base32)">
+        </div>
       </div>
 
-      <!-- 密码/密钥 -->
-      <div class="input-box">
-        <span class="material-symbols-outlined leading-icon">password</span>
-        <input type="password" placeholder="密码 / 密钥">
+      <!-- 4. 动态字段：账密模式 -->
+      <div class="field-credential" id="fieldCredential">
+        <!-- 用户名 -->
+        <div class="input-box">
+          <span class="material-symbols-outlined leading-icon">person</span>
+          <input type="text" placeholder="用户名 / 邮箱">
+        </div>
+        <!-- 密码 -->
+        <div class="input-box">
+          <span class="material-symbols-outlined leading-icon">password</span>
+          <input type="password" placeholder="密码">
+        </div>
       </div>
     </div>
 
     <!-- 高级选项 Toggle -->
-    <button class="advanced-toggle" id="advancedToggle">
+    <button class="advanced-toggle open" id="advancedToggle">
       <span class="material-symbols-outlined">expand_more</span>
       高级选项
     </button>
 
     <!-- 高级选项内容区 -->
-    <div class="advanced-content" id="advancedContent">
-      
+    <div class="advanced-content show" id="advancedContent">
       <!-- 类型 -->
       <div class="dropdown-trigger" id="typeTrigger">
         <div class="floating-label">类型</div>
@@ -360,71 +404,88 @@
           </div>
         </div>
       </div>
-
     </div>
   </main>
 
-  <!-- FAB 完成 -->
   <button class="fab" aria-label="完成">
     <span class="material-symbols-outlined">check</span>
   </button>
 
   <script>
     (function() {
-      // 通用下拉菜单控制逻辑
-      function setupDropdown(triggerId, menuId, valueId) {
+      function setupDropdown(triggerId, menuId, valueId, onChange) {
         const trigger = document.getElementById(triggerId);
         const menu = document.getElementById(menuId);
         const valueDisplay = document.getElementById(valueId);
         const items = menu.querySelectorAll('.dropdown-item');
 
-        // 点击触发器切换菜单
         trigger.addEventListener('click', (e) => {
           e.stopPropagation();
-          // 关闭其他所有菜单
-          document.querySelectorAll('.dropdown-menu').forEach(m => {
-            if (m !== menu) m.classList.remove('show');
-          });
-          document.querySelectorAll('.dropdown-trigger').forEach(t => {
-            if (t !== trigger) t.classList.remove('active');
-          });
+          const willOpen = !menu.classList.contains('show');
 
-          menu.classList.toggle('show');
-          trigger.classList.toggle('active');
+          document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('show'));
+          document.querySelectorAll('.dropdown-trigger').forEach(t => t.classList.remove('active'));
+
+          if (willOpen) {
+            menu.classList.add('show');
+            trigger.classList.add('active');
+          }
         });
 
-        // 点击选项
         items.forEach(item => {
           item.addEventListener('click', (e) => {
             e.stopPropagation();
-            // 移除同组其他选中状态
             items.forEach(i => i.classList.remove('selected'));
             item.classList.add('selected');
-            
-            // 更新显示值
             valueDisplay.textContent = item.dataset.value;
             
-            // 关闭菜单
             menu.classList.remove('show');
             trigger.classList.remove('active');
+
+            if (onChange) {
+              onChange(item.dataset.value);
+            }
           });
         });
       }
 
-      // 初始化所有下拉菜单
-      setupDropdown('platformTrigger', 'platformMenu', 'platformValue');
+      // 特殊处理：切换账号类型（2FA / 账密）
+      setupDropdown('typePlatformTrigger', 'typePlatformMenu', 'typePlatformValue', (value) => {
+        const field2FA = document.getElementById('field2FA');
+        const fieldCredential = document.getElementById('fieldCredential');
+        const advancedContent = document.getElementById('advancedContent');
+        const advancedToggle = document.getElementById('advancedToggle');
+
+        if (value.includes('2FA')) {
+          field2FA.classList.add('active');
+          fieldCredential.classList.remove('active');
+          // 2FA 时才显示高级选项
+          advancedToggle.style.display = 'flex';
+          if (advancedToggle.classList.contains('open')) {
+            advancedContent.classList.add('show');
+          }
+        } else {
+          field2FA.classList.remove('active');
+          fieldCredential.classList.add('active');
+          // 账密时隐藏高级选项（因为 TOTP 等配置不适用于账密）
+          advancedToggle.style.display = 'none';
+          advancedContent.classList.remove('show');
+        }
+      });
+
+      // 初始化其他下拉
       setupDropdown('typeTrigger', 'typeMenu', 'typeValue');
       setupDropdown('intervalTrigger', 'intervalMenu', 'intervalValue');
       setupDropdown('algoTrigger', 'algoMenu', 'algoValue');
       setupDropdown('digitsTrigger', 'digitsMenu', 'digitsValue');
 
-      // 点击页面其他位置关闭所有下拉菜单
+      // 点击空白处关闭
       document.addEventListener('click', () => {
         document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('show'));
         document.querySelectorAll('.dropdown-trigger').forEach(t => t.classList.remove('active'));
       });
 
-      // 高级选项展开/收起
+      // 高级选项折叠
       const advancedToggle = document.getElementById('advancedToggle');
       const advancedContent = document.getElementById('advancedContent');
 
