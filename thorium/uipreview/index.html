@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="teal">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Thorium - 工具箱 Android App</title>
+    <!-- 引入根目录的 M3E 样式 -->
+    <link rel="stylesheet" href="../../m3e.css">
+    <style>
+        body {
+            background-color: var(--md-surface);
+            color: var(--md-on-surface);
+            padding: 0;
+            margin: 0;
+            display: block; /* 覆盖 m3e 默认的 flex，允许页面滚动 */
+        }
+
+        /* 顶部沉浸式头图 */
+        .hero {
+            background: linear-gradient(135deg, var(--md-primary-container), var(--md-tertiary-container));
+            padding: 60px 24px 40px;
+            text-align: center;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 背景装饰圆 */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50px; left: -50px;
+            width: 200px; height: 200px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -60px; right: -40px;
+            width: 150px; height: 150px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+        }
+
+        .app-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 24px;
+            background: var(--md-surface);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 1;
+        }
+        .app-icon .material-symbols-rounded {
+            font-size: 56px;
+            color: var(--md-primary);
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+            color: var(--md-on-primary-container);
+            position: relative;
+            z-index: 1;
+        }
+        .hero p {
+            font-size: 16px;
+            color: var(--md-on-surface-variant);
+            margin: 0;
+            position: relative;
+            z-index: 1;
+            font-weight: 500;
+        }
+
+        /* 主内容区 */
+        .container {
+            max-width: 680px;
+            margin: -20px auto 40px;
+            padding: 0 16px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 滚动卡片 */
+        .card {
+            background: var(--md-surface-container-low);
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid var(--md-outline-variant);
+        }
+        .card h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 0 0 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--md-on-surface-variant);
+            margin: 0;
+        }
+
+        /* 特性列表 */
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .feature-item {
+            background: var(--md-surface-container-high);
+            padding: 16px;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .feature-item .material-symbols-rounded {
+            color: var(--md-primary);
+            font-size: 28px;
+        }
+        .feature-item span {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* 按钮 */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            height: 56px;
+            border-radius: 999px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+        .btn:active { transform: scale(0.96); }
+        .btn-filled {
+            background: var(--md-primary);
+            color: var(--md-on-primary);
+        }
+        .btn-tonal {
+            background: var(--md-secondary-container);
+            color: var(--md-on-secondary-container);
+        }
+
+        /* 底部信息 */
+        .footer {
+            text-align: center;
+            font-size: 13px;
+            color: var(--md-outline);
+            padding: 24px;
+            margin-top: 24px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 顶部 App 介绍 -->
+    <div class="hero">
+        <div class="app-icon">
+            <span class="material-symbols-rounded">science</span>
+        </div>
+        <h1>Thorium</h1>
+        <p>Tiry 团队出品的实用工具箱</p>
+    </div>
+
+    <div class="container">
+        
+        <!-- 关于简介 -->
+        <div class="card">
+            <h2><span class="material-symbols-rounded" style="color: var(--md-primary);">info</span> 这是什么？</h2>
+            <p>
+                Thorium（原 TiryHi）是一款专门为 Tiry 团队以及所有同学打造的 Android 实用工具箱。我们将日常需要的功能集成在一个 App 中，让生活与学习更加便捷。
+            </p>
+        </div>
+
+        <!-- 核心特性 -->
+        <div class="card">
+            <h2><span class="material-symbols-rounded" style="color: var(--md-tertiary);">dashboard</span> 里面有什么？</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <span class="material-symbols-rounded">calendar_month</span>
+                    <span>倒计日</span>
+                </div>
+                <div class="feature-item">
+                    <span class="material-symbols-rounded">counter_6</span>
+                    <span>计数器</span>
+                </div>
+                <div class="feature-item">
+                    <span class="material-symbols-rounded">language</span>
+                    <span>浏览器</span>
+                </div>
+                <div class="feature-item">
+                    <span class="material-symbols-rounded">open_in_new</span>
+                    <span>Intent脚本</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 设计理念 -->
+        <div class="card" style="background: var(--md-secondary-container); color: var(--md-on-secondary-container); border: none;">
+            <h2 style="color: var(--md-on-secondary-container);"><span class="material-symbols-rounded">palette</span> 极致的设计</h2>
+            <p style="color: var(--md-on-secondary-container); opacity: 0.9;">
+                Thorium 采用了最新的 <b>Material Design 3 (Material You / Expressive)</b> 设计规范。
+                <br><br>
+                圆润的卡片、灵动的交互动效、自动适配系统的深浅色模式，以及个性化的动态取色，让每一次点击都成为一种享受。
+            </p>
+        </div>
+
+        <!-- 操作按钮 -->
+        <div class="btn-group">
+            <!-- 指向刚才做的手机模拟器页面 -->
+            <a href="./preview.html" class="btn btn-filled">
+                <span class="material-symbols-rounded">phone_android</span>
+                查看 UI 交互预览
+            </a>
+            <a href="https://tiry.itlaozai.top" class="btn btn-tonal">
+                <span class="material-symbols-rounded">public</span>
+                访问 Tiry 官网
+            </a>
+        </div>
+
+        <!-- 底部声明 -->
+        <div class="footer">
+            © 2026 Tiry Team. <br>
+            状态：正在绝赞开发中，敬请期待。
+        </div>
+
+    </div>
+
+</body>
+</html>
