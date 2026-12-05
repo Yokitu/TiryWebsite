@@ -93,7 +93,6 @@
         .dir-list::-webkit-scrollbar { width: 4px; }
         .dir-list::-webkit-scrollbar-thumb { background: var(--md-outline-variant); border-radius: 2px; }
 
-        /* 目录项 (去掉了右侧按钮，变成一整行点击) */
         .dir-item {
             display: flex;
             align-items: center;
@@ -311,12 +310,19 @@
                     const response = await fetch(`https://api.github.com/repos/Yokitu/TiryWebsite/contents/${apiPath}`);
                     if (response.ok) {
                         const data = await response.json();
+                        
                         if (Array.isArray(data)) {
                             hint.textContent = '⚠ 这是一个文件夹，不是具体文件';
                             hint.className = 'hint-text warning';
                         } else {
-                            hint.textContent = '✓ 文件在仓库中存在';
-                            hint.className = 'hint-text success';
+                            // 文件存在，判断后缀是否为 .html
+                            if (!val.endsWith('.html')) {
+                                hint.textContent = '如果你期待进入一个可交互的网页，那么你不该输入此文件的路径';
+                                hint.className = 'hint-text warning';
+                            } else {
+                                hint.textContent = '✓ 网页在仓库中存在';
+                                hint.className = 'hint-text success';
+                            }
                         }
                     } else if (response.status === 404) {
                         hint.textContent = '✗ 文件不存在';
@@ -405,7 +411,6 @@
                         validatePath(); // 触发检查
 
                         if (isDir) {
-                            // 如果是文件夹，同时进入文件夹
                             fetchDirectory(item.path);
                         }
                     };
