@@ -33,9 +33,16 @@
       margin: 16px;
       height: 56px;
     }
-    .top-search-bar .material-symbols-outlined {
+    .top-search-bar .back-btn {
       color: var(--m3e-on-surface-variant);
       font-size: 24px;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
     }
     .top-search-input {
       flex: 1;
@@ -48,11 +55,6 @@
     .top-search-input::placeholder {
       color: var(--m3e-on-surface-variant);
       opacity: 0.7;
-    }
-    .top-search-bar .add-btn {
-      color: var(--m3e-on-surface-variant);
-      cursor: pointer;
-      font-size: 24px;
     }
 
     /* 内容区 */
@@ -87,7 +89,7 @@
       gap: 12px;
     }
 
-    /* TOTP 卡片 (统一卡片风格) */
+    /* TOTP 卡片 */
     .totp-card {
       display: flex;
       align-items: center;
@@ -113,12 +115,13 @@
     }
     .totp-code-large {
       font: 600 32px/40px var(--m3e-font-family);
-      color: var(--m3e-primary); /* 浅色主题下使用 Amber 主色 */
+      color: var(--m3e-primary);
       font-variant-numeric: tabular-nums;
       letter-spacing: 2px;
       display: flex;
       gap: 6px;
     }
+    
     /* 倒计时圆圈 */
     .totp-timer {
       position: relative;
@@ -147,7 +150,7 @@
     }
     .totp-timer .progress {
       stroke: var(--m3e-primary);
-      stroke-dasharray: 132; /* 2 * PI * 21 ≈ 132 */
+      stroke-dasharray: 132;
       stroke-dashoffset: 0;
       transition: stroke-dashoffset 1s linear;
     }
@@ -157,34 +160,20 @@
       z-index: 1;
     }
 
-    /* 账密卡片 (与 TOTP 卡片统一风格) */
+    /* 账密卡片 */
     .credential-card {
       display: flex;
       align-items: center;
-      gap: 16px;
-      padding: 16px 20px;
+      padding: 16px 24px;
       background: var(--m3e-surface-container-low);
       border-radius: var(--m3e-shape-lg);
-    }
-    .credential-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: var(--m3e-shape-full);
-      background: var(--m3e-secondary-container);
-      color: var(--m3e-on-secondary-container);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font: var(--m3e-font-title-md);
-      font-weight: 500;
-      flex-shrink: 0;
     }
     .credential-info {
       flex: 1;
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 4px;
     }
     .credential-site {
       font: var(--m3e-font-body-lg);
@@ -206,26 +195,29 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .credential-actions {
-      display: flex;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-    .icon-action {
-      width: 36px;
-      height: 36px;
-      border-radius: var(--m3e-shape-full);
+
+    /* FAB */
+    .fab {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 56px;
+      height: 56px;
+      border-radius: var(--m3e-shape-lg);
+      background: var(--m3e-primary-container);
+      color: var(--m3e-on-primary-container);
       display: flex;
       align-items: center;
       justify-content: center;
-      background: transparent;
-      color: var(--m3e-on-surface-variant);
+      box-shadow: var(--m3e-elevation-3);
       border: none;
       cursor: pointer;
-      transition: background-color 0.15s ease;
+      z-index: 100;
+      transition: box-shadow 0.2s ease, transform 0.15s ease;
     }
-    .icon-action:hover { background: rgba(122, 89, 0, 0.08); }
-    .icon-action .material-symbols-outlined { font-size: 20px; }
+    .fab:hover { box-shadow: var(--m3e-elevation-4); }
+    .fab:active { transform: scale(0.94); }
+    .fab .material-symbols-outlined { font-size: 24px; }
 
     /* 移动端适配 */
     @media (max-width: 380px) {
@@ -241,7 +233,7 @@
         r: 17;
         cx: 20;
         cy: 20;
-        stroke-dasharray: 106.8; /* 2 * PI * 17 */
+        stroke-dasharray: 106.8;
       }
       .totp-timer-text {
         font-size: 12px;
@@ -253,9 +245,10 @@
 <body>
   <!-- 顶栏搜索框 -->
   <div class="top-search-bar">
-    <span class="material-symbols-outlined">menu</span>
+    <button class="back-btn" aria-label="返回">
+      <span class="material-symbols-outlined">arrow_back</span>
+    </button>
     <input class="top-search-input" type="text" placeholder="搜索账户">
-    <span class="material-symbols-outlined add-btn">add</span>
   </div>
 
   <!-- 内容区 -->
@@ -266,26 +259,7 @@
       <span class="section-title">2FA 验证码</span>
     </div>
     <div class="card-list">
-      <!-- 卡片1 -->
-      <div class="totp-card" data-secret="THISISANEXAMPLE2">
-        <div class="totp-content">
-          <div class="totp-name">新账户</div>
-          <div class="totp-code-large">
-            <span class="code-part">383</span>
-            <span class="dot">·</span>
-            <span class="code-part">293</span>
-          </div>
-        </div>
-        <div class="totp-timer">
-          <svg>
-            <circle class="bg" />
-            <circle class="progress" />
-          </svg>
-          <span class="totp-timer-text">6</span>
-        </div>
-      </div>
-
-      <!-- 卡片2 -->
+      <!-- 示例1 -->
       <div class="totp-card" data-secret="THISISANEXAMPLE3">
         <div class="totp-content">
           <div class="totp-name">示例1</div>
@@ -304,7 +278,7 @@
         </div>
       </div>
 
-      <!-- 卡片3 -->
+      <!-- 示例2 -->
       <div class="totp-card" data-secret="THISISANEXAMPLE4">
         <div class="totp-content">
           <div class="totp-name">示例2</div>
@@ -323,7 +297,7 @@
         </div>
       </div>
 
-      <!-- 卡片4 -->
+      <!-- 示例3 -->
       <div class="totp-card" data-secret="THISISANEXAMPLE5">
         <div class="totp-content">
           <div class="totp-name">示例3</div>
@@ -351,7 +325,6 @@
     <div class="card-list">
       <!-- 账号 1 -->
       <div class="credential-card">
-        <div class="credential-avatar">E</div>
         <div class="credential-info">
           <div class="credential-site">example.com</div>
           <div class="credential-detail">
@@ -359,18 +332,9 @@
             <span>••••••••</span>
           </div>
         </div>
-        <div class="credential-actions">
-          <button class="icon-action" aria-label="复制密码">
-            <span class="material-symbols-outlined">content_copy</span>
-          </button>
-          <button class="icon-action" aria-label="更多">
-            <span class="material-symbols-outlined">more_vert</span>
-          </button>
-        </div>
       </div>
       <!-- 账号 2 -->
       <div class="credential-card">
-        <div class="credential-avatar">示</div>
         <div class="credential-info">
           <div class="credential-site">示例平台</div>
           <div class="credential-detail">
@@ -378,22 +342,19 @@
             <span>••••••••</span>
           </div>
         </div>
-        <div class="credential-actions">
-          <button class="icon-action" aria-label="复制密码">
-            <span class="material-symbols-outlined">content_copy</span>
-          </button>
-          <button class="icon-action" aria-label="更多">
-            <span class="material-symbols-outlined">more_vert</span>
-          </button>
-        </div>
       </div>
     </div>
   </main>
 
+  <!-- FAB 添加账号 -->
+  <button class="fab" aria-label="添加账号">
+    <span class="material-symbols-outlined">add</span>
+  </button>
+
   <script>
     // 模拟 TOTP 动态刷新 + 倒计时
     (function() {
-      const PERIOD = 30; // 秒
+      const PERIOD = 30;
       let timeLeft = PERIOD;
       const timerTexts = document.querySelectorAll('.totp-timer-text');
       const progressCircles = document.querySelectorAll('.totp-timer .progress');
@@ -402,42 +363,26 @@
       const radius = isMobile ? 17 : 21;
       const circumference = 2 * Math.PI * radius;
 
-      // 初始化圆环
       progressCircles.forEach(circle => {
         circle.style.strokeDasharray = circumference;
         circle.style.strokeDashoffset = 0;
       });
 
-      // 每隔 1 秒更新一次
       setInterval(() => {
         timeLeft--;
         if (timeLeft < 0) {
           timeLeft = PERIOD - 1;
-          // 取消注释以下行，即可开启 30 秒自动刷新验证码
-          // refreshCodes();
+          // refreshCodes(); // 取消注释可开启30秒随机刷新
         }
 
-        // 更新文字
         timerTexts.forEach(t => t.textContent = timeLeft);
 
-        // 更新圆环进度
         const dashOffset = circumference * (1 - timeLeft / PERIOD);
         progressCircles.forEach(circle => {
           circle.style.strokeDashoffset = dashOffset;
         });
 
       }, 1000);
-
-      // 随机生成 6 位数字，分成两组 (给后续开启刷新功能用)
-      function refreshCodes() {
-        const cards = document.querySelectorAll('.totp-card');
-        cards.forEach(card => {
-          const parts = card.querySelectorAll('.code-part');
-          const randomCode = String(Math.floor(Math.random() * 1000000)).padStart(6, '0');
-          parts[0].textContent = randomCode.slice(0, 3);
-          parts[1].textContent = randomCode.slice(3, 6);
-        });
-      }
     })();
   </script>
 </body>
