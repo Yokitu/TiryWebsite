@@ -32,50 +32,79 @@
 
         /* 输入框样式 */
         .custom-input-group {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-bottom: 16px;
+            display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px;
         }
         .custom-input-group label {
-            font-size: 14px;
-            color: var(--md-on-surface-variant);
-            margin-left: 4px;
+            font-size: 14px; color: var(--md-on-surface-variant); margin-left: 4px;
         }
         .custom-input-group input {
-            width: 100%;
-            height: 56px;
-            border-radius: 16px;
-            border: 1px solid var(--md-outline);
-            background: transparent;
-            padding: 0 16px;
-            color: var(--md-on-surface);
-            font-size: 15px;
-            outline: none;
-            transition: border 0.2s;
+            width: 100%; height: 56px; border-radius: 16px; border: 1px solid var(--md-outline);
+            background: transparent; padding: 0 16px; color: var(--md-on-surface);
+            font-size: 15px; outline: none; transition: border 0.2s;
         }
         .custom-input-group input:focus { border: 2px solid var(--md-primary); }
         
-        /* 提示文字 */
-        .hint-text {
-            font-size: 12px;
-            margin-left: 4px;
-            min-height: 18px;
-            display: none;
-        }
+        .hint-text { font-size: 12px; margin-left: 4px; min-height: 18px; display: none; }
         .hint-text.error { color: var(--md-error); display: block; }
-        .hint-text.warning { color: #F57C00; display: block; } /* 警告色 */
-        .hint-text.success { color: #388E3C; display: block; } /* 成功色 */
+        .hint-text.warning { color: #F57C00; display: block; } 
+        .hint-text.success { color: #388E3C; display: block; } 
         
-        /* 按钮区 */
-        .btn-row {
-            display: flex;
-            gap: 12px;
+        .btn-row { display: flex; gap: 12px; }
+        .btn-row .m3e-btn { flex: 1; height: 48px; font-size: 14px; }
+
+        /* ====== 新增：目录浏览器样式 ====== */
+        .dir-panel {
+            background: var(--md-surface-container);
+            border-radius: 20px;
+            padding: 16px;
+            margin-top: 16px;
+            display: none;
+            border: 1px solid var(--md-outline-variant);
+            animation: slideDown 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
-        .btn-row .m3e-btn {
-            flex: 1;
-            height: 48px;
+        .dir-panel.open { display: block; }
+        
+        .dir-header {
+            font-family: monospace;
+            font-size: 12px;
+            color: var(--md-on-surface-variant);
+            border-bottom: 1px dashed var(--md-outline-variant);
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .dir-path {
             font-size: 14px;
+            font-weight: bold;
+            color: var(--md-primary);
+            word-break: break-all;
+        }
+        .dir-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .dir-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            color: var(--md-on-surface);
+            transition: background 0.2s;
+            word-break: break-all;
+        }
+        .dir-item:hover { background: var(--md-surface-container-high); }
+        .dir-item .material-symbols-rounded { font-size: 20px; color: var(--md-secondary); }
+        .dir-item.file .material-symbols-rounded { color: var(--md-outline); }
+        .dir-loading {
+            text-align: center; padding: 20px; font-size: 14px; color: var(--md-on-surface-variant);
         }
     </style>
 </head>
@@ -155,52 +184,15 @@
             </a>
         </div>
 
-        <!-- 特定作者导航 -->
-        <div class="section-title">按作者查看</div>
-        <div class="m3e-list">
-            <a href="./Yokitu/nav.html" class="m3e-list-item">
-                <div class="lead" style="background-color: var(--md-primary); color: var(--md-on-primary);">
-                    <span class="material-symbols-rounded">person</span>
-                </div>
-                <div class="content">
-                    <div class="title">Yokitu的发布</div>
-                    <div class="subtitle">查看由 Yokitu 创建和整理的页面</div>
-                </div>
-                <div class="trailing"><span class="material-symbols-rounded">chevron_right</span></div>
-            </a>
-        </div>
-
-        <!-- 扩展页面 -->
-        <div class="section-title">扩展页面</div>
-        <div class="m3e-list">
-            <a href="./BifViz.html" class="m3e-list-item">
-                <div class="lead"><span class="material-symbols-rounded">description</span></div>
-                <div class="content">
-                    <div class="title">BifViz 随笔</div>
-                    <div class="subtitle">关于青春与网络的文章 (彩蛋)</div>
-                </div>
-                <div class="trailing"><span class="material-symbols-rounded">chevron_right</span></div>
-            </a>
-            <a href="./newyearcelebration.html" class="m3e-list-item">
-                <div class="lead"><span class="material-symbols-rounded">celebration</span></div>
-                <div class="content">
-                    <div class="title">跨年页面</div>
-                    <div class="subtitle">New Year Celebration</div>
-                </div>
-                <div class="trailing"><span class="material-symbols-rounded">chevron_right</span></div>
-            </a>
-        </div>
-
-        <!-- 更多选项 (可折叠) -->
+        <!-- 更多选项 (手动输入) -->
         <div class="section-title" onclick="toggleMore()">
             <span>更多</span>
             <span class="material-symbols-rounded" id="more-icon" style="transition: transform 0.3s;">expand_more</span>
         </div>
-        
         <div class="more-panel" id="more-panel">
             <div class="custom-input-group">
                 <label for="path-input">输入欲查看文件在仓库的位置</label>
-                <input type="text" id="path-input" placeholder="在这里输入完整路径" autocomplete="off" oninput="validatePath()">
+                <input type="text" id="path-input" placeholder="例如: /index.html" autocomplete="off" oninput="validatePath()">
                 <div class="hint-text" id="hint"></div>
             </div>
             <div class="btn-row">
@@ -211,10 +203,25 @@
             </div>
         </div>
 
+        <!-- 更轻松的输入：目录可视化 (默认收起) -->
+        <div class="section-title" onclick="toggleDirBrowser()">
+            <span>更轻松的输入</span>
+            <span class="material-symbols-rounded" id="dir-icon" style="transition: transform 0.3s;">expand_more</span>
+        </div>
+        <div class="dir-panel" id="dir-panel">
+            <div class="dir-header">
+                <div>Yokitu/TiryWebsite • main分支</div>
+                <div class="dir-path" id="current-dir-path">/</div>
+            </div>
+            <div class="dir-list" id="dir-list">
+                <div class="dir-loading">正在加载目录...</div>
+            </div>
+        </div>
+
     </div>
 
     <script>
-        // 控制面板展开/收起
+        // --- 手动输入控制 ---
         function toggleMore() {
             const panel = document.getElementById('more-panel');
             const icon = document.getElementById('more-icon');
@@ -222,79 +229,157 @@
             icon.style.transform = panel.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0deg)';
         }
 
-        // 输入验证逻辑
         let debounceTimer;
         function validatePath() {
             const input = document.getElementById('path-input');
             const hint = document.getElementById('hint');
             let val = input.value.trim();
 
-            // 重置提示
             hint.className = 'hint-text';
             hint.textContent = '';
-
             if (!val) return;
 
-            // 1. 检查是否以 / 开头
             if (!val.startsWith('/')) {
-                hint.textContent = '路径需以「/」（英文斜杠）开头，自动指向该文件在仓库主分支的位置';
+                hint.textContent = '路径需以「/」开头，自动指向主分支位置';
                 hint.classList.add('warning');
-                return; // 如果没按规范，直接返回，不查 API
+                return;
             }
 
-            // 2. 检查是否有非法字符 (如空格、中文字符等，这里简单校验)
             if (/[\s\u4e00-\u9fa5]/.test(val)) {
                 hint.textContent = '输入中包含非法字符';
                 hint.classList.add('error');
                 return;
             }
 
-            // 3. 调用 GitHub API 检查文件是否存在
             hint.textContent = '正在检查文件是否存在...';
-            hint.classList.add('success'); // 用绿色暂代加载
+            hint.classList.add('success');
 
             clearTimeout(debounceTimer);
             debounceTimer = setTimeout(async () => {
-                // 构造 API 请求地址 (去掉开头的 /)
                 const apiPath = val.substring(1);
-                // 根目录的 API 比较特殊，如果是空字符串代表根目录
-                const apiUrl = `https://api.github.com/repos/Yokitu/TiryWebsite/contents/${apiPath}`;
-
                 try {
-                    const response = await fetch(apiUrl);
+                    const response = await fetch(`https://api.github.com/repos/Yokitu/TiryWebsite/contents/${apiPath}`);
                     if (response.ok) {
-                        hint.textContent = '✓ 文件在仓库中存在';
-                        hint.className = 'hint-text success';
+                        const data = await response.json();
+                        if (Array.isArray(data)) {
+                            hint.textContent = '⚠ 这是一个文件夹，不是具体文件';
+                            hint.className = 'hint-text warning';
+                        } else {
+                            hint.textContent = '✓ 文件在仓库中存在';
+                            hint.className = 'hint-text success';
+                        }
                     } else if (response.status === 404) {
-                        hint.textContent = '✗ 文件不存在（如果是新建文件可能还未同步）';
+                        hint.textContent = '✗ 文件不存在';
                         hint.className = 'hint-text error';
                     } else {
-                        hint.textContent = '无法确定文件状态（可能是网络问题）';
+                        hint.textContent = '无法确定文件状态';
                         hint.className = 'hint-text warning';
                     }
                 } catch (e) {
                     hint.textContent = '网络请求失败';
                     hint.className = 'hint-text warning';
                 }
-            }, 500); // 0.5s 防抖
+            }, 500);
         }
 
-        // 跳转逻辑
         function gotoPath() {
-            const input = document.getElementById('path-input');
-            let val = input.value.trim();
+            let val = document.getElementById('path-input').value.trim();
+            if (!val) { alert('请输入文件路径！'); return; }
+            if (!val.startsWith('/')) val = '/' + val;
             
-            if (!val) {
-                alert('请输入文件路径！');
-                return;
+            // 智能补全 .html
+            const lastSegment = val.split('/').pop();
+            if (lastSegment && !lastSegment.includes('.') && val.split('/').length > 1) {
+                val += '.html';
             }
-
-            // 如果用户没打斜杠，自动补上并跳转
-            if (!val.startsWith('/')) {
-                val = '/' + val;
-            }
-
             window.location.href = "https://tiry.itlaozai.top" + val;
+        }
+
+        // --- 目录浏览器控制 ---
+        const REPO_OWNER = 'Yokitu';
+        const REPO_NAME = 'TiryWebsite';
+        const BRANCH = 'main';
+        let currentPath = ''; // 当前所在目录
+        let dirLoaded = false;
+
+        function toggleDirBrowser() {
+            const panel = document.getElementById('dir-panel');
+            const icon = document.getElementById('dir-icon');
+            panel.classList.toggle('open');
+            icon.style.transform = panel.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0deg)';
+
+            if (panel.classList.contains('open') && !dirLoaded) {
+                fetchDirectory('');
+                dirLoaded = true;
+            }
+        }
+
+        async function fetchDirectory(path) {
+            const listEl = document.getElementById('dir-list');
+            const pathEl = document.getElementById('current-dir-path');
+            
+            listEl.innerHTML = '<div class="dir-loading">正在加载目录...</div>';
+            pathEl.textContent = '/' + path;
+
+            try {
+                const url = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${path}?ref=${BRANCH}`;
+                const response = await fetch(url);
+                
+                if (!response.ok) throw new Error('无法获取目录');
+                
+                let data = await response.json();
+                if (!Array.isArray(data)) data = [data]; // 如果返回的是单个文件对象，转为数组
+
+                // 排序：文件夹在前，文件在后
+                data.sort((a, b) => {
+                    if (a.type === b.type) return a.name.localeCompare(b.name);
+                    return a.type === 'dir' ? -1 : 1;
+                });
+
+                listEl.innerHTML = '';
+
+                // 如果有上一级，显示返回按钮
+                if (path !== '') {
+                    const backItem = document.createElement('div');
+                    backItem.className = 'dir-item dir';
+                    backItem.innerHTML = `<span class="material-symbols-rounded">arrow_upward</span> 返回上一级`;
+                    backItem.onclick = () => {
+                        const parts = path.split('/');
+                        parts.pop();
+                        const parentPath = parts.join('/');
+                        fetchDirectory(parentPath);
+                    };
+                    listEl.appendChild(backItem);
+                }
+
+                if (data.length === 0) {
+                    listEl.innerHTML += '<div class="dir-loading">空文件夹</div>';
+                    return;
+                }
+
+                data.forEach(item => {
+                    const el = document.createElement('div');
+                    const isDir = item.type === 'dir';
+                    el.className = `dir-item ${isDir ? 'dir' : 'file'}`;
+                    
+                    const iconName = isDir ? 'folder' : 'draft';
+                    el.innerHTML = `<span class="material-symbols-rounded">${iconName}</span> ${item.name}`;
+
+                    el.onclick = () => {
+                        if (isDir) {
+                            // 如果是文件夹，进入下一级
+                            fetchDirectory(item.path);
+                        } else {
+                            // 如果是文件，跳转
+                            window.location.href = "https://tiry.itlaozai.top/" + item.path;
+                        }
+                    };
+                    listEl.appendChild(el);
+                });
+
+            } catch (error) {
+                listEl.innerHTML = `<div class="dir-loading" style="color:var(--md-error)">加载失败：${error.message}</div>`;
+            }
         }
     </script>
 
