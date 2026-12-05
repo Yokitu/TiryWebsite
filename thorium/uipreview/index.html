@@ -15,9 +15,9 @@
             display: block;
         }
 
-        /* 顶部沉浸式头图 */
+        /* 顶部沉浸式头图 (保持温馨的黄色调) */
         .hero {
-            background: linear-gradient(135deg, var(--md-primary-container), var(--md-tertiary-container));
+            background: linear-gradient(135deg, #FFF3E0, #FFE082);
             padding: 60px 24px 40px;
             text-align: center;
             border-bottom-left-radius: 40px;
@@ -26,12 +26,20 @@
             overflow: hidden;
         }
 
+        /* 深色模式下的头图颜色适配 */
+        @media (prefers-color-scheme: dark) {
+            .hero {
+                background: linear-gradient(135deg, #4E342E, #8D6E63);
+            }
+            .hero h1, .hero p { color: #FFF; }
+        }
+
         .hero::before {
             content: '';
             position: absolute;
             top: -50px; left: -50px;
             width: 200px; height: 200px;
-            background: rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.3);
             border-radius: 50%;
         }
         .hero::after {
@@ -39,39 +47,45 @@
             position: absolute;
             bottom: -60px; right: -40px;
             width: 150px; height: 150px;
-            background: rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.3);
             border-radius: 50%;
         }
 
+        /* 全新的 App 图标容器 (用于装 SVG) */
         .app-icon {
-            width: 100px;
-            height: 100px;
-            border-radius: 24px;
-            background: var(--md-surface);
+            width: 112px;
+            height: 112px;
+            border-radius: 28px; /* 类似 Android 的自适应图标圆角 */
+            background: #FFFFFF; /* 给 SVG 一个白底 */
             margin: 0 auto 20px;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
             position: relative;
             z-index: 1;
+            overflow: hidden; /* 防止 SVG 溢出 */
+            padding: 4px;
         }
-        .app-icon .material-symbols-rounded {
-            font-size: 56px;
-            color: var(--md-primary);
+        
+        /* 控制 SVG 的大小 */
+        .app-icon svg {
+            width: 100%;
+            height: 100%;
+            border-radius: 24px;
         }
 
         .hero h1 {
             font-size: 32px;
             font-weight: 700;
             margin: 0 0 8px 0;
-            color: var(--md-on-primary-container);
+            color: #3E2723;
             position: relative;
             z-index: 1;
         }
         .hero p {
             font-size: 16px;
-            color: var(--md-on-surface-variant);
+            color: #5D4037;
             margin: 0;
             position: relative;
             z-index: 1;
@@ -111,28 +125,46 @@
             margin: 0;
         }
 
-        /* 特性列表 */
+        /* 全功能展示网格 (按分类展示) */
+        .category-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--md-primary);
+            margin: 20px 0 12px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
         .features-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
             gap: 12px;
-            margin-top: 16px;
         }
         .feature-item {
             background: var(--md-surface-container-high);
-            padding: 16px;
-            border-radius: 16px;
+            padding: 16px 12px;
+            border-radius: 20px;
             display: flex;
             flex-direction: column;
+            align-items: center;
+            text-align: center;
             gap: 8px;
+            transition: transform 0.2s;
+        }
+        .feature-item:active {
+            transform: scale(0.95);
         }
         .feature-item .material-symbols-rounded {
             color: var(--md-primary);
-            font-size: 28px;
+            font-size: 32px;
+            background: var(--md-primary-container);
+            padding: 10px;
+            border-radius: 16px;
         }
         .feature-item span {
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 500;
+            color: var(--md-on-surface);
         }
 
         /* 按钮 */
@@ -179,7 +211,16 @@
     <!-- 顶部 App 介绍 -->
     <div class="hero">
         <div class="app-icon">
-            <span class="material-symbols-rounded">science</span>
+            <!-- 直接放入你们提供的 SVG 代码 -->
+            <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300.2454 300.2454">
+                <rect x="0" y="0" width="300.2454" height="300.2454" fill="#2c6d2f" />
+                <path d="M75.06135,95.65825c0,-82.91048 67.21222,-150.1227 150.1227,-150.1227c82.91047,0 150.1227,67.21222 150.1227,150.1227c0,82.91048 -67.21222,150.1227 -150.1227,150.1227c-82.91048,0 -150.1227,-67.21222 -150.1227,-150.1227z" fill="#7dffff" />
+                <path d="M-75.06135,245.78095c0,-82.91048 67.21222,-150.1227 150.1227,-150.1227c82.91048,0 150.1227,67.21222 150.1227,150.1227c0,82.91048 -67.21222,150.1227 -150.1227,150.1227c-82.91048,0 -150.1227,-67.21222 -150.1227,-150.1227z" fill="#ff7c7c" />
+                <path d="M23.11366,22.34663c70.43324,0 127.53068,28.54871 127.53068,63.76534" fill="none" stroke="#ffe600" stroke-width="10"/>
+                <path d="M150.64433,213.64264c0,35.21662 -57.09743,63.76534 -127.53068,63.76534c-0.35453,0 -0.70227,-0.00251 -1.04327,-0.00749" fill="none" stroke="#ffe600" stroke-width="10"/>
+                <path d="M150.64433,213.64264v-127.53068z" fill="none" stroke="#ffe600" stroke-width="10"/>
+                <path d="M150.64433,86.11196c0,-35.21662 57.09743,-63.76534 127.53067,-63.76534" fill="none" stroke="#ffe600" stroke-width="10"/>
+            </svg>
         </div>
         <h1>Thorium</h1>
         <p>Tiry 团队出品的实用工具箱</p>
@@ -191,39 +232,78 @@
         <div class="card">
             <h2><span class="material-symbols-rounded" style="color: var(--md-primary);">info</span> 这是什么？</h2>
             <p>
-                Thorium（原 TiryHi）是一款专门为 Tiry 团队以及所有同学打造的 Android 实用工具箱。我们将日常需要的功能集成在一个 App 中，让生活与学习更加便捷。
+                Thorium（原 TiryHi）是一款专门为 Tiry 团队以及所有同学打造的 Android 实用工具箱。我们将日常需要的功能、硬核的开发工具、甚至娱乐小游戏，统统集成在了一个 App 中。
             </p>
         </div>
 
         <!-- 核心特性 -->
         <div class="card">
             <h2><span class="material-symbols-rounded" style="color: var(--md-tertiary);">dashboard</span> 里面有什么？</h2>
+            
+            <div class="category-title">日常与娱乐</div>
             <div class="features-grid">
                 <div class="feature-item">
                     <span class="material-symbols-rounded">language</span>
                     <span>浏览器</span>
                 </div>
                 <div class="feature-item">
-                    <span class="material-symbols-rounded">account_circle</span>
-                    <span>账号管理</span>
-                </div>
-                <div class="feature-item">
                     <span class="material-symbols-rounded">music_note</span>
                     <span>音乐</span>
-                </div>
-                <div class="feature-item">
-                    <span class="material-symbols-rounded">palette</span>
-                    <span>调色板</span>
                 </div>
                 <div class="feature-item">
                     <span class="material-symbols-rounded">smart_toy</span>
                     <span>AI 助手</span>
                 </div>
                 <div class="feature-item">
-                    <span class="material-symbols-rounded">auto_stories</span>
-                    <span>TrVR 故事</span>
+                    <span class="material-symbols-rounded">grid_on</span>
+                    <span>2048</span>
+                </div>
+                <div class="feature-item">
+                    <span class="material-symbols-rounded">casino</span>
+                    <span>四子棋</span>
                 </div>
             </div>
+
+            <div class="category-title">极客与开发</div>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <span class="material-symbols-rounded">account_circle</span>
+                    <span>账号管理</span>
+                </div>
+                <div class="feature-item">
+                    <span class="material-symbols-rounded">terminal</span>
+                    <span>ADB 脚本</span>
+                </div>
+                <div class="feature-item">
+                    <span class="material-symbols-rounded">keyboard</span>
+                    <span>按键 DIY</span>
+                </div>
+                <div class="feature-item">
+                    <span class="material-symbols-rounded">system_update</span>
+                    <span>更新追踪</span>
+                </div>
+                <div class="feature-item">
+                    <span class="material-symbols-rounded">widgets</span>
+                    <span>Toybox</span>
+                </div>
+            </div>
+
+            <div class="category-title">Tiry 专属</div>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <span class="material-symbols-rounded">palette</span>
+                    <span>调色板</span>
+                </div>
+                <div class="feature-item">
+                    <span class="material-symbols-rounded">category</span>
+                    <span>M3ECatalog</span>
+                </div>
+                <div class="feature-item">
+                    <span class="material-symbols-rounded">menu_book</span>
+                    <span>TrVR</span>
+                </div>
+            </div>
+            
         </div>
 
         <!-- 设计理念 -->
@@ -238,7 +318,6 @@
 
         <!-- 操作按钮 -->
         <div class="btn-group">
-            <!-- 修改了这里：直接跳转到 mainactivity -->
             <a href="./mainactivity.html" class="btn btn-filled">
                 <span class="material-symbols-rounded">phone_android</span>
                 查看 UI 交互预览
