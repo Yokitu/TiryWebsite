@@ -317,7 +317,7 @@
                         } else {
                             // 文件存在，判断后缀是否为 .html
                             if (!val.endsWith('.html')) {
-                                hint.textContent = '如果你期待进入一个可交互的网页，那么你不该输入此文件的路径';
+                                hint.textContent = '⚠ 这不是一个.html网页文件';
                                 hint.className = 'hint-text warning';
                             } else {
                                 hint.textContent = '✓ 网页在仓库中存在';
@@ -325,7 +325,7 @@
                             }
                         }
                     } else if (response.status === 404) {
-                        hint.textContent = '✗ 文件不存在';
+                        hint.textContent = '✗ 文件不存在（新文件可能暂未同步）';
                         hint.className = 'hint-text error';
                     } else {
                         hint.textContent = '无法确定文件状态';
