@@ -23,7 +23,7 @@
       min-height: 100dvh;
       margin: 0;
       padding: 0;
-      overflow-x: hidden; /* 防止横向滚动 */
+      overflow-x: hidden;
     }
 
     /* ----- 地址栏区域 ----- */
@@ -39,10 +39,10 @@
       width: 100%;
     }
 
-    /* 安全/危险图标 + 输入框 合并 */
+    /* 安全/危险图标 + 输入框 */
     .url-bar {
       flex: 1;
-      min-width: 0; /* 关键：允许收缩 */
+      min-width: 0;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -79,14 +79,14 @@
       font: var(--m3e-font-body-lg);
       color: var(--m3e-on-surface);
       outline: none;
-      min-width: 0; /* 允许收缩 */
+      min-width: 0;
     }
     .url-input::placeholder {
       color: var(--m3e-on-surface-variant);
       opacity: 0.7;
     }
 
-    /* 按钮通用 */
+    /* 通用按钮 */
     .toolbar-btn {
       width: 44px;
       height: 44px;
@@ -108,7 +108,7 @@
       font-size: 24px;
     }
 
-    /* 最近打开的页面：方框内带数字的图标 */
+    /* 最近打开的页面按钮 */
     .recent-pages-btn {
       position: relative;
       display: flex;
@@ -116,7 +116,7 @@
       justify-content: center;
     }
     .recent-pages-btn .material-symbols-outlined {
-      font-size: 26px; /* 稍微大一点 */
+      font-size: 26px;
       font-variation-settings: 'FILL' 0;
     }
     .recent-pages-count {
@@ -133,21 +133,76 @@
     }
 
     /* 菜单按钮 */
-    .menu-btn {
-      /* 继承 toolbar-btn */
-    }
     .menu-btn[aria-expanded="true"] {
       background: var(--m3e-secondary-container);
       color: var(--m3e-on-secondary-container);
     }
 
-    /* ----- 菜单面板 (绝对定位，动态显示隐藏) ----- */
+    /* ----- 最近打开的页面菜单（下拉） ----- */
+    .recent-menu {
+      position: absolute;
+      top: 64px;
+      left: 12px;
+      width: 300px;
+      max-width: calc(100vw - 24px);
+      background: var(--m3e-surface-container);
+      border-radius: var(--m3e-shape-lg);
+      box-shadow: var(--m3e-elevation-3);
+      padding: 8px 0;
+      z-index: 110;
+      display: flex;
+      flex-direction: column;
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    }
+    .recent-menu.visible {
+      visibility: visible;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .recent-menu-title {
+      padding: 8px 16px 4px;
+      font: var(--m3e-font-label-md);
+      color: var(--m3e-on-surface-variant);
+      font-weight: 500;
+      letter-spacing: 0.2px;
+    }
+    .recent-menu-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .recent-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      font: var(--m3e-font-body-md);
+      color: var(--m3e-on-surface);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+      border: none;
+      background: transparent;
+      text-align: left;
+      width: 100%;
+    }
+    .recent-menu-item:hover {
+      background: rgba(0, 0, 0, 0.04);
+    }
+    .recent-menu-item .material-symbols-outlined {
+      font-size: 20px;
+      color: var(--m3e-on-surface-variant);
+      flex-shrink: 0;
+    }
+
+    /* ----- 三点菜单面板 ----- */
     .menu-panel {
       position: absolute;
       top: 64px;
       right: 12px;
       width: 300px;
-      max-width: calc(100vw - 24px); /* 防止超出屏幕 */
+      max-width: calc(100vw - 24px);
       background: var(--m3e-surface-container);
       border-radius: var(--m3e-shape-lg);
       box-shadow: var(--m3e-elevation-3);
@@ -155,7 +210,6 @@
       z-index: 100;
       display: flex;
       flex-direction: column;
-      /* 默认隐藏，由 js 切换 .visible */
       visibility: hidden;
       opacity: 0;
       transform: translateY(-8px);
@@ -174,7 +228,7 @@
       padding: 8px 8px 12px;
       border-bottom: 1px solid var(--m3e-outline-variant);
       margin-bottom: 8px;
-      flex-wrap: wrap; /* 小屏换行 */
+      flex-wrap: wrap;
       gap: 4px;
     }
     .menu-top-item {
@@ -205,7 +259,7 @@
       white-space: nowrap;
     }
 
-    /* 菜单项列表 */
+    /* 菜单列表 */
     .menu-list {
       display: flex;
       flex-direction: column;
@@ -288,7 +342,7 @@
       opacity: 0.6;
     }
 
-    /* 响应式微调 */
+    /* 响应式 */
     @media (max-width: 380px) {
       .browser-toolbar {
         gap: 4px;
@@ -309,11 +363,17 @@
       .toolbar-btn .material-symbols-outlined {
         font-size: 22px;
       }
-      .menu-panel {
+      .menu-panel,
+      .recent-menu {
         right: 8px;
+        left: auto;
         top: 56px;
         width: calc(100vw - 16px);
         max-width: 320px;
+      }
+      .recent-menu {
+        left: 8px;
+        right: auto;
       }
     }
   </style>
@@ -328,8 +388,8 @@
       <input class="url-input" type="text" value="https://tiry.itlaozai.top" placeholder="输入网址或搜索…" aria-label="网址或搜索">
     </div>
 
-    <!-- 最近打开的页面按钮：方框内数字 -->
-    <button class="toolbar-btn recent-pages-btn" aria-label="最近打开的页面">
+    <!-- 最近打开的页面按钮 -->
+    <button class="toolbar-btn recent-pages-btn" id="recentPagesBtn" aria-label="最近打开的页面" aria-expanded="false">
       <span class="material-symbols-outlined">tab</span>
       <span class="recent-pages-count">3</span>
     </button>
@@ -340,7 +400,26 @@
     </button>
   </div>
 
-  <!-- 展开的菜单面板 -->
+  <!-- 最近打开的页面下拉菜单 -->
+  <div class="recent-menu" id="recentMenu" role="menu">
+    <div class="recent-menu-title">最近打开的页面</div>
+    <div class="recent-menu-list">
+      <button class="recent-menu-item" role="menuitem">
+        <span class="material-symbols-outlined">public</span>
+        <span>示例1</span>
+      </button>
+      <button class="recent-menu-item" role="menuitem">
+        <span class="material-symbols-outlined">public</span>
+        <span>示例2</span>
+      </button>
+      <button class="recent-menu-item" role="menuitem">
+        <span class="material-symbols-outlined">public</span>
+        <span>示例3</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 三点菜单面板 -->
   <div class="menu-panel" id="menuPanel" role="menu">
     <!-- 顶部操作行 -->
     <div class="menu-top-row">
@@ -415,40 +494,57 @@
     (function() {
       const menuToggleBtn = document.getElementById('menuToggleBtn');
       const menuPanel = document.getElementById('menuPanel');
+      const recentPagesBtn = document.getElementById('recentPagesBtn');
+      const recentMenu = document.getElementById('recentMenu');
       const desktopSwitch = document.getElementById('desktopSwitch');
 
-      // 菜单展开/收起
+      // 关闭所有弹出菜单
+      function closeAllPopups() {
+        menuPanel.classList.remove('visible');
+        menuToggleBtn.setAttribute('aria-expanded', 'false');
+        recentMenu.classList.remove('visible');
+        recentPagesBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      // 三点菜单开关
       menuToggleBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         const isVisible = menuPanel.classList.contains('visible');
-        if (isVisible) {
-          menuPanel.classList.remove('visible');
-          menuToggleBtn.setAttribute('aria-expanded', 'false');
-        } else {
+        closeAllPopups();
+        if (!isVisible) {
           menuPanel.classList.add('visible');
           menuToggleBtn.setAttribute('aria-expanded', 'true');
         }
       });
 
-      // 点击页面其他区域关闭菜单
-      document.addEventListener('click', (e) => {
-        if (!menuPanel.contains(e.target) && e.target !== menuToggleBtn && !menuToggleBtn.contains(e.target)) {
-          menuPanel.classList.remove('visible');
-          menuToggleBtn.setAttribute('aria-expanded', 'false');
+      // 最近打开的页面菜单开关
+      recentPagesBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isVisible = recentMenu.classList.contains('visible');
+        closeAllPopups();
+        if (!isVisible) {
+          recentMenu.classList.add('visible');
+          recentPagesBtn.setAttribute('aria-expanded', 'true');
         }
       });
 
-      // 桌面端网站开关切换
+      // 点击页面其他位置关闭菜单
+      document.addEventListener('click', (e) => {
+        if (!menuPanel.contains(e.target) && !menuToggleBtn.contains(e.target) &&
+            !recentMenu.contains(e.target) && !recentPagesBtn.contains(e.target)) {
+          closeAllPopups();
+        }
+      });
+
+      // 阻止菜单内部点击关闭
+      menuPanel.addEventListener('click', (e) => e.stopPropagation());
+      recentMenu.addEventListener('click', (e) => e.stopPropagation());
+
+      // 桌面端网站开关
       desktopSwitch.addEventListener('click', (e) => {
         e.stopPropagation();
         desktopSwitch.classList.toggle('on');
-        const isOn = desktopSwitch.classList.contains('on');
-        desktopSwitch.setAttribute('aria-checked', isOn ? 'true' : 'false');
-      });
-
-      // 阻止菜单内部点击关闭（避免点击菜单项时误关）
-      menuPanel.addEventListener('click', (e) => {
-        e.stopPropagation();
+        desktopSwitch.setAttribute('aria-checked', desktopSwitch.classList.contains('on') ? 'true' : 'false');
       });
     })();
   </script>
