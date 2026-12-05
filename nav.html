@@ -93,22 +93,44 @@
         .dir-list::-webkit-scrollbar { width: 4px; }
         .dir-list::-webkit-scrollbar-thumb { background: var(--md-outline-variant); border-radius: 2px; }
 
-        .dir-item {
+        /* 目录项 */
+        .dir-item-wrap {
+            display: flex;
+            align-items: center;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+        .dir-item-wrap:hover { background: var(--md-surface-container-highest); }
+        
+        /* 名称区域点击 -> 填入路径 */
+        .dir-item-name {
+            flex: 1;
             display: flex;
             align-items: center;
             gap: 12px;
             padding: 10px 12px;
-            border-radius: 8px;
             cursor: pointer;
             font-size: 14px;
             color: var(--md-on-surface);
-            transition: background 0.2s;
             word-break: break-all;
+            min-width: 0;
         }
-        .dir-item:hover { background: var(--md-surface-container-highest); }
-        .dir-item .material-symbols-rounded { font-size: 20px; color: var(--md-secondary); }
-        .dir-item.file .material-symbols-rounded { color: var(--md-outline); }
+        .dir-item-name .material-symbols-rounded { font-size: 20px; color: var(--md-secondary); flex-shrink: 0; }
+        .dir-item-name.file .material-symbols-rounded { color: var(--md-outline); }
         
+        /* 进入按钮 -> 仅文件夹显示 */
+        .dir-enter-btn {
+            padding: 10px;
+            color: var(--md-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border-radius: 50%;
+        }
+        .dir-enter-btn:hover { background: var(--md-surface-container); }
+
         .dir-loading {
             text-align: center; padding: 20px; font-size: 14px; color: var(--md-on-surface-variant);
         }
@@ -379,16 +401,20 @@
 
                 // 返回上一级
                 if (path !== '') {
-                    const backItem = document.createElement('div');
-                    backItem.className = 'dir-item dir';
-                    backItem.innerHTML = `<span class="material-symbols-rounded">arrow_upward</span> 返回上一级`;
-                    backItem.onclick = () => {
+                    const backWrap = document.createElement('div');
+                    backWrap.className = 'dir-item-wrap';
+                    backWrap.innerHTML = `
+                        <div class="dir-item-name">
+                            <span class="material-symbols-rounded">arrow_upward</span> 返回上一级
+                        </div>
+                    `;
+                    backWrap.querySelector('.dir-item-name').onclick = () => {
                         const parts = path.split('/');
                         parts.pop();
                         const parentPath = parts.join('/');
                         fetchDirectory(parentPath);
                     };
-                    listEl.appendChild(backItem);
+                    listEl.appendChild(backWrap);
                 }
 
                 if (data.length === 0) {
@@ -397,25 +423,38 @@
                 }
 
                 data.forEach(item => {
-                    const el = document.createElement('div');
-                    const isDir = item.type === 'dir';
-                    el.className = `dir-item ${isDir ? 'dir' : 'file'}`;
-                    
-                    const iconName = isDir ? 'folder' : 'draft';
-                    el.innerHTML = `<span class="material-symbols-rounded">${iconName}</span> ${item.name}`;
+                    const wrap = document.createElement('div');
+                    wrap.className = 'dir-item-wrap';
 
-                    el.onclick = () => {
-                        if (isDir) {
-                            // 文件夹：进入下一级
-                            fetchDirectory(item.path);
-                        } else {
-                            // 文件：填入输入框
-                            const input = document.getElementById('path-input');
-                            input.value = '/' + item.path;
-                            validatePath(); // 触发检查
-                        }
+                    const isDir = item.type === 'dir';
+                    const iconName = isDir ? 'folder' : 'draft';
+                    const absolutePath = '/' + item.path;
+
+                    // 左侧：点击填入路径
+                    const nameEl = document.createElement('div');
+                    nameEl.className = `dir-item-name ${isDir ? 'dir' : 'file'}`;
+                    nameEl.innerHTML = `<span class="material-symbols-rounded">${iconName}</span> ${item.name}`;
+                    nameEl.onclick = () => {
+                        const input = document.getElementById('path-input');
+                        input.value = absolutePath;
+                        validatePath(); // 触发检查
                     };
-                    listEl.appendChild(el);
+                    wrap.appendChild(nameEl);
+
+                    // 右侧：如果是文件夹，显示“进入”按钮
+                    if (isDir) {
+                        const enterBtn = document.createElement('div');
+                        enterBtn.className = 'dir-enter-btn';
+                        enterBtn.innerHTML = `<span class="material-symbols-rounded" style="font-size: 18px;">arrow_forward_ios</span>`;
+                        enterBtn.title = '进入该文件夹';
+                        enterBtn.onclick = (e) => {
+                            e.stopPropagation(); // 防止触发外侧事件
+                            fetchDirectory(item.path);
+                        };
+                        wrap.appendChild(enterBtn);
+                    }
+
+                    listEl.appendChild(wrap);
                 });
 
             } catch (error) {
