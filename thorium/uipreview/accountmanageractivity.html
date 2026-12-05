@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="https://tiry.itlaozai.top/thorium/uipreview/m3e.css">
   <style>
     * { box-sizing: border-box; }
+    
     body {
       background: var(--m3e-surface);
       color: var(--m3e-on-surface);
@@ -21,31 +22,43 @@
       padding: 0;
     }
 
-    /* 顶栏 */
-    .top-app-bar {
+    /* 顶栏搜索框 */
+    .top-search-bar {
       display: flex;
       align-items: center;
-      gap: 4px;
-      padding: 16px 16px 8px;
-      background: var(--m3e-surface);
-      position: sticky;
-      top: 0;
-      z-index: 10;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--m3e-surface-container-high);
+      border-radius: var(--m3e-shape-full);
+      margin: 16px;
+      height: 56px;
     }
-    .top-app-bar .material-symbols-outlined {
-      font-size: 24px;
+    .top-search-bar .material-symbols-outlined {
       color: var(--m3e-on-surface-variant);
+      font-size: 24px;
     }
-    .top-title {
-      font: var(--m3e-font-title-lg);
-      font-weight: 500;
+    .top-search-input {
       flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--m3e-on-surface);
+      font: var(--m3e-font-body-lg);
+      outline: none;
+    }
+    .top-search-input::placeholder {
+      color: var(--m3e-on-surface-variant);
+      opacity: 0.7;
+    }
+    .top-search-bar .add-btn {
+      color: var(--m3e-on-surface-variant);
+      cursor: pointer;
+      font-size: 24px;
     }
 
     /* 内容区 */
     .content {
       flex: 1;
-      padding: 8px 16px 96px;
+      padding: 0 16px 96px;
       overflow-y: auto;
     }
 
@@ -71,63 +84,87 @@
     .card-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 12px;
     }
 
-    /* 2FA 卡片 */
+    /* TOTP 卡片 (统一卡片风格) */
     .totp-card {
       display: flex;
       align-items: center;
-      gap: 16px;
-      padding: 16px;
+      justify-content: space-between;
+      padding: 20px 24px;
       background: var(--m3e-surface-container-low);
-      border-radius: var(--m3e-shape-md);
+      border-radius: var(--m3e-shape-lg);
+      transition: transform 0.15s ease, background-color 0.2s ease;
+      cursor: pointer;
     }
-    .totp-code {
-      font: var(--m3e-font-headline-sm);
-      font-weight: 600;
+    .totp-card:active {
+      transform: scale(0.98);
+    }
+    .totp-content {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .totp-name {
+      font: var(--m3e-font-body-md);
+      color: var(--m3e-on-surface-variant);
+      letter-spacing: 0.2px;
+    }
+    .totp-code-large {
+      font: 600 32px/40px var(--m3e-font-family);
+      color: var(--m3e-primary); /* 浅色主题下使用 Amber 主色 */
       font-variant-numeric: tabular-nums;
       letter-spacing: 2px;
-      color: var(--m3e-primary);
-      min-width: 120px;
+      display: flex;
+      gap: 6px;
     }
-    .totp-label {
-      flex: 1;
-      font: var(--m3e-font-body-sm);
-      color: var(--m3e-on-surface-variant);
-      word-break: break-all;
-      line-height: 1.4;
-    }
-    .totp-label .secret {
-      font-family: monospace;
-      font-size: 11px;
-      color: var(--m3e-on-surface-variant);
-      opacity: 0.8;
-    }
-    .totp-copy {
-      width: 40px;
-      height: 40px;
-      border-radius: var(--m3e-shape-full);
+    /* 倒计时圆圈 */
+    .totp-timer {
+      position: relative;
+      width: 48px;
+      height: 48px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: transparent;
-      color: var(--m3e-on-surface-variant);
-      border: none;
-      cursor: pointer;
       flex-shrink: 0;
-      transition: background-color 0.15s ease;
     }
-    .totp-copy:hover { background: rgba(0,0,0,0.06); }
+    .totp-timer svg {
+      position: absolute;
+      transform: rotate(-90deg);
+      width: 100%;
+      height: 100%;
+    }
+    .totp-timer circle {
+      fill: none;
+      stroke-width: 3;
+      r: 21;
+      cx: 24;
+      cy: 24;
+    }
+    .totp-timer .bg {
+      stroke: var(--m3e-surface-container-highest);
+    }
+    .totp-timer .progress {
+      stroke: var(--m3e-primary);
+      stroke-dasharray: 132; /* 2 * PI * 21 ≈ 132 */
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 1s linear;
+    }
+    .totp-timer-text {
+      font: 500 14px var(--m3e-font-family);
+      color: var(--m3e-on-surface);
+      z-index: 1;
+    }
 
-    /* 账密卡片 */
+    /* 账密卡片 (与 TOTP 卡片统一风格) */
     .credential-card {
       display: flex;
       align-items: center;
       gap: 16px;
-      padding: 16px;
+      padding: 16px 20px;
       background: var(--m3e-surface-container-low);
-      border-radius: var(--m3e-shape-md);
+      border-radius: var(--m3e-shape-lg);
     }
     .credential-avatar {
       width: 40px;
@@ -187,47 +224,41 @@
       cursor: pointer;
       transition: background-color 0.15s ease;
     }
-    .icon-action:hover { background: rgba(0,0,0,0.06); }
+    .icon-action:hover { background: rgba(122, 89, 0, 0.08); }
     .icon-action .material-symbols-outlined { font-size: 20px; }
 
-    /* FAB */
-    .fab {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      width: 56px;
-      height: 56px;
-      border-radius: var(--m3e-shape-lg);
-      background: var(--m3e-primary-container);
-      color: var(--m3e-on-primary-container);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: var(--m3e-elevation-3);
-      border: none;
-      cursor: pointer;
-      z-index: 100;
-      transition: box-shadow 0.2s ease, transform 0.15s ease;
-    }
-    .fab:hover { box-shadow: var(--m3e-elevation-4); }
-    .fab:active { transform: scale(0.94); }
-    .fab .material-symbols-outlined { font-size: 24px; }
-
-    /* 响应式 */
+    /* 移动端适配 */
     @media (max-width: 380px) {
-      .totp-code { font-size: 20px; min-width: 100px; }
+      .totp-code-large {
+        font-size: 28px;
+        line-height: 36px;
+      }
+      .totp-timer {
+        width: 40px;
+        height: 40px;
+      }
+      .totp-timer circle {
+        r: 17;
+        cx: 20;
+        cy: 20;
+        stroke-dasharray: 106.8; /* 2 * PI * 17 */
+      }
+      .totp-timer-text {
+        font-size: 12px;
+      }
       .credential-detail { font-size: 11px; gap: 8px; }
     }
   </style>
 </head>
 <body>
-  <!-- 顶栏 -->
-  <header class="top-app-bar">
-    <span class="material-symbols-outlined">arrow_back</span>
-    <span class="top-title">账号管理</span>
-  </header>
+  <!-- 顶栏搜索框 -->
+  <div class="top-search-bar">
+    <span class="material-symbols-outlined">menu</span>
+    <input class="top-search-input" type="text" placeholder="搜索账户">
+    <span class="material-symbols-outlined add-btn">add</span>
+  </div>
 
-  <!-- 内容 -->
+  <!-- 内容区 -->
   <main class="content">
     <!-- 2FA 验证码区 -->
     <div class="section-header">
@@ -235,43 +266,85 @@
       <span class="section-title">2FA 验证码</span>
     </div>
     <div class="card-list">
-      <!-- 密钥 1 -->
-      <div class="totp-card">
-        <div class="totp-code">492 831</div>
-        <div class="totp-label">
-          <div>示例账户 1</div>
-          <div class="secret">THISISANEXAMPLE2</div>
+      <!-- 卡片1 -->
+      <div class="totp-card" data-secret="THISISANEXAMPLE2">
+        <div class="totp-content">
+          <div class="totp-name">新账户</div>
+          <div class="totp-code-large">
+            <span class="code-part">383</span>
+            <span class="dot">·</span>
+            <span class="code-part">293</span>
+          </div>
         </div>
-        <button class="totp-copy" aria-label="复制验证码">
-          <span class="material-symbols-outlined">content_copy</span>
-        </button>
+        <div class="totp-timer">
+          <svg>
+            <circle class="bg" />
+            <circle class="progress" />
+          </svg>
+          <span class="totp-timer-text">6</span>
+        </div>
       </div>
-      <!-- 密钥 2 -->
-      <div class="totp-card">
-        <div class="totp-code">157 926</div>
-        <div class="totp-label">
-          <div>示例账户 2</div>
-          <div class="secret">THISISANEXAMPLE3</div>
+
+      <!-- 卡片2 -->
+      <div class="totp-card" data-secret="THISISANEXAMPLE3">
+        <div class="totp-content">
+          <div class="totp-name">示例1</div>
+          <div class="totp-code-large">
+            <span class="code-part">335</span>
+            <span class="dot">·</span>
+            <span class="code-part">227</span>
+          </div>
         </div>
-        <button class="totp-copy" aria-label="复制验证码">
-          <span class="material-symbols-outlined">content_copy</span>
-        </button>
+        <div class="totp-timer">
+          <svg>
+            <circle class="bg" />
+            <circle class="progress" />
+          </svg>
+          <span class="totp-timer-text">6</span>
+        </div>
       </div>
-      <!-- 密钥 3 -->
-      <div class="totp-card">
-        <div class="totp-code">803 475</div>
-        <div class="totp-label">
-          <div>示例账户 3</div>
-          <div class="secret">THISISANEXAMPLE4</div>
+
+      <!-- 卡片3 -->
+      <div class="totp-card" data-secret="THISISANEXAMPLE4">
+        <div class="totp-content">
+          <div class="totp-name">示例2</div>
+          <div class="totp-code-large">
+            <span class="code-part">001</span>
+            <span class="dot">·</span>
+            <span class="code-part">934</span>
+          </div>
         </div>
-        <button class="totp-copy" aria-label="复制验证码">
-          <span class="material-symbols-outlined">content_copy</span>
-        </button>
+        <div class="totp-timer">
+          <svg>
+            <circle class="bg" />
+            <circle class="progress" />
+          </svg>
+          <span class="totp-timer-text">6</span>
+        </div>
+      </div>
+
+      <!-- 卡片4 -->
+      <div class="totp-card" data-secret="THISISANEXAMPLE5">
+        <div class="totp-content">
+          <div class="totp-name">示例3</div>
+          <div class="totp-code-large">
+            <span class="code-part">159</span>
+            <span class="dot">·</span>
+            <span class="code-part">206</span>
+          </div>
+        </div>
+        <div class="totp-timer">
+          <svg>
+            <circle class="bg" />
+            <circle class="progress" />
+          </svg>
+          <span class="totp-timer-text">6</span>
+        </div>
       </div>
     </div>
 
     <!-- 账密管理区 -->
-    <div class="section-header" style="margin-top: 8px;">
+    <div class="section-header" style="margin-top: 16px;">
       <span class="material-symbols-outlined">key</span>
       <span class="section-title">账密管理</span>
     </div>
@@ -317,9 +390,55 @@
     </div>
   </main>
 
-  <!-- FAB 添加账号 -->
-  <button class="fab" aria-label="添加账号">
-    <span class="material-symbols-outlined">add</span>
-  </button>
+  <script>
+    // 模拟 TOTP 动态刷新 + 倒计时
+    (function() {
+      const PERIOD = 30; // 秒
+      let timeLeft = PERIOD;
+      const timerTexts = document.querySelectorAll('.totp-timer-text');
+      const progressCircles = document.querySelectorAll('.totp-timer .progress');
+      
+      const isMobile = window.matchMedia('(max-width: 380px)').matches;
+      const radius = isMobile ? 17 : 21;
+      const circumference = 2 * Math.PI * radius;
+
+      // 初始化圆环
+      progressCircles.forEach(circle => {
+        circle.style.strokeDasharray = circumference;
+        circle.style.strokeDashoffset = 0;
+      });
+
+      // 每隔 1 秒更新一次
+      setInterval(() => {
+        timeLeft--;
+        if (timeLeft < 0) {
+          timeLeft = PERIOD - 1;
+          // 取消注释以下行，即可开启 30 秒自动刷新验证码
+          // refreshCodes();
+        }
+
+        // 更新文字
+        timerTexts.forEach(t => t.textContent = timeLeft);
+
+        // 更新圆环进度
+        const dashOffset = circumference * (1 - timeLeft / PERIOD);
+        progressCircles.forEach(circle => {
+          circle.style.strokeDashoffset = dashOffset;
+        });
+
+      }, 1000);
+
+      // 随机生成 6 位数字，分成两组 (给后续开启刷新功能用)
+      function refreshCodes() {
+        const cards = document.querySelectorAll('.totp-card');
+        cards.forEach(card => {
+          const parts = card.querySelectorAll('.code-part');
+          const randomCode = String(Math.floor(Math.random() * 1000000)).padStart(6, '0');
+          parts[0].textContent = randomCode.slice(0, 3);
+          parts[1].textContent = randomCode.slice(3, 6);
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
