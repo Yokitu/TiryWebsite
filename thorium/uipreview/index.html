@@ -12,7 +12,7 @@
             color: var(--md-on-surface);
             padding: 0;
             margin: 0;
-            display: block; /* 覆盖 m3e 默认的 flex，允许页面滚动 */
+            display: block;
         }
 
         /* 顶部沉浸式头图 */
@@ -26,7 +26,6 @@
             overflow: hidden;
         }
 
-        /* 背景装饰圆 */
         .hero::before {
             content: '';
             position: absolute;
@@ -201,20 +200,28 @@
             <h2><span class="material-symbols-rounded" style="color: var(--md-tertiary);">dashboard</span> 里面有什么？</h2>
             <div class="features-grid">
                 <div class="feature-item">
-                    <span class="material-symbols-rounded">calendar_month</span>
-                    <span>倒计日</span>
-                </div>
-                <div class="feature-item">
-                    <span class="material-symbols-rounded">counter_6</span>
-                    <span>计数器</span>
-                </div>
-                <div class="feature-item">
                     <span class="material-symbols-rounded">language</span>
                     <span>浏览器</span>
                 </div>
                 <div class="feature-item">
-                    <span class="material-symbols-rounded">open_in_new</span>
-                    <span>Intent脚本</span>
+                    <span class="material-symbols-rounded">account_circle</span>
+                    <span>账号管理</span>
+                </div>
+                <div class="feature-item">
+                    <span class="material-symbols-rounded">music_note</span>
+                    <span>音乐</span>
+                </div>
+                <div class="feature-item">
+                    <span class="material-symbols-rounded">palette</span>
+                    <span>调色板</span>
+                </div>
+                <div class="feature-item">
+                    <span class="material-symbols-rounded">smart_toy</span>
+                    <span>AI 助手</span>
+                </div>
+                <div class="feature-item">
+                    <span class="material-symbols-rounded">auto_stories</span>
+                    <span>TrVR 故事</span>
                 </div>
             </div>
         </div>
@@ -231,7 +238,7 @@
 
         <!-- 操作按钮 -->
         <div class="btn-group">
-            <!-- 指向刚才做的手机模拟器页面 -->
+            <!-- 修改了这里：直接跳转到 mainactivity -->
             <a href="./mainactivity.html" class="btn btn-filled">
                 <span class="material-symbols-rounded">phone_android</span>
                 查看 UI 交互预览
