@@ -4,18 +4,83 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Tiry 导航中心</title>
-    <!-- 引入同目录下的通用 M3E 样式 -->
     <link rel="stylesheet" href="./m3e.css">
     <style>
-        body { padding-bottom: 32px; }
+        body { padding-bottom: 48px; }
         .app-container { max-width: 500px; margin: 0 auto; padding: 16px; }
-        .section-title { font-size: 20px; font-weight: 500; color: var(--md-on-surface-variant); margin: 24px 8px 12px; }
+        .section-title { 
+            font-size: 20px; font-weight: 500; color: var(--md-on-surface-variant); 
+            margin: 24px 8px 12px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+        }
         a.m3e-list-item { text-decoration: none; color: var(--md-on-surface); }
+        
+        /* 更多面板样式 */
+        .more-panel {
+            background: var(--md-surface-container-low);
+            border-radius: 20px;
+            padding: 16px;
+            margin-top: 16px;
+            display: none;
+            border: 1px solid var(--md-outline-variant);
+            animation: slideDown 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .more-panel.open { display: block; }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 输入框样式 */
+        .custom-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .custom-input-group label {
+            font-size: 14px;
+            color: var(--md-on-surface-variant);
+            margin-left: 4px;
+        }
+        .custom-input-group input {
+            width: 100%;
+            height: 56px;
+            border-radius: 16px;
+            border: 1px solid var(--md-outline);
+            background: transparent;
+            padding: 0 16px;
+            color: var(--md-on-surface);
+            font-size: 15px;
+            outline: none;
+            transition: border 0.2s;
+        }
+        .custom-input-group input:focus { border: 2px solid var(--md-primary); }
+        
+        /* 提示文字 */
+        .hint-text {
+            font-size: 12px;
+            margin-left: 4px;
+            min-height: 18px;
+            display: none;
+        }
+        .hint-text.error { color: var(--md-error); display: block; }
+        .hint-text.warning { color: #F57C00; display: block; } /* 警告色 */
+        .hint-text.success { color: #388E3C; display: block; } /* 成功色 */
+        
+        /* 按钮区 */
+        .btn-row {
+            display: flex;
+            gap: 12px;
+        }
+        .btn-row .m3e-btn {
+            flex: 1;
+            height: 48px;
+            font-size: 14px;
+        }
     </style>
 </head>
 <body>
 
-    <!-- 顶部应用栏 -->
     <header class="m3e-appbar">
         <div class="title" style="padding-left: 8px;">Tiry 导航</div>
         <button class="m3e-icon-btn" onclick="window.location.reload()">
@@ -75,11 +140,8 @@
             </a>
         </div>
 
-        <!-- 故事宇宙 (新增) -->
-        <div class="section-title" style="display: flex; justify-content: space-between; align-items: baseline;">
-            <span>探索魔法世界</span>
-            <span style="font-size: 14px; font-weight: 400; color: var(--md-primary);">Tirvod</span>
-        </div>
+        <!-- 故事宇宙 -->
+        <div class="section-title">探索魔法世界</div>
         <div class="m3e-list">
             <a href="./Tirvod/index.html" class="m3e-list-item">
                 <div class="lead" style="background-color: var(--md-tertiary-container); color: var(--md-on-tertiary-container);">
@@ -94,10 +156,7 @@
         </div>
 
         <!-- 特定作者导航 -->
-        <div class="section-title" style="display: flex; justify-content: space-between; align-items: baseline;">
-            <span>想查看特定作者的导航页吗？</span>
-            <span style="font-size: 14px; font-weight: 400; color: var(--md-primary);">按作者查看</span>
-        </div>
+        <div class="section-title">按作者查看</div>
         <div class="m3e-list">
             <a href="./Yokitu/nav.html" class="m3e-list-item">
                 <div class="lead" style="background-color: var(--md-primary); color: var(--md-on-primary);">
@@ -111,7 +170,7 @@
             </a>
         </div>
 
-        <!-- 隐藏彩蛋 / 测试页面 -->
+        <!-- 扩展页面 -->
         <div class="section-title">扩展页面</div>
         <div class="m3e-list">
             <a href="./BifViz.html" class="m3e-list-item">
@@ -130,32 +189,114 @@
                 </div>
                 <div class="trailing"><span class="material-symbols-rounded">chevron_right</span></div>
             </a>
-            <a href="./thds.html" class="m3e-list-item">
-                <div class="lead"><span class="material-symbols-rounded">science</span></div>
-                <div class="content">
-                    <div class="title">THDS 页面</div>
-                    <div class="subtitle">测试/特殊页面</div>
-                </div>
-                <div class="trailing"><span class="material-symbols-rounded">chevron_right</span></div>
-            </a>
         </div>
 
-        <!-- 开发测试区 -->
-        <div class="section-title">开发测试</div>
-        <div class="m3e-list">
-            <a href="./test.html" class="m3e-list-item">
-                <div class="lead" style="background-color: var(--md-error); color: var(--md-on-error);">
-                    <span class="material-symbols-rounded">bug_report</span>
-                </div>
-                <div class="content">
-                    <div class="title">测试沙盒 (test)</div>
-                    <div class="subtitle">用于调试和预览新功能</div>
-                </div>
-                <div class="trailing"><span class="material-symbols-rounded">chevron_right</span></div>
-            </a>
+        <!-- 更多选项 (可折叠) -->
+        <div class="section-title" onclick="toggleMore()">
+            <span>更多</span>
+            <span class="material-symbols-rounded" id="more-icon" style="transition: transform 0.3s;">expand_more</span>
+        </div>
+        
+        <div class="more-panel" id="more-panel">
+            <div class="custom-input-group">
+                <label for="path-input">输入该文件在仓库的位置</label>
+                <input type="text" id="path-input" placeholder="例如: /index.html" autocomplete="off" oninput="validatePath()">
+                <div class="hint-text" id="hint"></div>
+            </div>
+            <div class="btn-row">
+                <button class="m3e-btn filled" onclick="gotoPath()">跳转</button>
+                <a href="https://github.com/Yokitu/TiryWebsite/" target="_blank" class="m3e-btn tonal" style="text-decoration: none; display: flex; align-items: center; justify-content: center;">
+                    查看GitHub仓库
+                </a>
+            </div>
         </div>
 
     </div>
+
+    <script>
+        // 控制面板展开/收起
+        function toggleMore() {
+            const panel = document.getElementById('more-panel');
+            const icon = document.getElementById('more-icon');
+            panel.classList.toggle('open');
+            icon.style.transform = panel.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+
+        // 输入验证逻辑
+        let debounceTimer;
+        function validatePath() {
+            const input = document.getElementById('path-input');
+            const hint = document.getElementById('hint');
+            let val = input.value.trim();
+
+            // 重置提示
+            hint.className = 'hint-text';
+            hint.textContent = '';
+
+            if (!val) return;
+
+            // 1. 检查是否以 / 开头
+            if (!val.startsWith('/')) {
+                hint.textContent = '路径需以「/」（英文 点+斜杠）开头，自动指向该文件在仓库主分支的位置';
+                hint.classList.add('warning');
+                return; // 如果没按规范，直接返回，不查 API
+            }
+
+            // 2. 检查是否有非法字符 (如空格、中文字符等，这里简单校验)
+            if (/[\s\u4e00-\u9fa5]/.test(val)) {
+                hint.textContent = '包含非法字符（空格或中文），请检查路径格式';
+                hint.classList.add('error');
+                return;
+            }
+
+            // 3. 调用 GitHub API 检查文件是否存在
+            hint.textContent = '正在检查文件是否存在...';
+            hint.classList.add('success'); // 用绿色暂代加载
+
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(async () => {
+                // 构造 API 请求地址 (去掉开头的 /)
+                const apiPath = val.substring(1);
+                // 根目录的 API 比较特殊，如果是空字符串代表根目录
+                const apiUrl = `https://api.github.com/repos/Yokitu/TiryWebsite/contents/${apiPath}`;
+
+                try {
+                    const response = await fetch(apiUrl);
+                    if (response.ok) {
+                        hint.textContent = '✓ 文件在仓库中存在';
+                        hint.className = 'hint-text success';
+                    } else if (response.status === 404) {
+                        hint.textContent = '✗ 文件不存在（如果是新建文件可能还未同步）';
+                        hint.className = 'hint-text error';
+                    } else {
+                        hint.textContent = '无法确定文件状态（可能是网络问题）';
+                        hint.className = 'hint-text warning';
+                    }
+                } catch (e) {
+                    hint.textContent = '网络请求失败';
+                    hint.className = 'hint-text warning';
+                }
+            }, 500); // 0.5s 防抖
+        }
+
+        // 跳转逻辑
+        function gotoPath() {
+            const input = document.getElementById('path-input');
+            let val = input.value.trim();
+            
+            if (!val) {
+                alert('请输入文件路径！');
+                return;
+            }
+
+            // 如果用户没打斜杠，自动补上并跳转
+            if (!val.startsWith('/')) {
+                val = '/' + val;
+            }
+
+            window.location.href = "https://tiry.itlaozai.top" + val;
+        }
+    </script>
 
 </body>
 </html>
