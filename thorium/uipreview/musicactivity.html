@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Thorium · 音乐歌单同步</title>
+  <title>Thorium · 音乐</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0,0" rel="stylesheet">
@@ -15,32 +15,74 @@
       background: var(--m3e-surface);
       color: var(--m3e-on-surface);
       font-family: var(--m3e-font-family);
-      display: flex;
-      flex-direction: column;
-      min-height: 100dvh;
+      height: 100dvh;
       margin: 0;
       padding: 0;
+      overflow: hidden; /* 防止整页滚动 */
+      -webkit-user-select: none;
+      user-select: none;
     }
 
-    /* 顶栏 */
-    .top-app-bar {
+    /* 通用视图容器 */
+    .view {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--m3e-surface);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      z-index: 1;
+    }
+    .view.active {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 10;
+    }
+
+    /* 通用图标按钮 */
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--m3e-shape-full);
+      background: var(--m3e-surface-container-high);
+      color: var(--m3e-on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .icon-btn .material-symbols-outlined { font-size: 24px; }
+
+    /* =========================================
+       1. 音乐主页 (Home View)
+       ========================================= */
+    #view-home {
+      overflow-y: auto;
+      padding-bottom: 96px; /* 给底部播放条留空间 */
+    }
+    
+    .home-top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 16px 16px 8px;
-      background: var(--m3e-surface);
       position: sticky;
       top: 0;
+      background: var(--m3e-surface);
       z-index: 20;
     }
-    .top-title {
+    .home-title {
       font: var(--m3e-font-title-lg);
       font-weight: 500;
       display: flex;
       align-items: center;
       gap: 8px;
     }
-    .top-title .material-symbols-outlined {
+    .home-title .material-symbols-outlined {
       color: var(--m3e-primary);
       font-size: 28px;
       font-variation-settings: 'FILL' 1;
@@ -70,13 +112,6 @@
       font-weight: 600;
     }
 
-    /* 内容区 */
-    .content {
-      flex: 1;
-      padding: 8px 0 96px; /* 底部留白给播放条 */
-      overflow-y: auto;
-    }
-
     /* 同步卡片 */
     .sync-card {
       margin: 8px 16px 24px;
@@ -89,7 +124,6 @@
       position: relative;
       overflow: hidden;
     }
-    /* 背景装饰 */
     .sync-card::after {
       content: 'sync';
       font-family: 'Material Symbols Outlined';
@@ -132,9 +166,8 @@
       z-index: 1;
     }
     .sync-btn:active { transform: scale(0.96); }
-    .sync-btn .material-symbols-outlined { font-size: 18px; }
 
-    /* 最近同步歌单横向滚动 */
+    /* 歌单横向滚动 */
     .section-title {
       font: var(--m3e-font-title-sm);
       font-weight: 600;
@@ -155,10 +188,9 @@
       gap: 16px;
       padding: 0 16px 24px;
       overflow-x: auto;
-      scrollbar-width: none; /* 隐藏滚动条 */
+      scrollbar-width: none;
     }
     .playlists-scroll::-webkit-scrollbar { display: none; }
-
     .playlist-card {
       width: 120px;
       flex-shrink: 0;
@@ -173,39 +205,17 @@
       overflow: hidden;
       margin-bottom: 8px;
       box-shadow: var(--m3e-elevation-1);
-    }
-    /* 模拟封面图颜色/图标 */
-    .playlist-cover .material-symbols-outlined {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      font-size: 48px;
-      color: rgba(0,0,0,0.1);
-    }
-    .playlist-cover .play-count {
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      background: rgba(0,0,0,0.4);
-      color: white;
-      font-size: 10px;
-      padding: 2px 6px;
-      border-radius: 10px;
       display: flex;
       align-items: center;
-      gap: 2px;
+      justify-content: center;
     }
-    .playlist-cover .play-count .material-symbols-outlined {
-      font-size: 12px;
-      position: static;
-      transform: none;
-      color: white;
+    .playlist-cover .material-symbols-outlined {
+      font-size: 48px;
+      color: rgba(0,0,0,0.1);
     }
     .playlist-name {
       font: var(--m3e-font-body-md);
       font-weight: 500;
-      color: var(--m3e-on-surface);
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -214,11 +224,7 @@
     }
 
     /* 歌曲列表 */
-    .song-list {
-      display: flex;
-      flex-direction: column;
-      padding: 0 16px;
-    }
+    .song-list { display: flex; flex-direction: column; padding: 0 16px; }
     .song-item {
       display: flex;
       align-items: center;
@@ -234,27 +240,9 @@
       color: var(--m3e-on-surface-variant);
       text-align: center;
     }
-    .song-info {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .song-title {
-      font: var(--m3e-font-body-lg);
-      color: var(--m3e-on-surface);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .song-artist {
-      font: var(--m3e-font-body-sm);
-      color: var(--m3e-on-surface-variant);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .song-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .song-title { font: var(--m3e-font-body-lg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .song-artist { font: var(--m3e-font-body-sm); color: var(--m3e-on-surface-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .song-tag {
       font-size: 10px;
       color: var(--m3e-tertiary);
@@ -263,15 +251,10 @@
       border-radius: 4px;
       margin-left: 4px;
     }
-    .song-action {
-      color: var(--m3e-on-surface-variant);
-      font-size: 24px;
-      user-select: none;
-    }
 
-    /* 底部迷你播放条 (模拟) */
+    /* 主页底部固定迷你播放条 */
     .mini-player {
-      position: fixed;
+      position: absolute;
       bottom: 0;
       left: 0;
       right: 0;
@@ -296,60 +279,201 @@
       color: var(--m3e-on-primary-container);
       flex-shrink: 0;
     }
-    .mini-info {
-      flex: 1;
-      min-width: 0;
+    .mini-info { flex: 1; min-width: 0; }
+    .mini-title { font: var(--m3e-font-body-md); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mini-artist { font: var(--m3e-font-label-sm); color: var(--m3e-on-surface-variant); }
+    .mini-controls { display: flex; gap: 8px; align-items: center; }
+    .mini-btn { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: none; background: transparent; color: var(--m3e-on-surface); cursor: pointer; }
+    .mini-btn.play { background: var(--m3e-primary); color: var(--m3e-on-primary); }
+
+
+    /* =========================================
+       2. 正在播放 (Player View)
+       ========================================= */
+    #view-player {
+      padding: 8px 24px 24px;
+      transform: translateY(10px);
     }
-    .mini-title {
-      font: var(--m3e-font-body-md);
-      font-weight: 500;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .mini-artist {
-      font: var(--m3e-font-label-sm);
-      color: var(--m3e-on-surface-variant);
-    }
-    .mini-controls {
+    #view-player.active { transform: translateY(0); }
+
+    /* 顶部导航 */
+    .player-top-bar {
       display: flex;
-      gap: 8px;
       align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
     }
-    .mini-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
+    .top-title { font: var(--m3e-font-title-md); font-weight: 500; }
+    .right-actions { display: flex; gap: 8px; }
+
+    /* 封面 */
+    .album-art-container {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--m3e-shape-2xl);
+      background: var(--m3e-secondary-container);
       display: flex;
       align-items: center;
       justify-content: center;
-      border: none;
-      background: transparent;
-      color: var(--m3e-on-surface);
-      cursor: pointer;
+      box-shadow: var(--m3e-elevation-2);
+      margin: 16px 0 24px;
+      cursor: pointer; /* 点击进入歌词 */
     }
-    .mini-btn.play {
-      background: var(--m3e-primary);
-      color: var(--m3e-on-primary);
+    .album-art-container .material-symbols-outlined {
+      font-size: 120px;
+      color: var(--m3e-on-secondary-container);
+      opacity: 0.5;
+      font-variation-settings: 'FILL' 1;
+    }
+
+    /* 歌曲信息 */
+    .song-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
+    .song-meta { display: flex; flex-direction: column; gap: 4px; }
+    .song-title-main { font: var(--m3e-font-headline-md); font-weight: 600; margin: 0; }
+    .song-artist-main { font: var(--m3e-font-body-lg); color: var(--m3e-on-surface-variant); margin: 0; }
+    .lyric-btn {
+      width: 48px; height: 48px; border-radius: var(--m3e-shape-full);
+      background: var(--m3e-surface-container-high); color: var(--m3e-on-surface);
+      display: flex; align-items: center; justify-content: center;
+      border: none; cursor: pointer;
+    }
+
+    /* 进度条 */
+    .progress-container { display: flex; flex-direction: column; gap: 8px; margin-bottom: 32px; }
+    .progress-bar-wrap { position: relative; height: 32px; display: flex; align-items: center; cursor: pointer; touch-action: none; }
+    .progress-track { width: 100%; height: 4px; background: var(--m3e-surface-container-highest); border-radius: 2px; position: relative; }
+    .progress-fill { position: absolute; left: 0; top: 0; height: 100%; width: 35%; background: var(--m3e-primary); border-radius: 2px; transition: width 0.1s linear; }
+    .progress-thumb {
+      position: absolute; right: -8px; top: 50%; transform: translateY(-50%);
+      width: 16px; height: 16px; background: var(--m3e-primary); border-radius: 50%;
+      box-shadow: 0 0 4px rgba(0,0,0,0.2); transition: transform 0.15s ease;
+    }
+    .progress-bar-wrap:hover .progress-thumb, .progress-bar-wrap.active .progress-thumb { transform: translateY(-50%) scale(1.2); }
+    .time-info { display: flex; justify-content: space-between; align-items: center; font: var(--m3e-font-label-md); color: var(--m3e-on-surface-variant); }
+    .quality-tag { background: var(--m3e-surface-container-high); padding: 4px 12px; border-radius: var(--m3e-shape-full); font-size: 12px; }
+
+    /* 核心控制 */
+    .controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 32px; }
+    .control-btn { width: 72px; height: 72px; border-radius: 24px; display: flex; align-items: center; justify-content: center; border: none; cursor: pointer; transition: transform 0.1s; }
+    .control-btn:active { transform: scale(0.92); }
+    .control-btn .material-symbols-outlined { font-size: 32px; }
+    .btn-prev, .btn-next { background: var(--m3e-primary-container); color: var(--m3e-on-primary-container); opacity: 0.8; }
+    .btn-play { background: var(--m3e-primary); color: var(--m3e-on-primary); }
+    
+    /* 底部药丸 */
+    .bottom-pill { background: var(--m3e-surface-container-high); border-radius: var(--m3e-shape-full); padding: 6px; display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: auto; }
+    .pill-btn { flex: 1; height: 56px; border-radius: var(--m3e-shape-full); display: flex; align-items: center; justify-content: center; border: none; cursor: pointer; background: transparent; color: var(--m3e-on-surface-variant); transition: all 0.2s ease; }
+    .pill-btn .material-symbols-outlined { font-size: 24px; }
+    .pill-btn.shuffle-btn.active { background: var(--m3e-primary); color: var(--m3e-on-primary); flex: 1.1; }
+    .pill-btn.repeat-btn.active { background: var(--m3e-primary-container); color: var(--m3e-on-primary-container); }
+    .pill-btn.like-btn.active { background: var(--m3e-secondary-container); color: var(--m3e-on-secondary-container); flex: 1.1; }
+    .pill-btn.like-btn.active .material-symbols-outlined { font-variation-settings: 'FILL' 1; }
+
+
+    /* =========================================
+       3. 播放队列 (Queue Drawer)
+       ========================================= */
+    .queue-drawer {
+      position: absolute; inset: 0;
+      background: var(--m3e-surface-container);
+      z-index: 100;
+      display: flex; flex-direction: column;
+      border-radius: var(--m3e-shape-2xl) var(--m3e-shape-2xl) 0 0;
+      transform: translateY(100%);
+      transition: transform 0.35s cubic-bezier(0.2, 0, 0, 1);
+      box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+    }
+    .queue-drawer.open { transform: translateY(0); }
+    .queue-header { padding: 16px 20px 8px; display: flex; align-items: flex-end; justify-content: space-between; }
+    .title-group { display: flex; flex-direction: column; gap: 4px; }
+    .main-title { font: var(--m3e-font-headline-lg); font-weight: 600; margin: 0; letter-spacing: 0.5px; }
+    .subtitle { font: var(--m3e-font-body-md); color: var(--m3e-on-surface-variant); }
+    .all-songs-btn { display: flex; align-items: center; gap: 6px; background: var(--m3e-surface-container-highest); color: var(--m3e-on-surface); border: none; padding: 8px 16px; border-radius: var(--m3e-shape-full); font: var(--m3e-font-label-lg); font-weight: 500; cursor: pointer; margin-bottom: 4px; }
+    
+    .playlist-scroll { flex: 1; overflow-y: auto; padding: 12px 16px 32px; display: flex; flex-direction: column; gap: 8px; scrollbar-width: thin; }
+    .song-card { display: flex; align-items: center; padding: 8px 12px; background: var(--m3e-surface-container-low); border-radius: var(--m3e-shape-lg); transition: background 0.2s ease; cursor: pointer; position: relative; }
+    .song-card.playing { background: var(--m3e-secondary-container); }
+    .song-card.playing .song-title-text { color: var(--m3e-on-secondary-container); }
+    .song-card.playing .song-artist-text { color: var(--m3e-on-secondary-container); opacity: 0.8; }
+    .song-card.playing::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 4px; height: 24px; background: var(--m3e-primary); border-radius: 0 4px 4px 0; }
+    .drag-handle { display: flex; flex-direction: column; gap: 3px; padding: 12px 8px 12px 4px; cursor: grab; color: var(--m3e-on-surface-variant); opacity: 0.4; }
+    .drag-handle::before { content: ''; width: 12px; height: 2px; background: currentColor; border-radius: 1px; box-shadow: 0 4px 0 currentColor, 0 8px 0 currentColor; }
+    .cover-art { width: 48px; height: 48px; border-radius: var(--m3e-shape-sm); background: var(--m3e-surface-container-highest); display: flex; align-items: center; justify-content: center; margin-right: 16px; flex-shrink: 0; color: var(--m3e-on-surface-variant); }
+    .cover-art .material-symbols-outlined { font-size: 24px; opacity: 0.5; }
+    .song-card:nth-child(1) .cover-art { background: #FFDAD6; color: #410002; }
+    .song-card:nth-child(2) .cover-art { background: #D3E3FD; color: #041E49; }
+    .song-card:nth-child(3) .cover-art { background: #EADDFF; color: #21005D; }
+    .song-info-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .song-title-text { font: var(--m3e-font-body-lg); color: var(--m3e-on-surface); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .song-artist-text { font: var(--m3e-font-body-sm); color: var(--m3e-on-surface-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .more-btn { width: 40px; height: 40px; border-radius: var(--m3e-shape-full); display: flex; align-items: center; justify-content: center; background: transparent; color: var(--m3e-on-surface-variant); border: none; cursor: pointer; flex-shrink: 0; }
+
+
+    /* =========================================
+       4. 歌词页 (Lyrics View)
+       ========================================= */
+    #view-lyrics {
+      padding: 0;
+      z-index: 30;
+      transform: translateX(100%);
+    }
+    #view-lyrics.active { transform: translateX(0); }
+    
+    .lyrics-top-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 20px; z-index: 10;
+    }
+    .lyrics-container {
+      flex: 1; overflow-y: auto; padding: 30dvh 24px 40dvh;
+      display: flex; flex-direction: column; align-items: center;
+      scroll-behavior: smooth; scrollbar-width: none;
+    }
+    .lyrics-container::-webkit-scrollbar { display: none; }
+    .lyric-line {
+      font: var(--m3e-font-title-lg); color: var(--m3e-on-surface-variant);
+      text-align: center; padding: 16px 0; opacity: 0.4;
+      transition: all 0.3s ease; cursor: pointer; line-height: 1.4;
+    }
+    .lyric-line.active {
+      font-size: 22px; font-weight: 600; color: var(--m3e-primary);
+      opacity: 1; transform: scale(1.05);
+    }
+    /* 歌词页底部迷你播放条 (复用主页的样式) */
+    #view-lyrics .mini-player { background: var(--m3e-surface); border-top: 1px solid var(--m3e-surface-container-highest); box-shadow: none; }
+
+    /* 适应小屏幕 */
+    @media (max-width: 380px) {
+      #view-player { padding: 8px 16px 16px; }
+      .album-art-container .material-symbols-outlined { font-size: 90px; }
+      .song-title-main { font-size: 24px; }
+      .control-btn { width: 64px; height: 64px; border-radius: 20px; }
+      .pill-btn { height: 48px; }
+      .queue-header { padding: 12px 16px 8px; }
+      .main-title { font-size: 28px; }
+      .cover-art { width: 40px; height: 40px; }
+      .song-card { padding: 6px 8px; }
+      .lyric-line { font-size: 18px; }
+      .lyric-line.active { font-size: 20px; }
     }
   </style>
 </head>
 <body>
-  <!-- 顶栏 -->
-  <header class="top-app-bar">
-    <div class="top-title">
-      <span class="material-symbols-outlined">library_music</span>
-      音乐
-    </div>
-    <button class="account-btn">
-      <div class="account-avatar">网</div>
-      网易云已连接
-    </button>
-  </header>
 
-  <!-- 内容区 -->
-  <main class="content">
-    <!-- 同步状态卡片 -->
+  <!-- =========================================
+       1. 音乐主页 (Home View)
+       ========================================= -->
+  <div class="view active" id="view-home">
+    <header class="home-top-bar">
+      <div class="home-title">
+        <span class="material-symbols-outlined">library_music</span>
+        音乐
+      </div>
+      <button class="account-btn">
+        <div class="account-avatar">网</div>
+        网易云已连接
+      </button>
+    </header>
+
     <div class="sync-card">
       <div class="sync-header">
         <span class="material-symbols-outlined">sync</span>
@@ -362,118 +486,384 @@
       </button>
     </div>
 
-    <!-- 最近同步的歌单 (横向滚动) -->
     <div class="section-title">
       <span>我同步的歌单</span>
       <span>查看全部</span>
     </div>
     <div class="playlists-scroll">
-      <!-- 歌单 1 -->
       <div class="playlist-card">
-        <div class="playlist-cover">
-          <span class="material-symbols-outlined">album</span>
-          <div class="play-count">
-            <span class="material-symbols-outlined">play_arrow</span> 12.5万
-          </div>
-        </div>
+        <div class="playlist-cover"><span class="material-symbols-outlined">album</span></div>
         <div class="playlist-name">我喜欢的音乐</div>
       </div>
-      <!-- 歌单 2 -->
       <div class="playlist-card">
-        <div class="playlist-cover">
-          <span class="material-symbols-outlined">nightlife</span>
-          <div class="play-count">
-            <span class="material-symbols-outlined">play_arrow</span> 8.4万
-          </div>
-        </div>
+        <div class="playlist-cover"><span class="material-symbols-outlined">nightlife</span></div>
         <div class="playlist-name">深夜网抑云专属</div>
       </div>
-      <!-- 歌单 3 -->
       <div class="playlist-card">
-        <div class="playlist-cover">
-          <span class="material-symbols-outlined">piano</span>
-          <div class="play-count">
-            <span class="material-symbols-outlined">play_arrow</span> 3.2万
-          </div>
-        </div>
+        <div class="playlist-cover"><span class="material-symbols-outlined">piano</span></div>
         <div class="playlist-name">学习工作白噪音</div>
-      </div>
-      <!-- 歌单 4 -->
-      <div class="playlist-card">
-        <div class="playlist-cover">
-          <span class="material-symbols-outlined">directions_car</span>
-          <div class="play-count">
-            <span class="material-symbols-outlined">play_arrow</span> 25.1万
-          </div>
-        </div>
-        <div class="playlist-name">开车必听华语经典</div>
       </div>
     </div>
 
-    <!-- 歌曲列表 -->
     <div class="section-title">
       <span>当前播放列表 (示例)</span>
     </div>
     <div class="song-list">
-      <!-- 歌曲 1 -->
-      <div class="song-item">
+      <!-- 点击列表项跳转到播放页 -->
+      <div class="song-item" onclick="switchView('view-player')">
         <div class="song-index">01</div>
         <div class="song-info">
           <div class="song-title">晴天 <span class="song-tag">SQ</span></div>
           <div class="song-artist">周杰伦</div>
         </div>
-        <span class="material-symbols-outlined song-action">more_vert</span>
+        <span class="material-symbols-outlined" style="color:var(--m3e-on-surface-variant);">more_vert</span>
       </div>
-      <!-- 歌曲 2 -->
-      <div class="song-item">
+      <div class="song-item" onclick="switchView('view-player')">
         <div class="song-index">02</div>
         <div class="song-info">
           <div class="song-title">如果当时 <span class="song-tag">Hi-Res</span></div>
           <div class="song-artist">许嵩</div>
         </div>
-        <span class="material-symbols-outlined song-action">more_vert</span>
+        <span class="material-symbols-outlined" style="color:var(--m3e-on-surface-variant);">more_vert</span>
       </div>
-      <!-- 歌曲 3 -->
-      <div class="song-item">
+      <div class="song-item" onclick="switchView('view-player')">
         <div class="song-index">03</div>
         <div class="song-info">
           <div class="song-title">句号</div>
           <div class="song-artist">G.E.M.邓紫棋</div>
         </div>
-        <span class="material-symbols-outlined song-action">more_vert</span>
-      </div>
-      <!-- 歌曲 4 -->
-      <div class="song-item">
-        <div class="song-index">04</div>
-        <div class="song-info">
-          <div class="song-title">爱情转移</div>
-          <div class="song-artist">陈奕迅</div>
-        </div>
-        <span class="material-symbols-outlined song-action">more_vert</span>
+        <span class="material-symbols-outlined" style="color:var(--m3e-on-surface-variant);">more_vert</span>
       </div>
     </div>
-  </main>
 
-  <!-- 底部迷你播放条 -->
-  <div class="mini-player">
-    <div class="mini-cover">
-      <span class="material-symbols-outlined">music_note</span>
+    <!-- 主页底部固定迷你播放条 -->
+    <div class="mini-player" onclick="switchView('view-player')">
+      <div class="mini-cover"><span class="material-symbols-outlined">music_note</span></div>
+      <div class="mini-info">
+        <div class="mini-title">晴天</div>
+        <div class="mini-artist">周杰伦</div>
+      </div>
+      <div class="mini-controls">
+        <button class="mini-btn"><span class="material-symbols-outlined">skip_previous</span></button>
+        <button class="mini-btn play"><span class="material-symbols-outlined">play_arrow</span></button>
+        <button class="mini-btn"><span class="material-symbols-outlined">skip_next</span></button>
+      </div>
     </div>
-    <div class="mini-info">
-      <div class="mini-title">晴天</div>
-      <div class="mini-artist">周杰伦</div>
+  </div>
+
+
+  <!-- =========================================
+       2. 正在播放 (Player View)
+       ========================================= -->
+  <div class="view" id="view-player">
+    <header class="player-top-bar">
+      <button class="icon-btn" onclick="switchView('view-home')" aria-label="收起">
+        <span class="material-symbols-outlined">keyboard_arrow_down</span>
+      </button>
+      <div class="top-title">正在播放</div>
+      <div class="right-actions">
+        <button class="icon-btn" aria-label="音效"><span class="material-symbols-outlined">surround_sound</span></button>
+        <!-- 打开队列 -->
+        <button class="icon-btn" id="openQueueBtn" aria-label="播放列表">
+          <span class="material-symbols-outlined">queue_music</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 点击封面进入歌词 -->
+    <div class="album-art-container" onclick="switchView('view-lyrics')">
+      <span class="material-symbols-outlined">album</span>
     </div>
-    <div class="mini-controls">
-      <button class="mini-btn">
-        <span class="material-symbols-outlined">skip_previous</span>
+
+    <div class="song-header">
+      <div class="song-meta">
+        <h1 class="song-title-main">晴天</h1>
+        <p class="song-artist-main">周杰伦</p>
+      </div>
+      <!-- 点击歌词按钮进入歌词 -->
+      <button class="lyric-btn" onclick="switchView('view-lyrics')" aria-label="歌词">
+        <span class="material-symbols-outlined">lyrics</span>
       </button>
-      <button class="mini-btn play">
-        <span class="material-symbols-outlined">play_arrow</span>
+    </div>
+
+    <div class="progress-container">
+      <div class="progress-bar-wrap" id="progressBar">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill">
+            <div class="progress-thumb"></div>
+          </div>
+        </div>
+      </div>
+      <div class="time-info">
+        <span id="currentTime">01:21</span>
+        <span class="quality-tag">48.0 kHz • 320 kbps • MP3</span>
+        <span id="totalTime">03:49</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="control-btn btn-prev" aria-label="上一首"><span class="material-symbols-outlined">skip_previous</span></button>
+      <button class="control-btn btn-play" id="playPauseBtn" aria-label="播放/暂停">
+        <span class="material-symbols-outlined" id="playIcon">pause</span>
       </button>
-      <button class="mini-btn">
-        <span class="material-symbols-outlined">skip_next</span>
+      <button class="control-btn btn-next" aria-label="下一首"><span class="material-symbols-outlined">skip_next</span></button>
+    </div>
+
+    <div class="bottom-pill">
+      <button class="pill-btn shuffle-btn" id="shuffleBtn" aria-label="随机播放">
+        <span class="material-symbols-outlined">shuffle</span>
+      </button>
+      <button class="pill-btn repeat-btn active" id="repeatBtn" aria-label="循环模式">
+        <span class="material-symbols-outlined" id="repeatIcon">repeat</span>
+      </button>
+      <button class="pill-btn like-btn active" id="likeBtn" aria-label="喜欢">
+        <span class="material-symbols-outlined">favorite</span>
       </button>
     </div>
   </div>
+
+  <!-- =========================================
+       3. 播放队列 (Queue Drawer)
+       ========================================= -->
+  <div class="queue-drawer" id="queueDrawer">
+    <header class="queue-header">
+      <div class="title-group">
+        <h1 class="main-title">接下来播放</h1>
+        <span class="subtitle">3 首曲目在列。</span>
+      </div>
+      <div style="display: flex; gap: 12px; align-items: center;">
+        <button class="all-songs-btn">
+          <span class="material-symbols-outlined">queue_music</span>
+          All Songs
+        </button>
+        <button class="icon-btn" id="closeQueueBtn" aria-label="收起列表">
+          <span class="material-symbols-outlined">keyboard_arrow_down</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="playlist-scroll">
+      <!-- 当前播放 -->
+      <div class="song-card playing">
+        <div class="drag-handle"></div>
+        <div class="cover-art"><span class="material-symbols-outlined">graphic_eq</span></div>
+        <div class="song-info-text">
+          <div class="song-title-text">晴天</div>
+          <div class="song-artist-text">周杰伦</div>
+        </div>
+        <button class="more-btn"><span class="material-symbols-outlined">more_vert</span></button>
+      </div>
+      <div class="song-card">
+        <div class="drag-handle"></div>
+        <div class="cover-art"><span class="material-symbols-outlined">music_note</span></div>
+        <div class="song-info-text">
+          <div class="song-title-text">如果当时</div>
+          <div class="song-artist-text">许嵩</div>
+        </div>
+        <button class="more-btn"><span class="material-symbols-outlined">more_vert</span></button>
+      </div>
+      <div class="song-card">
+        <div class="drag-handle"></div>
+        <div class="cover-art"><span class="material-symbols-outlined">music_note</span></div>
+        <div class="song-info-text">
+          <div class="song-title-text">句号</div>
+          <div class="song-artist-text">G.E.M.邓紫棋</div>
+        </div>
+        <button class="more-btn"><span class="material-symbols-outlined">more_vert</span></button>
+      </div>
+    </main>
+  </div>
+
+
+  <!-- =========================================
+       4. 歌词页 (Lyrics View)
+       ========================================= -->
+  <div class="view" id="view-lyrics">
+    <header class="lyrics-top-bar">
+      <button class="icon-btn" onclick="switchView('view-player')" aria-label="返回播放页">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 2px;">
+        <div style="font: var(--m3e-font-title-md); font-weight: 600;">晴天</div>
+        <div style="font: var(--m3e-font-label-md); color: var(--m3e-on-surface-variant);">周杰伦</div>
+      </div>
+      <button class="icon-btn" aria-label="更多">
+        <span class="material-symbols-outlined">more_vert</span>
+      </button>
+    </header>
+
+    <main class="lyrics-container" id="lyricsContainer">
+      <div class="lyric-line">故事的小黄花</div>
+      <div class="lyric-line">从出生那年就飘着</div>
+      <div class="lyric-line">童年的荡秋千</div>
+      <div class="lyric-line">随记忆一直晃到现在</div>
+      <div class="lyric-line">Re So So Si Do Si La</div>
+      <div class="lyric-line">So La Si Si Si Si La Si La So</div>
+      <div class="lyric-line active" id="currentLine">吹着前奏望着天空</div>
+      <div class="lyric-line">我想起花瓣试着掉落</div>
+      <div class="lyric-line">为你翘课的那一天</div>
+      <div class="lyric-line">花落的那一天</div>
+      <div class="lyric-line">教室的那一间</div>
+      <div class="lyric-line">我怎么看不见</div>
+      <div class="lyric-line">消失的下雨天</div>
+      <div class="lyric-line">我好想再淋一遍</div>
+    </main>
+
+    <!-- 歌词页底部迷你播放条 (点击可以返回播放页) -->
+    <div class="mini-player" onclick="switchView('view-player')">
+      <div class="mini-cover"><span class="material-symbols-outlined">music_note</span></div>
+      <div class="mini-info">
+        <div class="mini-title">晴天</div>
+        <div class="mini-artist">周杰伦</div>
+      </div>
+      <div class="mini-controls">
+        <button class="mini-btn"><span class="material-symbols-outlined">skip_previous</span></button>
+        <button class="mini-btn play"><span class="material-symbols-outlined">pause</span></button>
+        <button class="mini-btn"><span class="material-symbols-outlined">skip_next</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- 视图切换逻辑 ---
+    function switchView(viewId) {
+      document.querySelectorAll('.view').forEach(v => {
+        v.classList.remove('active');
+        if (v.id === viewId) {
+          v.classList.add('active');
+        }
+      });
+
+      // 如果进入歌词页，自动居中当前高亮歌词
+      if (viewId === 'view-lyrics') {
+        setTimeout(() => {
+          const activeLine = document.getElementById('currentLine');
+          if (activeLine) {
+            activeLine.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }, 100);
+      }
+    }
+
+    // --- 播放队列抽屉逻辑 ---
+    const queueDrawer = document.getElementById('queueDrawer');
+    const openQueueBtn = document.getElementById('openQueueBtn');
+    const closeQueueBtn = document.getElementById('closeQueueBtn');
+
+    openQueueBtn.addEventListener('click', () => {
+      queueDrawer.classList.add('open');
+    });
+    closeQueueBtn.addEventListener('click', () => {
+      queueDrawer.classList.remove('open');
+    });
+
+    // --- 进度条拖拽逻辑 ---
+    const progressBar = document.getElementById('progressBar');
+    const progressFill = document.getElementById('progressFill');
+    const currentTimeEl = document.getElementById('currentTime');
+    const totalTimeEl = document.getElementById('totalTime');
+    
+    const TOTAL_SECONDS = 3 * 60 + 49;
+    let isDragging = false;
+
+    function formatTime(seconds) {
+      const m = Math.floor(seconds / 60);
+      const s = Math.floor(seconds % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    totalTimeEl.textContent = formatTime(TOTAL_SECONDS);
+
+    function updateProgressByPercentage(percentage) {
+      const pct = Math.max(0, Math.min(100, percentage));
+      progressFill.style.width = `${pct}%`;
+      const currentSeconds = (pct / 100) * TOTAL_SECONDS;
+      currentTimeEl.textContent = formatTime(currentSeconds);
+    }
+
+    function calculatePercentage(clientX) {
+      const rect = progressBar.getBoundingClientRect();
+      return ((clientX - rect.left) / rect.width) * 100;
+    }
+
+    function startDrag(e) {
+      isDragging = true;
+      progressBar.classList.add('active');
+      progressFill.style.transition = 'none';
+      handleMove(e);
+    }
+
+    function handleMove(e) {
+      if (!isDragging) return;
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      updateProgressByPercentage(calculatePercentage(clientX));
+    }
+
+    function endDrag() {
+      if (!isDragging) return;
+      isDragging = false;
+      progressBar.classList.remove('active');
+      progressFill.style.transition = 'width 0.1s linear';
+    }
+
+    progressBar.addEventListener('mousedown', startDrag);
+    document.addEventListener('mousemove', handleMove);
+    document.addEventListener('mouseup', endDrag);
+    progressBar.addEventListener('touchstart', startDrag, { passive: false });
+    document.addEventListener('touchmove', handleMove, { passive: false });
+    document.addEventListener('touchend', endDrag);
+    progressBar.addEventListener('click', (e) => {
+      if (isDragging) return;
+      updateProgressByPercentage(calculatePercentage(e.clientX));
+    });
+
+    // --- 按钮交互逻辑 ---
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const playIcon = document.getElementById('playIcon');
+    let isPlaying = true;
+
+    playPauseBtn.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      playIcon.textContent = isPlaying ? 'pause' : 'play_arrow';
+    });
+
+    const shuffleBtn = document.getElementById('shuffleBtn');
+    shuffleBtn.addEventListener('click', () => {
+      shuffleBtn.classList.toggle('active');
+    });
+
+    const repeatBtn = document.getElementById('repeatBtn');
+    const repeatIcon = document.getElementById('repeatIcon');
+    let repeatMode = 1;
+
+    repeatBtn.addEventListener('click', () => {
+      repeatMode = (repeatMode + 1) % 3;
+      if (repeatMode === 0) {
+        repeatBtn.classList.add('active');
+        repeatIcon.textContent = 'repeat_one';
+      } else if (repeatMode === 1) {
+        repeatBtn.classList.add('active');
+        repeatIcon.textContent = 'repeat';
+      } else {
+        repeatBtn.classList.remove('active');
+        repeatIcon.textContent = 'repeat';
+      }
+    });
+
+    const likeBtn = document.getElementById('likeBtn');
+    likeBtn.addEventListener('click', () => {
+      likeBtn.classList.toggle('active');
+    });
+
+    // --- 歌词点击居中逻辑 ---
+    const lyricLines = document.querySelectorAll('.lyric-line');
+    lyricLines.forEach(line => {
+      line.addEventListener('click', function() {
+        lyricLines.forEach(l => l.classList.remove('active'));
+        this.classList.add('active');
+        this.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
+  </script>
 </body>
 </html>
