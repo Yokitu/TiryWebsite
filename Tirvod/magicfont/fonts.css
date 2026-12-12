@@ -1,0 +1,25 @@
+/* TirafoVijenTej — 三套字体，家族名不同，可同时安装 */
+@font-face {
+  font-family: 'TirafoVijenTej';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/TirafoVijenTej-Mapping.woff2') format('woff2'),
+       url('fonts/TirafoVijenTej-Mapping.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'TirafoVijenTej PUA';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/TirafoVijenTej-PUA.woff2') format('woff2'),
+       url('fonts/TirafoVijenTej-PUA.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'TirafoVijenTej MappingPUA';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/TirafoVijenTej-MappingPUA.woff2') format('woff2'),
+       url('fonts/TirafoVijenTej-MappingPUA.ttf') format('truetype');
+}
