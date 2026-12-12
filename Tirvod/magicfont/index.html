@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TirafoVijenTej · 字库</title>
+<style>
+@font-face{font-family:'TirafoVijenTej';font-weight:400;font-display:swap;
+ src:url('fonts/TirafoVijenTej-Mapping.woff2') format('woff2'),url('https://aka.doubaocdn.com/s/jfqLx6XpS5') format('woff2')}
+@font-face{font-family:'TirafoVijenTej PUA';font-weight:400;font-display:swap;
+ src:url('fonts/TirafoVijenTej-PUA.woff2') format('woff2'),url('https://aka.doubaocdn.com/s/vR8UB23hDD') format('woff2')}
+@font-face{font-family:'TirafoVijenTej MappingPUA';font-weight:400;font-display:swap;
+ src:url('fonts/TirafoVijenTej-MappingPUA.woff2') format('woff2'),url('https://aka.doubaocdn.com/s/hLlQVQPXAU') format('woff2')}
+:root{--ink:#14161a;--muted:#6b7280;--line:#e6e8ec;--bg:#f6f7f9;--card:#fff;--accent:#0f766e;--fam:'TirafoVijenTej MappingPUA'}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans SC",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:40px 24px 80px}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:.2px}
+header p{margin:0;color:var(--muted);font-size:14px}
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin:22px 0 30px;padding:16px 20px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.stat b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+h2{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:36px 0 14px;font-weight:600}
+.play{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.stage{font-family:var(--fam);font-size:64px;line-height:1.15;min-height:120px;padding:8px 2px 4px;word-break:break-word;outline:none;border-bottom:1px dashed var(--line)}
+.controls{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:16px;font-size:13px;color:var(--muted)}
+.controls input[type=range]{width:170px;accent-color:var(--accent)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:7px 13px;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.cell{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 8px 8px;text-align:center;transition:border-color .15s,transform .15s}
+.cell:hover{border-color:#cfd4dc;transform:translateY(-1px)}
+.ink{font-family:var(--fam);font-size:44px;line-height:1;height:56px;display:flex;align-items:center;justify-content:center}
+figcaption{margin-top:6px;font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:1px;line-height:1.35}
+figcaption b{color:#b0261f;font-weight:600;font-size:10px}
+.lbl{color:var(--ink);font-size:13px}
+.sub{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px}
+.nm{font-size:10px;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+code.block{display:block;white-space:pre-wrap;background:#101216;color:#e7e9ee;border-radius:12px;padding:16px 18px;font:12.5px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;overflow:auto}
+footer{margin-top:44px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>TirafoVijenTej</h1>
+  <p>TurboWarp 手绘字库 · 描边已转轮廓 · 全部字形统一到同一光学尺寸 · 单色，颜色跟随文字 color</p>
+</header>
+
+<div class="stats">
+  <div class="stat"><b>95</b><span>glyphs</span></div>
+  <div class="stat"><b>92</b><span>mapped</span></div>
+  <div class="stat"><b>1000</b><span>units per em</span></div>
+  <div class="stat"><b>700</b><span>ink height</span></div>
+  <div class="stat"><b>U+E000</b><span>pua start</span></div>
+</div>
+
+<h2>试用</h2>
+<div class="play">
+  <div class="stage" contenteditable="true" spellcheck="false">Tirafovijentej 0123456789 .,;:!?@# 一二三四 终</div>
+  <div class="controls">
+    <span class="seg" id="fam">
+      <button data-f="TirafoVijenTej MappingPUA" aria-pressed="true">映射+私用</button>
+      <button data-f="TirafoVijenTej PUA" aria-pressed="false">私用区</button>
+      <button data-f="TirafoVijenTej" aria-pressed="false">字符映射</button>
+    </span>
+    <label>字号 <input type="range" id="sz" min="24" max="140" value="64"></label>
+    <span id="hint">当前：映射 + 私用区</span>
+  </div>
+</div>
+
+<h2>全部字形</h2>
+<div class="grid" id="grid"></div>
+
+<h2>CSS</h2>
+<code class="block">@import url('fonts.css');
+
+.text {
+  font-family: 'TirafoVijenTej', sans-serif;   /* 字符映射版 */
+  font-family: 'TirafoVijenTej PUA', sans-serif;        /* 私用区版 */
+  font-family: 'TirafoVijenTej MappingPUA', sans-serif; /* 两者都有 */
+}</code>
+
+<footer>
+  <div>字符映射版把造型名里的字符指向同一个字形；私用区版从 U+E000 起按造型序号排列。「造型2」是半透明方框，未收录进字库，所以私用区在 U+E058 留了一个空位。</div>
+  <div>字体文件放在同目录 <code>fonts/</code> 下；若尚未上传，页面会自动回退到 CDN 副本。</div>
+</footer>
+</div>
+<script>
+const G=[["E000","Aa","Aa"],["E001","Bb","Bb"],["E002","Cc","Cc"],["E003","Dd","Dd"],["E004","Ee","Ee"],["E005","Ff","Ff"],["E006","Gg","Gg"],["E007","Hh","Hh"],["E008","Ii","Ii"],["E009","Jj","Jj"],["E00A","Kk","Kk"],["E00B","Ll","Ll"],["E00C","Mm","Mm"],["E00D","Nn","Nn"],["E00E","Oo","Oo"],["E00F","Pp","Pp"],["E010","Qq","Qq"],["E011","Rr","Rr"],["E012","Ss","Ss"],["E013","Tt","Tt"],["E014","Uu","Uu"],["E015","Vv","Vv"],["E016","Ww","Ww"],["E017","Xx","Xx"],["E018","Yy","Yy"],["E019","Zz","Zz"],["E01A","Ää","Ää"],["E01B","，,","，,"],["E01C","。","。"],["E01D",".","."],["E01E","？?","？?"],["E01F","！","！"],["E020","小猫彩蛋1",""],["E021","小猫彩蛋2",""],["E022","空格 或 空",""],["E023","“","“"],["E024","”","”"],["E025","（","（"],["E026","）","）"],["E027","(","("],["E028",")",")"],["E029","_","_"],["E02A","%","%"],["E02B","；;","；;"],["E02C","～~","～~"],["E02D","+","+"],["E02E","-","-"],["E02F","×","×"],["E030","÷","÷"],["E031","=","="],["E032","：:—","：:—"],["E033",">",">"],["E034","<","<"],["E035","1","1"],["E036","2","2"],["E037","3","3"],["E038","4","4"],["E039","5","5"],["E03A","6","6"],["E03B","7","7"],["E03C","8","8"],["E03D","9","9"],["E03E","0","0"],["E03F","'","'"],["E040","*","*"],["E041","&","&"],["E042","/","/"],["E043","\\","\\"],["E044","!","!"],["E045","终（换行）","终"],["E046","橒","橒"],["E047","健","健"],["E048","吉","吉"],["E049","英","英"],["E04A","中","中"],["E04B","森","森"],["E04C","童","童"],["E04D","一","一"],["E04E","二","二"],["E04F","三","三"],["E050","四","四"],["E051","轻","轻"],["E052","糊","糊"],["E053","华","华"],["E054","世","世"],["E055","进","进"],["E056","退","退"],["E057","书","书"],["E059","家","家"],["E05A","校","校"],["E05B","人","人"],["E05C","@","@"],["E05D","裴","裴"],["E05E","…","…"],["E05F","#","#"]];
+const grid=document.getElementById('grid');
+grid.innerHTML=G.map(([pua,name,ch],i)=>`<figure class="cell"><div class="ink">&#x${pua};</div><figcaption><b>${i}</b><span class="lbl">${ch||'—'}</span><span class="sub">U+${pua}</span><span class="nm">${name}</span></figcaption></figure>`).join('');
+const root=document.documentElement, stage=document.querySelector('.stage'), sz=document.getElementById('sz'), hint=document.getElementById('hint');
+document.querySelectorAll('#fam button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#fam button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  root.style.setProperty('--fam',`'${b.dataset.f}'`);
+  hint.textContent='当前：'+b.textContent;
+});
+sz.oninput=()=>stage.style.fontSize=sz.value+'px';
+</script>
+</body>
+</html>
