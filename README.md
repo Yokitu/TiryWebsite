@@ -119,7 +119,7 @@ TiryHi 是一款面向 Tiry 团队（及所有人）的实用工具箱：
 - **Android App**: v1.4 Beta 3
 - **TurboWarp 扩展**: v1.3
 
-Tiry 团队 · 本网站更新于 2026.11.29
+Tiry 团队 · 本网站更新于 2026.12.18
 
 
 
