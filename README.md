@@ -116,7 +116,7 @@ TiryHi 是一款面向 Tiry 团队（及所有人）的实用工具箱：
 ## 🏷️ 版本
 
 - **Web 官网**: v1.3
-- **Android App**: v1.4 Beta 3
+- **Android App**: TiryHi 已退役，请在 天边橒 的主页查看
 - **TurboWarp 扩展**: v1.3
 
 Tiry 团队 · 本网站更新于 2026.12.18
