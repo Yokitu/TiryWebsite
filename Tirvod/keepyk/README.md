@@ -9,7 +9,7 @@
 ## 🔗 相关链接
 
 - **原始仓库**：[Yokitu/KeepAYokitu](https://github.com/Yokitu/KeepAYokitu)
-- **返回主索引**：[Tirvod 主索引](../Tirvod/index.html)
+- **返回主索引**：[Tirvod 主索引](https://tiry.itlaozai.top//Tirvod/index.html)
 
 ---
 
