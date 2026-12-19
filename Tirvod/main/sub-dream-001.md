@@ -14,4 +14,95 @@
 
 （Yk）“好吧~”
 
-** 冉星久久 **
+# HEAVENLY JUMPSTYLE (Tiktok Version) - TWXNY / Sxilwix / INNXCENCE  
+
+> 你就唱吧……
+
+## 歌词（中英对照）  
+
+*留在我身边，求你别走*  
+
+**Stay with me, please don't leave**  
+
+*说你需要我，需要我*  
+**Say you need me, need me**  
+*因为我快无法呼吸，无法呼吸*  
+**'Cause I can't breathe, can't breathe**  
+*留在我身边，别放手*  
+**Stay with me, don't let go**  
+*如果你离开我，离开我*  
+**If you leave me, leave me**  
+*我将独自一人，独自一人*  
+**I'll be alone, alone**  
+
+*留着一盏灯，盼你打电话来*  
+**Left with the light on, hoping you'd call**  
+*对着墙上的影子说话*  
+**Talking to shadows on my wall**  
+*告诉所有朋友我过得很好*  
+**Told all my friends I'm doing fine**  
+*其实我一直都心碎不堪*  
+**Truth is I'm broken all the time**  
+
+*咖啡变凉了，你的名字还在我舌尖*  
+**Coffee goes cold, your name on my tongue**  
+*每首旧情歌都像在唱我们*  
+**Every old love song sounds like us**  
+*看了看手机，没有你的消息*  
+**Checked my phone, nothing from you**  
+*永远怎么这么快就消逝了？*  
+**How did forever fade so soon?**  
+
+*如果你不爱我，就说出来吧，说出来*  
+**If you don't love me—say it, say it**  
+*留在我身边，求你别走*  
+**Stay with me, please don't leave**  
+*说你需要我，需要我*  
+**Say you need me, need me**  
+*因为我快无法呼吸，无法呼吸*  
+**'Cause I can't breathe, can't breathe**  
+*留在我身边，别放手*  
+**Stay with me, don't let go**  
+*如果你离开我，离开我*  
+**If you leave me, leave me**  
+*我将独自一人，独自一人*  
+**I'll be alone, alone**  
+
+*在门边徘徊，数着地板的裂缝*  
+**Hangs by the door, count the cracks across the floor**  
+*每一句“我们谈谈”都化作了空气*  
+**Every "we'll talk" turned into air**  
+*你曾在我身边，如今却不在了*  
+**You were beside me—now you're not there**  
+*我们所有的计划都像纸板梦*  
+**All of our plans in cardboard dreams**  
+*装进没人看见的盒子里*  
+**Packed in a box that no one sees**  
+*把我们的夜晚一帧帧回放*  
+**I play our nights back frame by frame**  
+*寻找你是什么时候悄悄溜走的*  
+**Searching for when you slipped away**  
+
+*留在我身边，求你别走*  
+**Stay with me, please don't leave**  
+*说你需要我，需要我*  
+**Say you need me, need me**  
+*因为我快无法呼吸，无法呼吸*  
+**'Cause I can't breathe, can't breathe**  
+*留在我身边，别放手*  
+**Stay with me, don't let go**  
+*如果你离开我，离开我*  
+**If you leave me, leave me**  
+*我将独自一人，独自一人*  
+**I'll be alone, alone**  
+
+*独自一人，独自一人*  
+**Alone, alone**  
+*独自一人，独自一人*  
+**Alone, alone**  
+*独自一人，独自一人*  
+**Alone, alone**  
+*独自一人，独自一人*  
+**Alone, alone**  
+
+> ** 冉权久久 **
