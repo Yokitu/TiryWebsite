@@ -18,120 +18,150 @@
 
 ---
 
-## HEAVENLY JUMPSTYLE (Tiktok Version) - TWXNY / Sxilwix / INNXCENCE 歌词（中英对照）
+## HEAVENLY JUMPSTYLE (Tiktok Version) - TWXNY / Sxilwix / INNXCENCE 歌词（中英对照）  
 
-> 你就唱吧……
+> 你就唱吧……  
 
-**Stay with me, please don't leave**  
-*留在我身边，求你别走*
+**Ah～ ah～ ah～ ah～**  
+
+**Stay with me (stay with me)**  
+*留在我身边，求你别走*  
+
+**Please don't leave（please don't leave）**  
+*求你别走*  
 
 **Say you need me, need me**  
-*说你需要我，需要我*
+*说你需要我，需要我*  
 
 **'Cause I can't breathe, can't breathe**  
-*因为我快无法呼吸，无法呼吸*
+*因为我快无法呼吸，无法呼吸*  
 
-**Stay with me, don't let go**  
-*留在我身边，别放手*
+**Stay with me (stay with me)**  
+*留在我身边，别放手*  
+
+**Don't let go（don't let go）**  
+*别放手*  
 
 **If you leave me, leave me**  
-*如果你离开我，离开我*
+*如果你离开我，离开我*  
 
 **I'll be alone, alone**  
-*我将独自一人，独自一人*
+*我将独自一人，独自一人*  
 
-**Left with the light on, hoping you'd call**  
-*留着一盏灯，盼你打电话来*
+**Left with the light on, hoping you'd call（ah, ah）**  
+*留着一盏灯，盼你打电话来*  
 
-**Talking to shadows on my wall**  
-*对着墙上的影子说话*
+**Talking to shadows on my wall（ah, ah）**  
+*对着墙上的影子说话*  
 
-**Told all my friends I'm doing fine**  
-*告诉所有朋友我过得很好*
+**Told all my friends I'm doing fine（ah, ah）**  
+*告诉所有朋友我过得很好*  
 
-**Truth is I'm broken all the time**  
-*其实我一直都心碎不堪*
+**Truth is I'm broken all the time（ah）**  
+*其实我一直都心碎不堪*  
 
-**Coffee goes cold, your name on my tongue**  
-*咖啡变凉了，你的名字还在我舌尖*
+**Coffee goes cold, your name on my tongue（ah, ah）**  
+*咖啡变凉了，你的名字还在我舌尖*  
 
-**Every old love song sounds like us**  
-*每首旧情歌都像在唱我们*
+**Every old love song sounds like us（ah, ah）**  
+*每首旧情歌都像在唱我们*  
 
-**Checked my phone, nothing from you**  
-*看了看手机，没有你的消息*
+**Checked my phone, nothing from you（ah, ah）**  
+*看了看手机，没有你的消息*  
 
-**How did forever fade so soon?**  
-*永远怎么这么快就消逝了？*
+**How did forever fade so soon?（ah）**  
+*永远怎么这么快就消逝了？*  
 
 **If you don't love me—say it, say it**  
-*如果你不爱我，就说出来吧，说出来*
+*如果你不爱我，就说出来吧，说出来*  
 
-**Stay with me, please don't leave**  
-*留在我身边，求你别走*
+**Stay with me（stay with me, me, me, me, me）**  
+*留在我身边*  
 
-**Say you need me, need me**  
-*说你需要我，需要我*
+**Stay with me（stay with me）**  
+*留在我身边，求你别走*  
 
-**'Cause I can't breathe, can't breathe**  
-*因为我快无法呼吸，无法呼吸*
-
-**Stay with me, don't let go**  
-*留在我身边，别放手*
-
-**If you leave me, leave me**  
-*如果你离开我，离开我*
-
-**I'll be alone, alone**  
-*我将独自一人，独自一人*
-
-**Hangs by the door, count the cracks across the floor**  
-*在门边徘徊，数着地板的裂缝*
-
-**Every "we'll talk" turned into air**  
-*每一句“我们谈谈”都化作了空气*
-
-**You were beside me—now you're not there**  
-*你曾在我身边，如今却不在了*
-
-**All of our plans in cardboard dreams**  
-*我们所有的计划都像纸板梦*
-
-**Packed in a box that no one sees**  
-*装进没人看见的盒子里*
-
-**I play our nights back frame by frame**  
-*把我们的夜晚一帧帧回放*
-
-**Searching for when you slipped away**  
-*寻找你是什么时候悄悄溜走的*
-
-**Stay with me, please don't leave**  
-*留在我身边，求你别走*
+**Please don't leave（please don't leave）**  
+*求你别走*  
 
 **Say you need me, need me**  
-*说你需要我，需要我*
+*说你需要我，需要我*  
 
 **'Cause I can't breathe, can't breathe**  
-*因为我快无法呼吸，无法呼吸*
+*因为我快无法呼吸，无法呼吸*  
 
-**Stay with me, don't let go**  
-*留在我身边，别放手*
+**Stay with me（stay with me）**  
+*留在我身边，别放手*  
 
-**If you leave me, leave me**  
-*如果你离开我，离开我*
+**Don't let go（don't let go）**  
+*别放手*  
+
+**If you leave me, leave me, leave**  
+*如果你离开我，离开我*  
 
 **I'll be alone, alone**  
-*我将独自一人，独自一人*
+*我将独自一人，独自一人*  
+
+**Hangs by the door（ah）**  
+*在门边徘徊*  
+
+**Count the cracks across the floor（ah）**  
+*数着地板的裂缝*  
+
+**Every "we'll talk" turned into air（ah）**  
+*每一句“我们谈谈”都化作了空气*  
+
+**You were beside me—now you're not there（ah）**  
+*你曾在我身边，如今却不在了*  
+
+**All of our plans in cardboard dreams（ah）**  
+*我们所有的计划都像纸板梦*  
+
+**Packed in a box that no one sees（ah）**  
+*装进没人看见的盒子里*  
+
+**I play our nights back frame by frame（ah）**  
+*把我们的夜晚一帧帧回放*  
+
+**Searching for when you slipped away（ah）**  
+*寻找你是什么时候悄悄溜走的*  
+
+**Stay with me（stay with me）**  
+*留在我身边，求你别走*  
+
+**Please don't leave（please don't leave）**  
+*求你别走*  
+
+**Say you need me, need me**  
+*说你需要我，需要我*  
+
+**'Cause I can't breathe, can't breathe**  
+*因为我快无法呼吸，无法呼吸*  
+
+**Stay with me（stay with me）**  
+*留在我身边，别放手*  
+
+**Don't let go（don't let go）**  
+*别放手*  
+
+**If you leave me, leave me, leave**  
+*如果你离开我，离开我*  
+
+**I'll be alone, alone（be alone, alone）**  
+*我将独自一人，独自一人*  
 
 **Alone, alone**  
-*独自一人，独自一人*
+*独自一人，独自一人*  
 
 **Alone, alone**  
-*独自一人，独自一人*
+*独自一人，独自一人*  
 
 **Alone, alone**  
-*独自一人，独自一人*
+*独自一人，独自一人*  
 
 **Alone, alone**  
-*独自一人，独自一人*
+*独自一人，独自一人*  
+
+## 最后
+
+** 冉权久久！ **
