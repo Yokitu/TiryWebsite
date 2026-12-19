@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>人物设定查询 - Tirvod</title>
-    <!-- 引入上级目录的 M3E 样式 -->
     <link rel="stylesheet" href="../m3e.css">
     <style>
         body {
@@ -16,6 +15,71 @@
             margin: 0 auto;
             padding: 16px;
         }
+
+        /* ===== 加载进度面板 ===== */
+        .loading-panel {
+            background: var(--md-surface);
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 24px;
+            border: 1px solid var(--md-outline-variant);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .loading-panel.hidden { display: none; }
+        .loading-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            color: var(--md-on-surface-variant);
+        }
+        .loading-progress {
+            font-weight: bold;
+            color: var(--md-primary);
+        }
+        .loading-bar {
+            height: 6px;
+            border-radius: 3px;
+            background: var(--md-secondary-container);
+            overflow: hidden;
+        }
+        .loading-bar > div {
+            height: 100%;
+            background: var(--md-primary);
+            border-radius: 3px;
+            transition: width 0.25s ease;
+            width: 0%;
+        }
+        .loading-actions {
+            display: flex;
+            justify-content: flex-end;
+        }
+        .loading-actions button {
+            height: 40px;
+            padding: 0 20px;
+            border-radius: 999px;
+            border: 1px solid var(--md-outline);
+            background: transparent;
+            color: var(--md-primary);
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .loading-actions button:active { transform: scale(0.95); }
+        .loading-toast {
+            font-size: 14px;
+            color: var(--md-primary);
+            background: var(--md-secondary-container);
+            padding: 8px 12px;
+            border-radius: 12px;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .loading-toast.show { opacity: 1; }
 
         /* ===== 搜索与筛选面板 ===== */
         .filter-panel {
@@ -48,8 +112,6 @@
             font-family: inherit;
             margin-left: 8px;
         }
-
-        /* 标签筛选区 */
         .tag-filters {
             display: flex;
             gap: 8px;
@@ -76,8 +138,6 @@
             color: var(--md-on-secondary-container);
             border-color: transparent;
         }
-
-        /* 日期区间筛选 */
         .date-filters {
             display: flex;
             align-items: center;
@@ -125,8 +185,7 @@
         }
         .character-card.good { border-left-color: #4CAF50; }
         .character-card.evil { border-left-color: #F44336; }
-        .character-card.dream { border-left-color: #9C27B0; } /* 梦中人 */
-
+        .character-card.dream { border-left-color: #9C27B0; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
         .char-header {
@@ -136,53 +195,13 @@
             margin-bottom: 8px;
             gap: 8px;
         }
-        .char-name {
-            font-size: 22px;
-            font-weight: 700;
-            color: var(--md-on-surface);
-        }
-        .char-birthday {
-            font-size: 13px;
-            color: var(--md-on-surface-variant);
-            background: var(--md-surface-container);
-            padding: 4px 8px;
-            border-radius: 8px;
-            flex-shrink: 0;
-        }
-        .char-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 16px;
-        }
-        .char-tags span {
-            font-size: 12px;
-            padding: 2px 8px;
-            border-radius: 6px;
-            background: var(--md-surface-container-high);
-            color: var(--md-on-surface-variant);
-        }
-        .char-desc {
-            font-size: 15px;
-            color: var(--md-on-surface-variant);
-            line-height: 1.6;
-            text-align: justify;
-            white-space: pre-wrap;
-        }
-        .char-desc blockquote {
-            border-left: 3px solid var(--md-primary);
-            padding-left: 12px;
-            margin: 12px 0 0 0;
-            color: var(--md-primary);
-            font-style: italic;
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 40px;
-            color: var(--md-on-surface-variant);
-            display: none;
-        }
+        .char-name { font-size: 22px; font-weight: 700; color: var(--md-on-surface); }
+        .char-birthday { font-size: 13px; color: var(--md-on-surface-variant); background: var(--md-surface-container); padding: 4px 8px; border-radius: 8px; flex-shrink: 0; }
+        .char-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+        .char-tags span { font-size: 12px; padding: 2px 8px; border-radius: 6px; background: var(--md-surface-container-high); color: var(--md-on-surface-variant); }
+        .char-desc { font-size: 15px; color: var(--md-on-surface-variant); line-height: 1.6; text-align: justify; white-space: pre-wrap; }
+        .char-desc blockquote { border-left: 3px solid var(--md-primary); padding-left: 12px; margin: 12px 0 0 0; color: var(--md-primary); font-style: italic; }
+        .empty-state { text-align: center; padding: 40px; color: var(--md-on-surface-variant); display: none; }
     </style>
 </head>
 <body>
@@ -196,14 +215,25 @@
 
     <div class="app-container">
         
-        <div class="filter-panel">
+        <!-- 加载进度面板 -->
+        <div class="loading-panel" id="loadingPanel">
+            <div class="loading-header">
+                <span>正在加载人物设定...</span>
+                <span class="loading-progress" id="progressText">0%</span>
+            </div>
+            <div class="loading-bar"><div id="progressFill"></div></div>
+            <div class="loading-actions">
+                <button id="previewBtn" onclick="showPartial()">将已加载的部分显示</button>
+            </div>
+            <div class="loading-toast" id="loadingToast"></div>
+        </div>
+
+        <div class="filter-panel" id="filterPanel" style="display:none">
             <div class="search-box">
                 <span class="material-symbols-rounded" style="color: var(--md-on-surface-variant);">search</span>
                 <input type="text" id="searchInput" placeholder="搜索名字或描述..." oninput="applyFilters()">
             </div>
-            
             <div class="tag-filters" id="tagFilters"></div>
-            
             <div class="date-filters">
                 <span>生日筛选：</span>
                 <input type="date" id="dateStart" onchange="applyFilters()">
@@ -218,107 +248,189 @@
             <span class="material-symbols-rounded" style="font-size: 48px; opacity: 0.5; margin-bottom: 8px;">search_off</span>
             <div>没有找到匹配的人物</div>
         </div>
-
     </div>
 
 <script>
     let allCharacters = [];
     let activeTags = new Set();
-    
-    // 启动时抓取 prop.md
-    window.onload = async () => {
-        try {
-            const response = await fetch('./prop.md');
-            if (!response.ok) throw new Error('找不到 prop.md');
-            const mdText = await response.text();
-            allCharacters = parsePropMd(mdText);
-            renderTagFilters();
-            renderCards();
-        } catch (e) {
-            document.getElementById('charactersList').innerHTML = `<div class="empty-state" style="display:block;color:var(--md-error)">无法加载 prop.md：${e.message}</div>`;
-        }
+    let partialChars = [];       // 已解析（部分）的角色
+    let isPartialShown = false;  // 是否已点击过“显示已加载部分”
+    let isFullyLoaded = false;
+    let loadingText = '';
+
+    // ===== 启动 =====
+    window.onload = () => {
+        fetchWithProgress('./prop.md').catch(err => {
+            document.getElementById('charactersList').innerHTML = 
+                `<div class="empty-state" style="display:block;color:var(--md-error)">无法加载 prop.md：${err.message}</div>`;
+            document.getElementById('loadingPanel').classList.add('hidden');
+        });
     };
 
+    // ===== 流式加载 =====
+    async function fetchWithProgress(url) {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+
+        const totalStr = response.headers.get('Content-Length');
+        const totalBytes = totalStr ? parseInt(totalStr, 10) : null;
+
+        if (!response.body || !response.body.getReader) {
+            // 无流支持，直接读完
+            const text = await response.text();
+            loadingText = text;
+            updateProgress(1, 1);
+            finishLoading();
+            return;
+        }
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder('utf-8');
+        let receivedBytes = 0;
+        let chunks = [];
+
+        while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            chunks.push(value);
+            receivedBytes += value.length;
+            loadingText += decoder.decode(value, { stream: true });
+
+            // 更新进度
+            if (totalBytes) {
+                updateProgress(receivedBytes, totalBytes);
+            } else {
+                // 无总长度，显示已加载字符数
+                document.getElementById('progressText').textContent = receivedBytes + ' 字节';
+            }
+            
+            // 如果已经要求显示部分，则实时更新部分解析结果
+            if (isPartialShown) {
+                partialChars = parsePropMd(loadingText, true);
+                renderPartialCards();
+            }
+        }
+
+        // 完成
+        loadingText += decoder.decode();
+        updateProgress(1, 1);
+        finishLoading();
+    }
+
+    function updateProgress(current, total) {
+        const pct = Math.min(100, Math.round(current / total * 100));
+        document.getElementById('progressText').textContent = pct + '%';
+        document.getElementById('progressFill').style.width = pct + '%';
+    }
+
+    function finishLoading() {
+        isFullyLoaded = true;
+        allCharacters = parsePropMd(loadingText, false);
+        renderTagFilters();
+        renderCards();
+        document.getElementById('filterPanel').style.display = 'block';
+        
+        // 如果之前点击了预览，现在切换到全部
+        if (isPartialShown) {
+            showToast('全部加载完成');
+        } else {
+            document.getElementById('loadingPanel').classList.add('hidden');
+        }
+    }
+
+    // ===== 显示已加载部分 =====
+    function showPartial() {
+        isPartialShown = true;
+        const partial = parsePropMd(loadingText, true);
+        partialChars = partial;
+        renderPartialCards();
+
+        const current = loadingText.length;
+        if (isFullyLoaded) {
+            showToast('全部加载完成');
+        } else {
+            // 简单显示已解析角色数
+            showToast(`已加载 ${current} 字符，正在显示已加载部分`);
+        }
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById('loadingToast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    // 渲染部分卡片（也显示筛选面板）
+    function renderPartialCards() {
+        document.getElementById('filterPanel').style.display = 'block';
+        renderTagFilters(partialChars);
+        renderCards(partialChars);
+    }
+
     // ====== 解析 prop.md ======
-    function parsePropMd(md) {
+    function parsePropMd(md, isPartial) {
         const chars = [];
-        // 按一级标题分割 (每个 # 开头是一段角色)
-        const blocks = md.split(/^# /m).slice(1); // 去掉分割前的说明区
+        // 按 # 一级标题分割
+        let blocks = md.split(/^# /m).slice(1);
+        // 如果是部分加载，最后一个块可能不完整，先丢弃
+        if (isPartial && blocks.length > 0) {
+            blocks = blocks.slice(0, -1);
+        }
 
         blocks.forEach(block => {
             const lines = block.split('\n').map(l => l.trim()).filter(l => l);
             if (lines.length === 0) return;
-
             const name = lines[0].replace(/\*/g, '').trim();
-            
-            let fullText = block;
-            // 提取所有 #标签
-            const tagMatches = fullText.match(/#[^\s#]+/g) || [];
-            const tags = tagMatches.map(t => t.substring(1)); // 去 # 号
+            if (!name || name.includes('说明')) return;
 
-            // 判断阵营用于卡片色条
+            let fullText = block;
+            const tagMatches = fullText.match(/#[^\s#]+/g) || [];
+            const tags = tagMatches.map(t => t.substring(1));
+
             let camp = 'other';
             if (tags.some(t => t.includes('正派'))) camp = 'good';
             if (tags.some(t => t.includes('反派'))) camp = 'evil';
             if (tags.some(t => t.includes('梦中人'))) camp = 'dream';
 
-            // 提取生日：形如 #2012年7月4日
             const dateTag = tags.find(t => /\d{4}年/.test(t));
             let birthday = dateTag || '未知';
 
-            // 去掉标签行和标题行，剩下的当描述
             let descLines = lines.slice(1).filter(line => {
-                // 过滤掉标签行（包含多个*标签*的格式）
                 if (line.startsWith('**标签：**')) return false;
-                // 过滤掉纯标签行（例如 *JJY* *Tirian* ...）
-                const pureTagLine = line.replace(/\*/g, '').replace(/#/g, '').replace(/\s/g, '');
-                if (tagMatches.length && pureTagLine === tagMatches.join('').replace(/#/g, '').replace(/\s/g, '')) return false;
+                if (line.startsWith('**说明') || line.startsWith('说明')) return false;
                 return true;
             });
-            
-            // 清理标签行残留
-            descLines = descLines.filter(l => !l.startsWith('**标签') && !l.startsWith('*JJY'));
-
             let desc = descLines.join('\n').trim();
-            // 提取 > 引用的部分
             desc = desc.replace(/^>\s*/gm, '<br>');
 
-            chars.push({ name, tags, camp, birthday, desc, rawTags: tags });
+            chars.push({ name, tags, camp, birthday, desc });
         });
-
         return chars;
     }
 
-    // ====== 渲染标签筛选器 ======
-    function renderTagFilters() {
+    // ====== 渲染标签筛选 ======
+    function renderTagFilters(chars = allCharacters) {
         const container = document.getElementById('tagFilters');
         const allTags = new Set();
-        allCharacters.forEach(c => c.tags.forEach(t => allTags.add(t)));
-        
+        chars.forEach(c => c.tags.forEach(t => allTags.add(t)));
         container.innerHTML = '';
-        // 挑出常用标签优先展示
         const priority = ['正派', '反派', '梦中人', 'JJY', 'Tirian', 'Yogafulimio', '男', '女'];
         const sorted = [...allTags].sort((a, b) => {
-            const ai = priority.indexOf(a);
-            const bi = priority.indexOf(b);
+            const ai = priority.indexOf(a), bi = priority.indexOf(b);
             if (ai !== -1 && bi !== -1) return ai - bi;
             if (ai !== -1) return -1;
             if (bi !== -1) return 1;
             return a.localeCompare(b);
         });
-
         sorted.forEach(tag => {
             const chip = document.createElement('div');
             chip.className = 'chip';
             chip.textContent = '#' + tag;
+            if (activeTags.has(tag)) chip.classList.add('active');
             chip.onclick = () => {
-                if (activeTags.has(tag)) {
-                    activeTags.delete(tag);
-                    chip.classList.remove('active');
-                } else {
-                    activeTags.add(tag);
-                    chip.classList.add('active');
-                }
+                if (activeTags.has(tag)) { activeTags.delete(tag); chip.classList.remove('active'); }
+                else { activeTags.add(tag); chip.classList.add('active'); }
                 applyFilters();
             };
             container.appendChild(chip);
@@ -326,10 +438,10 @@
     }
 
     // ====== 渲染卡片 ======
-    function renderCards() {
+    function renderCards(chars = allCharacters) {
         const container = document.getElementById('charactersList');
         container.innerHTML = '';
-        allCharacters.forEach(char => {
+        chars.forEach(char => {
             const card = document.createElement('div');
             card.className = `character-card ${char.camp}`;
             card.dataset.tags = char.tags.join(',');
@@ -338,7 +450,6 @@
             card.dataset.desc = char.desc;
 
             const tagsHTML = char.tags.map(t => `<span>${t}</span>`).join('');
-            
             card.innerHTML = `
                 <div class="char-header">
                     <div class="char-name">${char.name}</div>
@@ -349,64 +460,48 @@
             `;
             container.appendChild(card);
         });
+        applyFilters();
     }
 
-    // ====== 核心筛选 ======
+    // ====== 筛选 ======
     function applyFilters() {
         const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
-        const startVal = document.getElementById('dateStart').value; // yyyy-mm-dd
+        const startVal = document.getElementById('dateStart').value;
         const endVal = document.getElementById('dateEnd').value;
         const cards = document.querySelectorAll('.character-card');
-        
         let visibleCount = 0;
 
         cards.forEach(card => {
             let match = true;
-
-            // 1. 标签筛选 (所有已选标签必须同时存在)
             const cardTags = card.dataset.tags.split(',');
             for (const tag of activeTags) {
                 if (!cardTags.includes(tag)) { match = false; break; }
             }
-
-            // 2. 关键词
             if (match && keyword) {
                 const haystack = (card.dataset.name + ' ' + card.dataset.desc + ' ' + card.dataset.tags).toLowerCase();
                 if (!haystack.includes(keyword)) match = false;
             }
-
-            // 3. 日期区间
             if (match && (startVal || endVal)) {
                 const matchDate = card.dataset.birthday.match(/(\d{4})年(\d{1,2})月(\d{1,2})日/);
                 const matchYearOnly = card.dataset.birthday.match(/^(\d{4})年$/);
                 const matchPre = card.dataset.birthday.includes('前');
-                
                 let cardDateStr = null;
                 if (matchDate) {
-                    const y = matchDate[1], m = matchDate[2].padStart(2,'0'), d = matchDate[3].padStart(2,'0');
-                    cardDateStr = `${y}-${m}-${d}`;
+                    cardDateStr = `${matchDate[1]}-${matchDate[2].padStart(2,'0')}-${matchDate[3].padStart(2,'0')}`;
                 } else if (matchYearOnly) {
                     cardDateStr = `${matchYearOnly[1]}-01-01`;
                 } else if (matchPre) {
                     cardDateStr = '1900-01-01';
                 }
-
-                if (!cardDateStr) {
-                    match = false;
-                } else {
+                if (!cardDateStr) match = false;
+                else {
                     if (startVal && cardDateStr < startVal) match = false;
                     if (endVal && cardDateStr > endVal) match = false;
                 }
             }
-
-            if (match) {
-                card.style.display = 'block';
-                visibleCount++;
-            } else {
-                card.style.display = 'none';
-            }
+            if (match) { card.style.display = 'block'; visibleCount++; }
+            else card.style.display = 'none';
         });
-
         document.getElementById('emptyState').style.display = visibleCount === 0 ? 'block' : 'none';
     }
 
