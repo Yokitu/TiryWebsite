@@ -21,17 +21,20 @@
 ## 歌词（中英对照）  
 
 *留在我身边，求你别走*  
-
 **Stay with me, please don't leave**  
 
 *说你需要我，需要我*  
 **Say you need me, need me**  
+
 *因为我快无法呼吸，无法呼吸*  
-**'Cause I can't breathe, can't breathe**  
+**'Cause I can't breathe, can't breathe**
+  
 *留在我身边，别放手*  
 **Stay with me, don't let go**  
+
 *如果你离开我，离开我*  
 **If you leave me, leave me**  
+
 *我将独自一人，独自一人*  
 **I'll be alone, alone**  
 
