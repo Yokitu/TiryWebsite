@@ -16,44 +16,173 @@
             margin: 0 auto;
             padding: 16px;
         }
-        
-        /* 阅读器容器 (复用 reader.html 的样式风格) */
-        .markdown-body {
+
+        /* ===== 搜索与筛选面板 ===== */
+        .filter-panel {
             background: var(--md-surface);
+            padding: 16px;
             border-radius: 20px;
-            padding: 32px 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            margin-bottom: 24px;
+            position: sticky;
+            top: 64px;
+            z-index: 10;
             border: 1px solid var(--md-outline-variant);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: var(--md-surface-container-high);
+            border-radius: 999px;
+            padding: 0 16px;
+            height: 48px;
+            margin-bottom: 12px;
+        }
+        .search-box input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            outline: none;
             font-size: 16px;
-            line-height: 1.8;
             color: var(--md-on-surface);
-            overflow-wrap: break-word;
+            font-family: inherit;
+            margin-left: 8px;
         }
 
-        /* Markdown 元素美化 */
-        .markdown-body h1 { font-size: 26px; color: var(--md-primary); margin: 24px 0 12px; border-bottom: 2px solid var(--md-primary-container); padding-bottom: 12px; }
-        .markdown-body h2 { font-size: 20px; color: var(--md-primary); margin: 20px 0 10px; }
-        .markdown-body h3 { font-size: 18px; color: var(--md-tertiary); margin: 16px 0 8px; }
-        .markdown-body p { margin-bottom: 16px; text-align: justify; }
-        .markdown-body blockquote {
-            border-left: 4px solid var(--md-primary);
+        /* 标签筛选区 */
+        .tag-filters {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            scrollbar-width: none;
+        }
+        .tag-filters::-webkit-scrollbar { display: none; }
+        .chip {
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: var(--md-surface-container-low);
+            border: 1px solid var(--md-outline-variant);
+            color: var(--md-on-surface-variant);
+            font-size: 13px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+            user-select: none;
+        }
+        .chip.active {
+            background: var(--md-secondary-container);
+            color: var(--md-on-secondary-container);
+            border-color: transparent;
+        }
+
+        /* 日期区间筛选 */
+        .date-filters {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--md-on-surface-variant);
+            flex-wrap: wrap;
+        }
+        .date-filters input[type="date"] {
+            flex: 1;
+            min-width: 120px;
+            height: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--md-outline);
+            background: transparent;
+            padding: 0 12px;
+            color: var(--md-on-surface);
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+        .date-filters button {
+            height: 40px;
+            padding: 0 16px;
+            border-radius: 999px;
+            border: 1px solid var(--md-outline);
+            background: transparent;
+            color: var(--md-primary);
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .date-filters button:active { transform: scale(0.95); }
+
+        /* ===== 人物卡片 ===== */
+        .character-card {
+            background: var(--md-surface);
+            border-radius: 24px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid var(--md-outline-variant);
+            border-left: 6px solid var(--md-outline-variant);
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .character-card.good { border-left-color: #4CAF50; }
+        .character-card.evil { border-left-color: #F44336; }
+        .character-card.dream { border-left-color: #9C27B0; } /* 梦中人 */
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+        .char-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 8px;
+            gap: 8px;
+        }
+        .char-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--md-on-surface);
+        }
+        .char-birthday {
+            font-size: 13px;
+            color: var(--md-on-surface-variant);
             background: var(--md-surface-container);
-            margin: 16px 0;
-            padding: 12px 16px;
-            border-radius: 0 8px 8px 0;
+            padding: 4px 8px;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+        .char-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+        .char-tags span {
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: var(--md-surface-container-high);
             color: var(--md-on-surface-variant);
         }
-        .markdown-body blockquote p { margin-bottom: 0; }
-        .markdown-body strong { color: var(--md-primary); font-weight: 700; }
-        .markdown-body em { color: var(--md-on-surface-variant); }
-        .markdown-body del { color: var(--md-outline); }
-        .markdown-body hr { border: none; border-top: 1px dashed var(--md-outline-variant); margin: 32px 0; }
-        .markdown-body ul, .markdown-body ol { margin-bottom: 16px; padding-left: 24px; }
-        .markdown-body li { margin-bottom: 8px; }
-        .markdown-body img { max-width: 100%; border-radius: 12px; margin: 8px 0; }
-        .markdown-body a { color: var(--md-primary); text-decoration: none; border-bottom: 1px solid var(--md-primary); }
-        
-        .loading { text-align: center; padding: 40px; color: var(--md-on-surface-variant); font-style: italic; }
+        .char-desc {
+            font-size: 15px;
+            color: var(--md-on-surface-variant);
+            line-height: 1.6;
+            text-align: justify;
+            white-space: pre-wrap;
+        }
+        .char-desc blockquote {
+            border-left: 3px solid var(--md-primary);
+            padding-left: 12px;
+            margin: 12px 0 0 0;
+            color: var(--md-primary);
+            font-style: italic;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--md-on-surface-variant);
+            display: none;
+        }
     </style>
 </head>
 <body>
@@ -62,125 +191,230 @@
         <button class="m3e-icon-btn" onclick="history.back()">
             <span class="material-symbols-rounded">arrow_back</span>
         </button>
-        <div class="title" id="page-title">加载中...</div>
+        <div class="title">人物设定查询</div>
     </header>
 
     <div class="app-container">
-        <div class="markdown-body" id="content">
-            <div class="loading">正在召唤魔法档案...</div>
+        
+        <div class="filter-panel">
+            <div class="search-box">
+                <span class="material-symbols-rounded" style="color: var(--md-on-surface-variant);">search</span>
+                <input type="text" id="searchInput" placeholder="搜索名字或描述..." oninput="applyFilters()">
+            </div>
+            
+            <div class="tag-filters" id="tagFilters"></div>
+            
+            <div class="date-filters">
+                <span>生日筛选：</span>
+                <input type="date" id="dateStart" onchange="applyFilters()">
+                <span>至</span>
+                <input type="date" id="dateEnd" onchange="applyFilters()">
+                <button onclick="clearDates()">清除</button>
+            </div>
         </div>
+
+        <div id="charactersList"></div>
+        <div class="empty-state" id="emptyState">
+            <span class="material-symbols-rounded" style="font-size: 48px; opacity: 0.5; margin-bottom: 8px;">search_off</span>
+            <div>没有找到匹配的人物</div>
+        </div>
+
     </div>
 
-    <script>
-        // ==========================================
-        // 轻量级 Markdown 解析器 (复用之前的核心逻辑)
-        // ==========================================
-        function parseMarkdown(md) {
-            md = md.replace(/\r\n/g, '\n');
+<script>
+    let allCharacters = [];
+    let activeTags = new Set();
+    
+    // 启动时抓取 prop.md
+    window.onload = async () => {
+        try {
+            const response = await fetch('./prop.md');
+            if (!response.ok) throw new Error('找不到 prop.md');
+            const mdText = await response.text();
+            allCharacters = parsePropMd(mdText);
+            renderTagFilters();
+            renderCards();
+        } catch (e) {
+            document.getElementById('charactersList').innerHTML = `<div class="empty-state" style="display:block;color:var(--md-error)">无法加载 prop.md：${e.message}</div>`;
+        }
+    };
+
+    // ====== 解析 prop.md ======
+    function parsePropMd(md) {
+        const chars = [];
+        // 按一级标题分割 (每个 # 开头是一段角色)
+        const blocks = md.split(/^# /m).slice(1); // 去掉分割前的说明区
+
+        blocks.forEach(block => {
+            const lines = block.split('\n').map(l => l.trim()).filter(l => l);
+            if (lines.length === 0) return;
+
+            const name = lines[0].replace(/\*/g, '').trim();
             
-            // 1. 提取代码块
-            const codeBlocks = [];
-            md = md.replace(/```(?:[a-zA-Z]*)[ \t]*\n([\s\S]*?)(?:```|$)/g, (match, p1) => {
-                const safeCode = p1.replace(/</g, '&lt;').replace(/>/g, '&gt;').trim();
-                codeBlocks.push(`<pre><code>${safeCode}</code></pre>`);
-                return `%%CODEBLOCK_${codeBlocks.length - 1}%%\n`;
+            let fullText = block;
+            // 提取所有 #标签
+            const tagMatches = fullText.match(/#[^\s#]+/g) || [];
+            const tags = tagMatches.map(t => t.substring(1)); // 去 # 号
+
+            // 判断阵营用于卡片色条
+            let camp = 'other';
+            if (tags.some(t => t.includes('正派'))) camp = 'good';
+            if (tags.some(t => t.includes('反派'))) camp = 'evil';
+            if (tags.some(t => t.includes('梦中人'))) camp = 'dream';
+
+            // 提取生日：形如 #2012年7月4日
+            const dateTag = tags.find(t => /\d{4}年/.test(t));
+            let birthday = dateTag || '未知';
+
+            // 去掉标签行和标题行，剩下的当描述
+            let descLines = lines.slice(1).filter(line => {
+                // 过滤掉标签行（包含多个*标签*的格式）
+                if (line.startsWith('**标签：**')) return false;
+                // 过滤掉纯标签行（例如 *JJY* *Tirian* ...）
+                const pureTagLine = line.replace(/\*/g, '').replace(/#/g, '').replace(/\s/g, '');
+                if (tagMatches.length && pureTagLine === tagMatches.join('').replace(/#/g, '').replace(/\s/g, '')) return false;
+                return true;
             });
+            
+            // 清理标签行残留
+            descLines = descLines.filter(l => !l.startsWith('**标签') && !l.startsWith('*JJY'));
 
-            const lines = md.split('\n');
-            let html = '';
-            let inParagraph = false;
+            let desc = descLines.join('\n').trim();
+            // 提取 > 引用的部分
+            desc = desc.replace(/^>\s*/gm, '<br>');
 
-            for (let i = 0; i < lines.length; i++) {
-                let line = lines[i].trim();
+            chars.push({ name, tags, camp, birthday, desc, rawTags: tags });
+        });
 
-                if (line === '') {
-                    if (inParagraph) { html += '</p>'; inParagraph = false; }
-                    continue;
+        return chars;
+    }
+
+    // ====== 渲染标签筛选器 ======
+    function renderTagFilters() {
+        const container = document.getElementById('tagFilters');
+        const allTags = new Set();
+        allCharacters.forEach(c => c.tags.forEach(t => allTags.add(t)));
+        
+        container.innerHTML = '';
+        // 挑出常用标签优先展示
+        const priority = ['正派', '反派', '梦中人', 'JJY', 'Tirian', 'Yogafulimio', '男', '女'];
+        const sorted = [...allTags].sort((a, b) => {
+            const ai = priority.indexOf(a);
+            const bi = priority.indexOf(b);
+            if (ai !== -1 && bi !== -1) return ai - bi;
+            if (ai !== -1) return -1;
+            if (bi !== -1) return 1;
+            return a.localeCompare(b);
+        });
+
+        sorted.forEach(tag => {
+            const chip = document.createElement('div');
+            chip.className = 'chip';
+            chip.textContent = '#' + tag;
+            chip.onclick = () => {
+                if (activeTags.has(tag)) {
+                    activeTags.delete(tag);
+                    chip.classList.remove('active');
+                } else {
+                    activeTags.add(tag);
+                    chip.classList.add('active');
                 }
+                applyFilters();
+            };
+            container.appendChild(chip);
+        });
+    }
 
-                if (line.startsWith('%%CODEBLOCK_')) {
-                    if (inParagraph) { html += '</p>'; inParagraph = false; }
-                    html += line + '\n';
-                    continue;
-                }
+    // ====== 渲染卡片 ======
+    function renderCards() {
+        const container = document.getElementById('charactersList');
+        container.innerHTML = '';
+        allCharacters.forEach(char => {
+            const card = document.createElement('div');
+            card.className = `character-card ${char.camp}`;
+            card.dataset.tags = char.tags.join(',');
+            card.dataset.birthday = char.birthday;
+            card.dataset.name = char.name;
+            card.dataset.desc = char.desc;
 
-                // 标题
-                let headingMatch = line.match(/^(#{1,6})\s+(.*)$/);
-                if (headingMatch) {
-                    if (inParagraph) { html += '</p>'; inParagraph = false; }
-                    const level = headingMatch[1].length;
-                    html += `<h${level}>${headingMatch[2]}</h${level}>\n`;
-                    continue;
-                }
+            const tagsHTML = char.tags.map(t => `<span>${t}</span>`).join('');
+            
+            card.innerHTML = `
+                <div class="char-header">
+                    <div class="char-name">${char.name}</div>
+                    <div class="char-birthday">${char.birthday}</div>
+                </div>
+                <div class="char-tags">${tagsHTML}</div>
+                <div class="char-desc">${char.desc}</div>
+            `;
+            container.appendChild(card);
+        });
+    }
 
-                // 分割线
-                if (/^-{3,}$/.test(line)) {
-                    if (inParagraph) { html += '</p>'; inParagraph = false; }
-                    html += '<hr>\n';
-                    continue;
-                }
+    // ====== 核心筛选 ======
+    function applyFilters() {
+        const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+        const startVal = document.getElementById('dateStart').value; // yyyy-mm-dd
+        const endVal = document.getElementById('dateEnd').value;
+        const cards = document.querySelectorAll('.character-card');
+        
+        let visibleCount = 0;
 
-                // 引用块
-                if (line.startsWith('> ')) {
-                    if (inParagraph) { html += '</p>'; inParagraph = false; }
-                    html += `<blockquote>${line.substring(2)}</blockquote>\n`;
-                    continue;
-                }
+        cards.forEach(card => {
+            let match = true;
 
-                // 无序列表
-                let listMatch = line.match(/^[\*\-\+]\s+(.*)$/);
-                if (listMatch) {
-                    if (inParagraph) { html += '</p>'; inParagraph = false; }
-                    html += `<li>${listMatch[1]}</li>\n`;
-                    continue;
-                }
-
-                // 普通段落
-                if (!inParagraph) { html += '<p>'; inParagraph = true; }
-                html += line;
+            // 1. 标签筛选 (所有已选标签必须同时存在)
+            const cardTags = card.dataset.tags.split(',');
+            for (const tag of activeTags) {
+                if (!cardTags.includes(tag)) { match = false; break; }
             }
 
-            if (inParagraph) html += '</p>';
+            // 2. 关键词
+            if (match && keyword) {
+                const haystack = (card.dataset.name + ' ' + card.dataset.desc + ' ' + card.dataset.tags).toLowerCase();
+                if (!haystack.includes(keyword)) match = false;
+            }
 
-            // 行内元素
-            html = html.replace(/\*\*\*(.*?)\*\*\*/g, '<strong><em>$1</em></strong>')
-                       .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-                       .replace(/\*(.*?)\*/g, '<em>$1</em>')
-                       .replace(/~~(.*?)~~/g, '<del>$1</del>')
-                       .replace(/([^`])`([^`]+)`([^`])/g, '$1<code>$2</code>$3')
-                       .replace(/!\[(.*?)\]\((.*?)\)/g, '<img src="$2" alt="$1" />')
-                       .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank">$1</a>');
-
-            // 恢复代码块
-            html = html.replace(/%%CODEBLOCK_(\d+)%%/g, (match, index) => codeBlocks[index]);
-            
-            // 处理无序列表的 ul 包裹
-            html = html.replace(/(<li>.*?<\/li>\n)+/g, match => `<ul>\n${match}</ul>\n`);
-
-            return html;
-        }
-
-        // ==========================================
-        // 加载并渲染 prop.md
-        // ==========================================
-        fetch('./prop.md')
-            .then(response => {
-                if (!response.ok) throw new Error('找不到 prop.md 文件');
-                return response.text();
-            })
-            .then(mdText => {
-                document.getElementById('content').innerHTML = parseMarkdown(mdText);
-                const match = mdText.match(/^#\s+(.+)$/m);
-                if (match && match[1]) {
-                    document.getElementById('page-title').textContent = match[1];
-                } else {
-                    document.getElementById('page-title').textContent = '人物设定';
+            // 3. 日期区间
+            if (match && (startVal || endVal)) {
+                const matchDate = card.dataset.birthday.match(/(\d{4})年(\d{1,2})月(\d{1,2})日/);
+                const matchYearOnly = card.dataset.birthday.match(/^(\d{4})年$/);
+                const matchPre = card.dataset.birthday.includes('前');
+                
+                let cardDateStr = null;
+                if (matchDate) {
+                    const y = matchDate[1], m = matchDate[2].padStart(2,'0'), d = matchDate[3].padStart(2,'0');
+                    cardDateStr = `${y}-${m}-${d}`;
+                } else if (matchYearOnly) {
+                    cardDateStr = `${matchYearOnly[1]}-01-01`;
+                } else if (matchPre) {
+                    cardDateStr = '1900-01-01';
                 }
-            })
-            .catch(error => {
-                document.getElementById('content').innerHTML = `<div class="loading" style="color:var(--md-error)">加载失败：${error.message}<br>请确保 prop.md 已上传到本目录。</div>`;
-                document.getElementById('page-title').textContent = '出错了';
-            });
-    </script>
+
+                if (!cardDateStr) {
+                    match = false;
+                } else {
+                    if (startVal && cardDateStr < startVal) match = false;
+                    if (endVal && cardDateStr > endVal) match = false;
+                }
+            }
+
+            if (match) {
+                card.style.display = 'block';
+                visibleCount++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        document.getElementById('emptyState').style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    function clearDates() {
+        document.getElementById('dateStart').value = '';
+        document.getElementById('dateEnd').value = '';
+        applyFilters();
+    }
+</script>
 </body>
 </html>
