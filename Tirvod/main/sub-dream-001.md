@@ -43,8 +43,8 @@
 **Don't let go (don't let go)**  
 *别放手（别放手）*  
 
-**If you leave me, leave me**  
-*如果你离开我，离开我*  
+**If you leave me, leave me, leave**  
+*如果你离开我，离开我，离开*  
 
 **I'll be alone, alone**  
 *我将独自一人，独自一人*  
