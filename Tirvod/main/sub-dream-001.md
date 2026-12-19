@@ -20,92 +20,116 @@
 
 ## 歌词（中英对照）  
 
-*留在我身边，求你别走*  
 **Stay with me, please don't leave**  
+*留在我身边，求你别走*  
 
-*说你需要我，需要我*  
 **Say you need me, need me**  
+*说你需要我，需要我*  
 
+**'Cause I can't breathe, can't breathe**  
 *因为我快无法呼吸，无法呼吸*  
-**'Cause I can't breathe, can't breathe**
-  
-*留在我身边，别放手*  
+
 **Stay with me, don't let go**  
+*留在我身边，别放手*  
 
-*如果你离开我，离开我*  
 **If you leave me, leave me**  
+*如果你离开我，离开我*  
 
-*我将独自一人，独自一人*  
 **I'll be alone, alone**  
+*我将独自一人，独自一人*  
 
-*留着一盏灯，盼你打电话来*  
 **Left with the light on, hoping you'd call**  
-*对着墙上的影子说话*  
+*留着一盏灯，盼你打电话来*  
+
 **Talking to shadows on my wall**  
-*告诉所有朋友我过得很好*  
+*对着墙上的影子说话*  
+
 **Told all my friends I'm doing fine**  
-*其实我一直都心碎不堪*  
+*告诉所有朋友我过得很好*  
+
 **Truth is I'm broken all the time**  
+*其实我一直都心碎不堪*  
 
-*咖啡变凉了，你的名字还在我舌尖*  
 **Coffee goes cold, your name on my tongue**  
-*每首旧情歌都像在唱我们*  
+*咖啡变凉了，你的名字还在我舌尖*  
+
 **Every old love song sounds like us**  
-*看了看手机，没有你的消息*  
+*每首旧情歌都像在唱我们*  
+
 **Checked my phone, nothing from you**  
-*永远怎么这么快就消逝了？*  
+*看了看手机，没有你的消息*  
+
 **How did forever fade so soon?**  
+*永远怎么这么快就消逝了？*  
 
-*如果你不爱我，就说出来吧，说出来*  
 **If you don't love me—say it, say it**  
-*留在我身边，求你别走*  
-**Stay with me, please don't leave**  
-*说你需要我，需要我*  
-**Say you need me, need me**  
-*因为我快无法呼吸，无法呼吸*  
-**'Cause I can't breathe, can't breathe**  
-*留在我身边，别放手*  
-**Stay with me, don't let go**  
-*如果你离开我，离开我*  
-**If you leave me, leave me**  
-*我将独自一人，独自一人*  
-**I'll be alone, alone**  
+*如果你不爱我，就说出来吧，说出来*  
 
-*在门边徘徊，数着地板的裂缝*  
+**Stay with me, please don't leave**  
+*留在我身边，求你别走*  
+
+**Say you need me, need me**  
+*说你需要我，需要我*  
+
+**'Cause I can't breathe, can't breathe**  
+*因为我快无法呼吸，无法呼吸*  
+
+**Stay with me, don't let go**  
+*留在我身边，别放手*  
+
+**If you leave me, leave me**  
+*如果你离开我，离开我*  
+
+**I'll be alone, alone**  
+*我将独自一人，独自一人*  
+
 **Hangs by the door, count the cracks across the floor**  
-*每一句“我们谈谈”都化作了空气*  
+*在门边徘徊，数着地板的裂缝*  
+
 **Every "we'll talk" turned into air**  
-*你曾在我身边，如今却不在了*  
+*每一句“我们谈谈”都化作了空气*  
+
 **You were beside me—now you're not there**  
-*我们所有的计划都像纸板梦*  
+*你曾在我身边，如今却不在了*  
+
 **All of our plans in cardboard dreams**  
-*装进没人看见的盒子里*  
+*我们所有的计划都像纸板梦*  
+
 **Packed in a box that no one sees**  
-*把我们的夜晚一帧帧回放*  
+*装进没人看见的盒子里*  
+
 **I play our nights back frame by frame**  
-*寻找你是什么时候悄悄溜走的*  
+*把我们的夜晚一帧帧回放*  
+
 **Searching for when you slipped away**  
+*寻找你是什么时候悄悄溜走的*  
 
-*留在我身边，求你别走*  
 **Stay with me, please don't leave**  
-*说你需要我，需要我*  
+*留在我身边，求你别走*  
+
 **Say you need me, need me**  
-*因为我快无法呼吸，无法呼吸*  
+*说你需要我，需要我*  
+
 **'Cause I can't breathe, can't breathe**  
-*留在我身边，别放手*  
+*因为我快无法呼吸，无法呼吸*  
+
 **Stay with me, don't let go**  
-*如果你离开我，离开我*  
+*留在我身边，别放手*  
+
 **If you leave me, leave me**  
-*我将独自一人，独自一人*  
+*如果你离开我，离开我*  
+
 **I'll be alone, alone**  
+*我将独自一人，独自一人*  
 
-*独自一人，独自一人*  
 **Alone, alone**  
 *独自一人，独自一人*  
-**Alone, alone**  
-*独自一人，独自一人*  
-**Alone, alone**  
-*独自一人，独自一人*  
-**Alone, alone**  
 
-> ** 冉权久久 **
+**Alone, alone**  
+*独自一人，独自一人*  
+
+**Alone, alone**  
+*独自一人，独自一人*  
+
+**Alone, alone**  
+*独自一人，独自一人*  
