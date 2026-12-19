@@ -14,11 +14,10 @@
 
 （Yk）“好吧~”
 
-# HEAVENLY JUMPSTYLE (Tiktok Version) - TWXNY / Sxilwix / INNXCENCE  
+## HEAVENLY JUMPSTYLE (Tiktok Version) - TWXNY / Sxilwix / INNXCENCE 歌词（中英对照）
 
 > 你就唱吧……
-
-## 歌词（中英对照）  
+  
 
 **Stay with me, please don't leave**  
 *留在我身边，求你别走*  
