@@ -10,8 +10,8 @@
 
 ## 🔗 相关链接
 
-- **主站导航**：[Tiry 导航中心](../../nav.html)
-- **返回小说索引**：[Tirvod 主索引](../index.html)
+- **主站导航**：[Tiry 导航中心](https://tiry.itlaozai.top//nav.html)
+- **返回小说索引**：[Tirvod 主索引](https://tiry.itlaozai.top//index.html)
 
 ---
 
