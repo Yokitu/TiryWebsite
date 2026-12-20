@@ -5,7 +5,7 @@
   "nodes": [
     {
       "id": "n1",
-      "narration": "YokituOS 的界面比平时暗了一点。Yocitu 过了一会儿才开口。",
+      "narration": "YokituOS 的界面比平时暗了一点。过了一会儿，Yocitu想起了你在《与 Yocitu 相遇的那天》的最后一句话，问道。",
       "lines": [
         "上次你回答完那个问题之后，我想了很久。",
         "不管你说的是什么，我都记下来了。",
@@ -165,7 +165,7 @@
     },
     {
       "id": "n13",
-      "narration": "Yocitu 笑了一下（如果程序也会笑的话）。",
+      "narration": "Yocitu 笑了一下。",
       "lines": [
         "希望啊。",
         "不过希望这种东西，说出来就不太像我了。",
