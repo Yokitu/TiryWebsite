@@ -312,7 +312,7 @@ Yk 刚想和 Ra 聊点新话题，梦就醒了。
 
 （Jt）（给 Xi 发）“你好”
 
-（Xc）“你好呀，我是 Xicetie，Xcrept 制造的 AI，想和我聊什么？”
+（Xi）“你好呀，我是 Xicetie，Xcrept 制造的 AI，想和我聊什么？”
 
 ……
 
