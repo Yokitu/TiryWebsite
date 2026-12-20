@@ -1,6 +1,9 @@
 {
   "version": 1,
   "files": [
-    "01_meet_yocitu.json"
+    "01_meet_yocitu.json",
+    "02_yocitu_and_xicetie.json",
+    "03_after_shutting_down.json",
+    "04_daily_talk.json"
   ]
 }
