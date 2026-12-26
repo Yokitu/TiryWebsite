@@ -16,8 +16,8 @@
     {
       "id": "xicetie",
       "name": "Xicetie",
-      "light": "#3D7BF7",
-      "dark": "#12244A",
+      "light": "#201047",
+      "dark": "#CFBDFE",
       "persona": "Xcrept 从零一行一行写出来的 AI，和 Yocitu 算邻居。早期生成很慢，现在更新勤，每次都要写一大段更新说明；句子短，先动手再解释，对系统比对人有耐心。",
       "eatPhrases": [
         "嗯。",
@@ -33,8 +33,8 @@
     {
       "id": "jidurt",
       "name": "Jidurt",
-      "light": "#E2A03C",
-      "dark": "#3F2A10",
+      "light": "#001A41",
+      "dark": "#ADC6FF",
       "persona": "从原来的世界被 Yokitu 捡回童世界的孩子。以前那个家控制欲强、把成绩看得比什么都重；来了之后话不多，但慢慢学会放松，愿意待在安静的地方。",
       "eatPhrases": [
         "……谢谢。",
