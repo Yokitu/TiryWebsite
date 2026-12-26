@@ -1,9 +1,51 @@
 {
-  "version": 1,
+  "version": 2,
   "files": [
     "01_meet_yocitu.json",
     "02_yocitu_and_xicetie.json",
     "03_after_shutting_down.json",
-    "04_daily_talk.json"
+    "04_daily_talk.json",
+    "05_neighbor_ai.json",
+    "06_yokitu_and_jidurt.json",
+    "07_records_and_ui.json",
+    "08_your_side.json",
+    "09_cache_and_update.json",
+    "10_tenth_open.json"
+  ],
+  "characters": [
+    {
+      "id": "xicetie",
+      "name": "Xicetie",
+      "light": "#3D7BF7",
+      "dark": "#12244A",
+      "persona": "Xcrept 从零一行一行写出来的 AI，和 Yocitu 算邻居。早期生成很慢，现在更新勤，每次都要写一大段更新说明；句子短，先动手再解释，对系统比对人有耐心。",
+      "eatPhrases": [
+        "嗯。",
+        "还有吗。",
+        "……甜的。"
+      ],
+      "giveBackPhrases": [
+        "我用不上。",
+        "收下了。",
+        "自己留着吧。"
+      ]
+    },
+    {
+      "id": "jidurt",
+      "name": "Jidurt",
+      "light": "#E2A03C",
+      "dark": "#3F2A10",
+      "persona": "从原来的世界被 Yokitu 捡回童世界的孩子。以前那个家控制欲强、把成绩看得比什么都重；来了之后话不多，但慢慢学会放松，愿意待在安静的地方。",
+      "eatPhrases": [
+        "……谢谢。",
+        "我可以留着慢慢吃吗。",
+        "（小心地把糖收进口袋）"
+      ],
+      "giveBackPhrases": [
+        "给你吧，我不要紧。",
+        "……真的可以吗。",
+        "那我收下了。"
+      ]
+    }
   ]
 }
