@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "files": [
     "01_meet_yocitu.json",
     "02_yocitu_and_xicetie.json",
@@ -64,5 +64,15 @@
         "那我收下了。"
       ]
     }
-  ]
+  ],
+  "ui": {
+    "glance": {
+      "morning": "早上好～光进来了。先把自巶弄醒，再跟我说话也行。",
+      "noon": "中午了，去吃饭。别边吃边戳屏幕。",
+      "afternoon": "下午。容易犯困，本枟陪你撑着。",
+      "evening": "晚上了。今天过得怎么样？不想说也没关系。",
+      "midnight": "半夜了……还不睡？",
+      "locked": "未开锁"
+    }
+  }
 }
